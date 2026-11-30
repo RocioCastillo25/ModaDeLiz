@@ -1,2 +1,7 @@
-# Los scripts de shell deben llegar con saltos de linea LF, o fallan dentro de los contenedores Linux
-*.sh text eol=lf
+# Los scripts y archivos de contenedor deben usar saltos de linea LF (si no, fallan en Linux)
+*.sh              text eol=lf
+Dockerfile        text eol=lf
+*.yml             text eol=lf
+*.yaml            text eol=lf
+*.json            text eol=lf
+.devcontainer/**  text eol=lf
