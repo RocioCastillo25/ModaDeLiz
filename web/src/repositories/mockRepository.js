@@ -90,6 +90,13 @@ export function createMockRepository(usuario) {
       return delay(p);
     },
 
+    // En modo demo la foto vive solo en memoria del navegador (se pierde al recargar)
+    async subirFoto(id, archivo) {
+      const p = buscarPrenda(id);
+      p.foto_url = URL.createObjectURL(archivo);
+      return delay({ ...p, existencias: existencias(Number(id)) });
+    },
+
     async desactivarPrenda(id) {
       const p = buscarPrenda(id);
       p.activa = false;

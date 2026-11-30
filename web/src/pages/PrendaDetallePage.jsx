@@ -4,6 +4,7 @@ import { useCarga } from '../components/useCarga';
 import { Cargando, ErrorMensaje } from '../components/Estados';
 import Existencia from '../components/Existencia';
 import Aviso from '../components/Aviso';
+import { urlFoto } from '../api/fotos';
 
 export default function PrendaDetallePage() {
   const { id } = useParams();
@@ -30,7 +31,7 @@ export default function PrendaDetallePage() {
 
       <div className="ficha">
         <div className="tarjeta datos">
-          {p.foto_url ? <img src={p.foto_url} alt={p.descripcion} className="foto" /> : <div className="foto sin-foto">Sin foto</div>}
+          {p.foto_url ? <img src={urlFoto(p.foto_url)} alt={p.descripcion} className="foto" /> : <div className="foto sin-foto">Sin foto</div>}
           <dl>
             <dt>Código de barras</dt><dd className="mono">{p.codigo_barras}</dd>
             <dt>Marca</dt><dd>{p.marca || '—'}</dd>
