@@ -18,6 +18,7 @@ const USUARIOS_DEMO = {
 };
 
 let keycloak; // una sola instancia por pestaña (keycloak-js no admite inicializarse dos veces)
+let iniciado; // promesa de init compartida: React ejecuta el efecto dos veces en desarrollo
 
 export function AuthProvider({ children }) {
   const [estado, setEstado] = useState({ cargando: true });
@@ -28,8 +29,8 @@ export function AuthProvider({ children }) {
       return;
     }
     keycloak ??= new Keycloak(config.keycloak);
-    keycloak
-      .init({ onLoad: 'login-required', pkceMethod: 'S256', checkLoginIframe: false })
+    iniciado ??= keycloak.init({ onLoad: 'login-required', pkceMethod: 'S256', checkLoginIframe: false });
+    iniciado
       .then(async () => {
         const http = createHttpClient({
           baseUrl: config.apiUrl,
