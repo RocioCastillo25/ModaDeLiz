@@ -1,5 +1,6 @@
 import { NavLink, Outlet } from 'react-router-dom';
 import { useAuth } from '../auth/AuthProvider';
+import { enlacesPara } from '../auth/menu';
 
 const ROL_TEXTO = { administrador: 'Administradora', gerente: 'Gerente' };
 
@@ -15,9 +16,9 @@ export default function Layout() {
           {demo && <span className="chip">Modo demo</span>}
         </div>
         <nav className="nav">
-          <NavLink to="/" end>Catálogo</NavLink>
-          <NavLink to="/existencias">Existencias</NavLink>
-          <NavLink to="/carga">Carga inicial</NavLink>
+          {enlacesPara(usuario.rol).map((e) => (
+            <NavLink key={e.to} to={e.to} end={e.end}>{e.texto}</NavLink>
+          ))}
         </nav>
         <div className="usuario">
           <span>{usuario.nombre} · {ROL_TEXTO[usuario.rol]}</span>
