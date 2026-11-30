@@ -75,6 +75,21 @@ services:
       # Fotos de prendas subidas con POST /prendas/{id}/foto: sobreviven a recrear el contenedor
       - uploads:/app/uploads
 
+  web:
+    build: ./web
+    container_name: checklizz-web
+    restart: unless-stopped
+    depends_on:
+      - api
+    environment:
+      VITE_USE_MOCK: "false"
+      VITE_API_URL: http://localhost:${API_PORT:-3000}/api/v1
+      VITE_KEYCLOAK_URL: http://localhost:${KEYCLOAK_PORT:-8080}
+      VITE_KEYCLOAK_REALM: checklizz
+      VITE_KEYCLOAK_CLIENT_ID: checklizz-app
+    ports:
+      - "5173:5173"
+
   # Respaldo diario de la base con pg_dump (RNF-08): 10:00 pm hora de Puebla, a la carpeta ./backups.
   # Detalles, restauracion y ajustes en infra/backup/README.md.
   backup:
