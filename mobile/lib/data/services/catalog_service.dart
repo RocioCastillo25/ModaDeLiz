@@ -23,14 +23,14 @@ class CatalogService {
     final list = await _client.getList('/prendas', query: query);
     return list
         .whereType<Map<String, dynamic>>()
-        .map(PrendaDto.fromJson)
+        .map((json) => PrendaDto.fromJson(json, apiBaseUrl: _client.baseUrl))
         .toList();
   }
 
   /// `GET /prendas/{id}`.
   Future<PrendaFichaDto> fetchFicha(int id) async {
     final json = await _client.get('/prendas/$id');
-    return PrendaFichaDto.fromJson(json);
+    return PrendaFichaDto.fromJson(json, apiBaseUrl: _client.baseUrl);
   }
 
   /// `GET /prendas/codigo/{codigo}`. El código se codifica para la ruta.
@@ -38,7 +38,7 @@ class CatalogService {
     final json = await _client.get(
       '/prendas/codigo/${Uri.encodeComponent(barcode)}',
     );
-    return PrendaFichaDto.fromJson(json);
+    return PrendaFichaDto.fromJson(json, apiBaseUrl: _client.baseUrl);
   }
 
   /// `POST /ventas`. La sucursal no se envía: la API la toma del usuario.
