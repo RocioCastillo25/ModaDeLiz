@@ -27,5 +27,10 @@ export function createApiRepository(http) {
     resumenNotificaciones: () => http.get('/notificaciones/resumen'),
     marcarNotificacionLeida: (id) => http.patch(`/notificaciones/${id}/leida`),
     marcarNotificacionesLeidas: () => http.post('/notificaciones/marcar-leidas'),
+
+    // Traspasos entre sucursales: la API filtra por rol (el gerente solo ve los de su sucursal)
+    listTraspasos: (filtros) => http.get(`/traspasos${toQuery(filtros)}`),
+    getTraspaso: (id) => http.get(`/traspasos/${id}`),
+    cambiarEstadoTraspaso: (id, estado) => http.patch(`/traspasos/${id}/estado`, { estado }),
   };
 }

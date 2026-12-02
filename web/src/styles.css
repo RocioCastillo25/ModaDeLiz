@@ -264,8 +264,7 @@ button.cifra[aria-pressed="true"] { background: #fff7fb; outline: 2px solid var(
   .barra { padding: .7rem 1rem; }
 }
 
-/* Campana de avisos */
-.badge.info { background: #e9e3fb; color: #4a2fb0; }
+/* Campana de avisos (usa .badge.info de la sección de traspasos) */
 .campana { position: relative; }
 .campana-boton {
   position: relative; display: grid; place-items: center; width: 42px; height: 42px; cursor: pointer;
@@ -311,3 +310,12 @@ button.cifra[aria-pressed="true"] { background: #fff7fb; outline: 2px solid var(
   font: inherit; font-size: .88rem; font-weight: 600; cursor: pointer; border: none; background: none;
   color: var(--rosa); padding: .2rem 0; text-decoration: underline;
 }
+
+/* Traspasos entre sucursales */
+.badge.info { background: #e9e3fb; color: #4a2fb0; }
+.mensaje.info { background: #e9e3fb; color: #4a2fb0; }
+.solo-lectores { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.confirmacion { margin-top: 1rem; border: 1px solid var(--rosa-pastel); }
+.confirmacion p { margin: 0 0 .8rem; }
+.datos + .tabla-contenedor, .tarjeta.datos { margin-bottom: 1rem; }
+.encabezado .badge { margin-left: .2rem; }

@@ -11,7 +11,10 @@ class PrendaFichaDto {
   final PrendaDto prenda;
   final List<StockItemDto> stock;
 
-  factory PrendaFichaDto.fromJson(Map<String, dynamic> json) {
+  factory PrendaFichaDto.fromJson(
+    Map<String, dynamic> json, {
+    String apiBaseUrl = '',
+  }) {
     final rawStock = json['existencias'];
     if (rawStock != null && rawStock is! List) {
       throw const CatalogFailure(CatalogFailureType.server);
@@ -23,7 +26,10 @@ class PrendaFichaDto {
         else
           throw const CatalogFailure(CatalogFailureType.server),
     ];
-    return PrendaFichaDto(prenda: PrendaDto.fromJson(json), stock: items);
+    return PrendaFichaDto(
+      prenda: PrendaDto.fromJson(json, apiBaseUrl: apiBaseUrl),
+      stock: items,
+    );
   }
 
   /// Adapter: convierte el DTO en el modelo [PrendaFicha].
