@@ -1,6 +1,7 @@
 import { NavLink, Outlet } from 'react-router-dom';
 import { useAuth } from '../auth/AuthProvider';
 import { enlacesPara } from '../auth/menu';
+import AlertaStockBajo from './AlertaStockBajo';
 
 const ROL_TEXTO = { administrador: 'Administradora', gerente: 'Gerente' };
 
@@ -21,6 +22,7 @@ export default function Layout() {
           ))}
         </nav>
         <div className="usuario">
+          <AlertaStockBajo />
           <span>{usuario.nombre} · {ROL_TEXTO[usuario.rol]}</span>
           <button className="btn secundario" onClick={logout}>Cerrar sesión</button>
         </div>

@@ -18,6 +18,14 @@ const MENSAJES = {
   500: 'Ocurrió un error en el servidor. Intenta más tarde.',
 };
 
+/** Nombre de respaldo para una descarga: /reportes/stock-bajo?formato=xlsx -> stock-bajo.xlsx */
+function nombreDePath(path) {
+  const [ruta, consulta = ''] = path.split('?');
+  const base = ruta.split('/').filter(Boolean).pop() || 'archivo';
+  const formato = new URLSearchParams(consulta).get('formato');
+  return formato ? `${base}.${formato}` : base;
+}
+
 export function createHttpClient({ baseUrl, getToken }) {
   async function request(method, path, body) {
     const token = await getToken();
@@ -47,7 +55,31 @@ export function createHttpClient({ baseUrl, getToken }) {
     return data;
   }
 
+  // Pide un archivo (reporte en PDF o Excel). Necesita el token, así que no se puede abrir como enlace:
+  // se baja a memoria y la pantalla lo guarda. Devuelve { blob, nombre }.
+  async function descargar(path) {
+    const token = await getToken();
+    let res;
+    try {
+      res = await fetch(`${baseUrl}${path}`, {
+        method: 'GET',
+        headers: token ? { Authorization: `Bearer ${token}` } : {},
+      });
+    } catch {
+      throw new ApiError(0, 'SIN_CONEXION', MENSAJES[0]);
+    }
+    if (!res.ok) {
+      const data = await res.json().catch(() => null);
+      const usarMensajeApi = res.status === 400 || res.status === 409;
+      const mensaje = usarMensajeApi && data?.mensaje ? data.mensaje : MENSAJES[res.status] || MENSAJES[500];
+      throw new ApiError(res.status, data?.error, mensaje, data?.detalles);
+    }
+    const disposicion = res.headers.get('content-disposition') || '';
+    return { blob: await res.blob(), nombre: /filename="?([^";]+)"?/i.exec(disposicion)?.[1] ?? nombreDePath(path) };
+  }
+
   return {
+    descargar,
     get: (path) => request('GET', path),
     post: (path, body) => request('POST', path, body),
     put: (path, body) => request('PUT', path, body),

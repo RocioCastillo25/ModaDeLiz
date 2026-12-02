@@ -10,6 +10,7 @@ import PrendaFormPage from './pages/PrendaFormPage';
 import CargaInventarioPage from './pages/CargaInventarioPage';
 import TraspasosPage from './pages/TraspasosPage';
 import TraspasoDetallePage from './pages/TraspasoDetallePage';
+import ReportesPage from './pages/ReportesPage';
 
 export default function App() {
   const { cargando, error, demo, usuario } = useAuth();
@@ -40,6 +41,7 @@ export default function App() {
         <Route path="existencias" element={<ExistenciasPage />} />
         <Route path="traspasos" element={<TraspasosPage />} />
         <Route path="traspasos/:id" element={<TraspasoDetallePage />} />
+        <Route path="reportes" element={<ReportesPage />} />
         <Route path="carga" element={<CargaInventarioPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
