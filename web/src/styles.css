@@ -272,3 +272,7 @@ button.cifra[aria-pressed="true"] { background: #fff7fb; outline: 2px solid var(
 .confirmacion p { margin: 0 0 .8rem; }
 .datos + .tabla-contenedor, .tarjeta.datos { margin-bottom: 1rem; }
 .encabezado .badge { margin-left: .2rem; }
+
+/* Enlace "Volver" cuando regresa en el historial (es botón, se ve igual que el enlace) */
+.btn-volver { font: inherit; font-weight: 600; color: var(--rosa); background: none; border: none; padding: 0; cursor: pointer; }
+.btn-volver:hover { text-decoration: underline; }
