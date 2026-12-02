@@ -21,5 +21,11 @@ export function createApiRepository(http) {
 
     listInventario: (filtros) => http.get(`/inventario${toQuery(filtros)}`),
     fijarExistencia: (datos) => http.put('/inventario', datos),
+
+    // Notificaciones: cada persona solo ve y marca las suyas (la API lo filtra por el token)
+    listNotificaciones: (filtros) => http.get(`/notificaciones${toQuery(filtros)}`),
+    resumenNotificaciones: () => http.get('/notificaciones/resumen'),
+    marcarNotificacionLeida: (id) => http.patch(`/notificaciones/${id}/leida`),
+    marcarNotificacionesLeidas: () => http.post('/notificaciones/marcar-leidas'),
   };
 }

@@ -25,6 +25,20 @@ let inventario = [
   [4, 3, 'M', 'Gris', 5], [4, 1, 'G', 'Gris', 1],
 ].map(([id_prenda, id_sucursal, talla, color, cantidad], i) => ({ id: i + 1, id_prenda, id_sucursal, talla, color, cantidad }));
 
+// Avisos de ejemplo de los usuarios demo (1: administradora, 2: gerente de Huauchinango).
+// En la API los crea el flujo de traspasos; aquí se fijan para poder ver la campana sin Docker.
+const haceMin = (m) => new Date(Date.now() - m * 60000).toISOString();
+let notificaciones = [
+  [1, 2, 1, 'TRASPASO_SOLICITADO', 'Nueva solicitud de traspaso #1 de Zacatlan: 2 pieza(s)', false, 12],
+  [2, 2, 4, 'TRASPASO_EN_CAMINO', 'Tu traspaso #4 va en camino', false, 95],
+  [3, 2, 2, 'TRASPASO_APROBADO', 'Tu solicitud de traspaso #2 fue aprobada', true, 60 * 26],
+  [4, 2, 5, 'TRASPASO_RECHAZADO', 'Tu solicitud de traspaso #5 fue rechazada', true, 60 * 24 * 9],
+  [5, 1, 3, 'TRASPASO_RECIBIDO', 'Tu traspaso #3 fue recibido y el inventario ya se actualizo', false, 40],
+].map(([id, id_usuario, id_traspaso, tipo, mensaje, leida, minutos]) => ({
+  id, id_usuario, id_traspaso, tipo, mensaje, leida, creada_en: haceMin(minutos),
+}));
+const sinDueno = ({ id_usuario: _u, ...n }) => n;
+
 const delay = (v) => new Promise((r) => setTimeout(() => r(structuredClone(v)), 250));
 const incluye = (txt, q) => (txt || '').toLowerCase().includes(q.trim().toLowerCase());
 const nombreSucursal = (id) => sucursales.find((s) => s.id === id)?.nombre;
@@ -134,6 +148,34 @@ export function createMockRepository(usuario) {
         inventario = [...inventario, fila];
       }
       return delay(fila);
+    },
+
+    // ---------- Notificaciones (mismas reglas que api/src/services/notificacionesService.js) ----------
+    async listNotificaciones({ soloNoLeidas, limite = 50 } = {}) {
+      const solo = soloNoLeidas === true || soloNoLeidas === 'true';
+      const res = notificaciones
+        .filter((n) => n.id_usuario === usuario.id && (!solo || !n.leida))
+        .sort((a, b) => b.creada_en.localeCompare(a.creada_en) || b.id - a.id)
+        .slice(0, Number(limite))
+        .map(sinDueno);
+      return delay(res);
+    },
+
+    resumenNotificaciones: async () =>
+      delay({ no_leidas: notificaciones.filter((n) => n.id_usuario === usuario.id && !n.leida).length }),
+
+    async marcarNotificacionLeida(id) {
+      // Un aviso ajeno responde igual que uno inexistente, para no revelar que existe
+      const n = notificaciones.find((x) => x.id === Number(id) && x.id_usuario === usuario.id);
+      if (!n) throw new ApiError(404, 'NO_ENCONTRADO', 'No se encontró lo que buscabas.');
+      n.leida = true;
+      return delay(sinDueno(n));
+    },
+
+    async marcarNotificacionesLeidas() {
+      const mias = notificaciones.filter((n) => n.id_usuario === usuario.id && !n.leida);
+      mias.forEach((n) => { n.leida = true; });
+      return delay({ marcadas: mias.length });
     },
   };
 }
