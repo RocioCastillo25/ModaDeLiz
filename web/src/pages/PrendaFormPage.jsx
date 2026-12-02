@@ -21,7 +21,7 @@ export default function PrendaFormPage() {
   const location = useLocation();
   const [errorEnvio, setErrorEnvio] = useState(location.state?.errorFoto ?? null);
   // Al regresar a la ficha, su "Volver" sigue llevando a donde estaba (catálogo o existencias con sus filtros)
-  const volverFicha = { volver: location.state?.volver ?? { a: '/', texto: 'Volver al catálogo' } };
+  const volverFicha = { volver: location.state?.volver ?? { a: '/catalogo', texto: 'Volver al catálogo' } };
   const [confirmarBaja, setConfirmarBaja] = useState(false);
   const [archivo, setArchivo] = useState(null);       // imagen elegida, aún sin subir
   const [previaLocal, setPreviaLocal] = useState(null);
@@ -109,7 +109,7 @@ export default function PrendaFormPage() {
     setEnviando(true);
     try {
       await repo.desactivarPrenda(id);
-      navigate('/', { state: { aviso: 'La prenda se desactivó y ya no aparece en el catálogo.' } });
+      navigate('/catalogo', { state: { aviso: 'La prenda se desactivó y ya no aparece en el catálogo.' } });
     } catch (err) {
       setErrorEnvio(err.message);
       setEnviando(false);
@@ -129,7 +129,7 @@ export default function PrendaFormPage() {
 
   return (
     <section className="formulario-pagina">
-      <Link to={esNueva ? '/' : `/prendas/${id}`} state={volverFicha} className="volver">← {esNueva ? 'Volver al catálogo' : 'Volver a la ficha'}</Link>
+      <Link to={esNueva ? '/catalogo' : `/prendas/${id}`} state={volverFicha} className="volver">← {esNueva ? 'Volver al catálogo' : 'Volver a la ficha'}</Link>
       <div className="encabezado"><h1>{esNueva ? 'Nueva prenda' : 'Editar prenda'}</h1></div>
 
       {errorEnvio && <p className="mensaje falla" role="alert">{errorEnvio}</p>}
@@ -180,7 +180,7 @@ export default function PrendaFormPage() {
           <button className="btn" type="submit" disabled={enviando}>
             {enviando ? 'Guardando…' : esNueva ? 'Dar de alta' : 'Guardar cambios'}
           </button>
-          <Link to={esNueva ? '/' : `/prendas/${id}`} state={volverFicha} className="btn secundario">Cancelar</Link>
+          <Link to={esNueva ? '/catalogo' : `/prendas/${id}`} state={volverFicha} className="btn secundario">Cancelar</Link>
         </div>
       </form>
 

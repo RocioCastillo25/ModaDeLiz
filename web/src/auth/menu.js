@@ -2,7 +2,8 @@
 // aquí (con los roles que pueden verla) y su <Route> en App.jsx.
 // Los empleados no usan la web (App.jsx les muestra "Usa la app móvil").
 export const ENLACES = [
-  { to: '/', texto: 'Catálogo', roles: ['administrador', 'gerente'], end: true },
+  { to: '/', texto: 'Inicio', roles: ['administrador', 'gerente'], end: true },
+  { to: '/catalogo', texto: 'Catálogo', roles: ['administrador', 'gerente'] },
   { to: '/existencias', texto: 'Existencias', roles: ['administrador', 'gerente'] },
   { to: '/traspasos', texto: 'Traspasos', roles: ['administrador', 'gerente'] },
   { to: '/carga', texto: 'Carga inicial', roles: ['administrador', 'gerente'] },
