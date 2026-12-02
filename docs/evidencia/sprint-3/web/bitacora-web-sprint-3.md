@@ -28,6 +28,7 @@ Que la administradora y los gerentes atiendan desde la web las solicitudes de tr
 | 2 dic | **Campana de avisos**: contador de no leídos, lista, "solo sin leer", "marcar todas" y enlace al traspaso | [PR #59](https://github.com/RocioCastillo25/ModaDeLiz/pull/59) |
 | 2 dic | Actualización de #57, #58 y #59 con `develop` (traspasos ya integrados) y resolución de conflictos | Los tres sin conflictos con `develop` |
 | 2 dic | Rama local con todos los PRs de la web juntos, pruebas y capturas | 112 pruebas en verde; 5 capturas de este sprint |
+| 2 dic | Corrección del contador del menú: el detalle del traspaso avisa al menú después de cada cambio | Commit en el PR #57; probado: el número baja al rechazar sin cambiar de pantalla |
 
 ## 3. Qué hace la web en este sprint
 
@@ -65,5 +66,5 @@ El movimiento de inventario que genera recibir el traspaso se ve en el historial
 ## 6. Pendientes y hallazgos
 
 - **Revisión de PRs:** #57 y #59 esperan la aprobación de otra persona del equipo.
-- **Contador del menú:** después de aprobar o recibir en la página de detalle de un traspaso, el número del menú se actualiza hasta cambiar de pantalla. Se corrige al integrar #57, haciendo que el detalle avise al menú.
+- **Contador del menú (corregido en #57):** al probar todo junto, el número del menú no cambiaba después de aprobar o recibir en el detalle de un traspaso hasta cambiar de pantalla. Ahora el detalle avisa al menú en cuanto cambia el estado.
 - **API real:** falta probar el flujo con Docker, Keycloak y la base de datos.

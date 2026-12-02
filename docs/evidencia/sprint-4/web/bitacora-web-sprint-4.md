@@ -32,6 +32,7 @@ Que la administradora tenga **reportes, alertas de stock bajo, gestión de usuar
 | 2 dic | **Historial de movimientos** de cada existencia (alta, venta, traspaso y ajuste, con quién y cuándo) | [PR #61](https://github.com/RocioCastillo25/ModaDeLiz/pull/61), encima de #60 |
 | 2 dic | **Página de inicio** y **README** de la web | [PR #62](https://github.com/RocioCastillo25/ModaDeLiz/pull/62), encima de #61; el catálogo pasa a `/catalogo` |
 | 2 dic | Rama local con todos los PRs de la web, resolución de conflictos, pruebas y capturas | 112 pruebas en verde, compilación correcta, 10 capturas |
+| 2 dic | Corrección de la tabla de usuarios para que quepa junto al menú lateral | Commit en el PR #58; la tabla ya no necesita barra de desplazamiento a 1280 px |
 
 ## 3. Qué hace la web en este sprint
 
@@ -65,13 +66,13 @@ Que la administradora tenga **reportes, alertas de stock bajo, gestión de usuar
 | `06-reporte-existencias.jpg` | Reporte de existencias por sucursal con descarga en PDF y Excel |
 | `07-reporte-mas-vendidos.jpg` | Prendas más vendidas con periodo y número de prendas |
 | `08-reporte-stock-bajo.jpg` | Reporte de stock bajo y agotadas |
-| `09-usuarios-lista.jpg` | Lista de usuarios con resumen por rol y filtros |
+| `09-usuarios-lista.jpg` | Lista de usuarios con resumen por rol y filtros (nombre y correo en una columna para que quepa con el menú) |
 | `10-usuario-nuevo-validacion.jpg` | Alta de usuario con validación (correo inválido, sucursal obligatoria, usuario sugerido) |
 
 ## 6. Pendientes y hallazgos
 
 - **Revisión y fusión:** #56 a #62 esperan la aprobación de otra persona. El orden recomendado es #56 → #57 → #58 → #59 → #60 → #61 → #62. Los conflictos entre ellos ya se resolvieron en la rama local de integración; son de "dejar ambos" en el menú, las rutas, los estilos y el modo demo.
-- **Tabla de usuarios con el menú lateral:** en pantallas de 1280 px, la columna de botones queda fuera y aparece una barra de desplazamiento. Hay que ajustarla al integrar #57 y #58.
+- **Tabla de usuarios con el menú lateral (corregido en #58):** al probar todo junto, la columna de botones quedaba fuera a 1280 px. Ahora el nombre y el correo comparten columna y la fecha de alta se oculta en pantallas angostas.
 - **Texto de la alerta de stock bajo (#56):** dice "6 con stock bajo, 1 agotada(s)" porque cuenta la agotada dentro de las 6. El reporte y el inicio dicen "5 con stock bajo, 1 agotada". Conviene unificar el texto.
 - **Historial en la API:** `GET /inventario/{id}/historial` no revisa la sucursal del gerente. La web solo muestra el enlace en su sucursal, pero la regla debe agregarse en la API (Integrante 1).
 - **Prueba de extremo a extremo** con Docker, Keycloak y la base de datos: crear un usuario e iniciar sesión con él, aprobar y recibir un traspaso, y descargar un reporte en PDF.
