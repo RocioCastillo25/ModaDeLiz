@@ -18,7 +18,7 @@ module.exports = {
     if (categoria) add('p.categoria ILIKE ?', categoria);
 
     const inv = [];
-    if (talla) { params.push(talla); inv.push(`i.talla = $${params.length}`); }
+    if (talla) { params.push(talla); inv.push(`UPPER(i.talla) = UPPER($${params.length})`); }
     if (color) { params.push(color); inv.push(`i.color ILIKE $${params.length}`); }
     if (sucursalId) { params.push(sucursalId); inv.push(`i.id_sucursal = $${params.length}`); }
     if (inv.length) where.push(`EXISTS (SELECT 1 FROM inventario_sucursal i WHERE i.id_prenda = p.id AND ${inv.join(' AND ')})`);
