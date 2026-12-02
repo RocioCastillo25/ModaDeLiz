@@ -4,6 +4,7 @@
 export const ENLACES = [
   { to: '/', texto: 'Catálogo', roles: ['administrador', 'gerente'], end: true },
   { to: '/existencias', texto: 'Existencias', roles: ['administrador', 'gerente'] },
+  { to: '/traspasos', texto: 'Traspasos', roles: ['administrador', 'gerente'] },
   { to: '/carga', texto: 'Carga inicial', roles: ['administrador', 'gerente'] },
 ];
 
