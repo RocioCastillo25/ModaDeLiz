@@ -12,6 +12,12 @@ export function createApiRepository(http) {
     crearPrenda: (datos) => http.post('/prendas', datos),
     actualizarPrenda: (id, datos) => http.put(`/prendas/${id}`, datos),
     desactivarPrenda: (id) => http.del(`/prendas/${id}`),
+    // POST /prendas/{id}/foto (multipart, campo `foto`): devuelve la ficha con su nueva foto_url
+    subirFoto: (id, archivo) => {
+      const datos = new FormData();
+      datos.append('foto', archivo);
+      return http.post(`/prendas/${id}/foto`, datos);
+    },
 
     listInventario: (filtros) => http.get(`/inventario${toQuery(filtros)}`),
     fijarExistencia: (datos) => http.put('/inventario', datos),

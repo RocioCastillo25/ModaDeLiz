@@ -21,15 +21,17 @@ const MENSAJES = {
 export function createHttpClient({ baseUrl, getToken }) {
   async function request(method, path, body) {
     const token = await getToken();
+    // Con FormData (subida de archivos) el navegador pone el Content-Type multipart con su boundary.
+    const esArchivo = body instanceof FormData;
     let res;
     try {
       res = await fetch(`${baseUrl}${path}`, {
         method,
         headers: {
-          'Content-Type': 'application/json',
+          ...(esArchivo ? {} : { 'Content-Type': 'application/json' }),
           ...(token ? { Authorization: `Bearer ${token}` } : {}),
         },
-        body: body === undefined ? undefined : JSON.stringify(body),
+        body: body === undefined || esArchivo ? body : JSON.stringify(body),
       });
     } catch {
       throw new ApiError(0, 'SIN_CONEXION', MENSAJES[0]);

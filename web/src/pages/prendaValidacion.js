@@ -20,9 +20,6 @@ export function validarPrenda(f, esNueva) {
   if (max(f.marca, 80)) e.marca = 'Máximo 80 caracteres.';
   if (max(f.categoria, 80)) e.categoria = 'Máximo 80 caracteres.';
   if (max(f.temporada, 40)) e.temporada = 'Máximo 40 caracteres.';
-  if (f.foto_url.trim()) {
-    try { new URL(f.foto_url.trim()); } catch { e.foto_url = 'Escribe una dirección completa, por ejemplo https://…'; }
-  }
   if (!/^\d+$/.test(String(f.umbral_alerta).trim())) e.umbral_alerta = 'Escribe un número entero de 0 en adelante.';
   return e;
 }
@@ -37,8 +34,7 @@ export function aCuerpo(f, esNueva) {
     marca: texto(f.marca) || (esNueva ? undefined : ''),
     categoria: texto(f.categoria) || (esNueva ? undefined : ''),
     temporada: texto(f.temporada) || (esNueva ? undefined : ''),
-    // La API exige una URL válida, así que una foto vacía nunca se envía.
-    foto_url: texto(f.foto_url) || undefined,
+    // La foto no viaja aquí: se sube como archivo con POST /prendas/{id}/foto después de guardar.
   };
   if (esNueva) cuerpo.codigo_barras = texto(f.codigo_barras);
   return cuerpo;

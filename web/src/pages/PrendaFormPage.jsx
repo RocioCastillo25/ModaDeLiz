@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { useRepo } from '../auth/AuthProvider';
 import { Cargando, ErrorMensaje } from '../components/Estados';
+import { TIPOS_FOTO, urlFoto, validarFoto } from '../api/fotos';
 import { PRENDA_VACIA, aCuerpo, aFormulario, validarPrenda } from './prendaValidacion';
 
 const TEMPORADAS = ['Primavera-Verano', 'Otono-Invierno', 'Todo el anio'];
@@ -17,8 +18,35 @@ export default function PrendaFormPage() {
   const [errores, setErrores] = useState({});
   const [carga, setCarga] = useState({ cargando: !esNueva, error: null });
   const [enviando, setEnviando] = useState(false);
-  const [errorEnvio, setErrorEnvio] = useState(null);
+  // Si al dar de alta la prenda se guardó pero la foto falló, se llega aquí (edición) con ese aviso.
+  const location = useLocation();
+  const [errorEnvio, setErrorEnvio] = useState(location.state?.errorFoto ?? null);
   const [confirmarBaja, setConfirmarBaja] = useState(false);
+  const [archivo, setArchivo] = useState(null);       // imagen elegida, aún sin subir
+  const [previaLocal, setPreviaLocal] = useState(null);
+  const [errorFoto, setErrorFoto] = useState(null);
+
+  // Libera la URL temporal de la vista previa al cambiar de imagen o salir del formulario
+  useEffect(() => () => { if (previaLocal) URL.revokeObjectURL(previaLocal); }, [previaLocal]);
+
+  const vistaPrevia = previaLocal || urlFoto(form.foto_url);
+
+  function elegirFoto(e) {
+    const elegido = e.target.files?.[0];
+    e.target.value = '';   // permite volver a elegir el mismo archivo
+    if (!elegido) return;
+    const problema = validarFoto(elegido);
+    setErrorFoto(problema);
+    if (problema) return;
+    setArchivo(elegido);
+    setPreviaLocal(URL.createObjectURL(elegido));
+  }
+
+  function quitarFoto() {
+    setArchivo(null);
+    setPreviaLocal(null);
+    setErrorFoto(null);
+  }
 
   useEffect(() => {
     if (esNueva) return;
@@ -43,6 +71,18 @@ export default function PrendaFormPage() {
     try {
       const cuerpo = aCuerpo(form, esNueva);
       const prenda = esNueva ? await repo.crearPrenda(cuerpo) : await repo.actualizarPrenda(id, cuerpo);
+      if (archivo) {
+        try {
+          await repo.subirFoto(prenda.id, archivo);
+        } catch (err) {
+          // Los datos ya quedaron guardados: solo falta la foto. Al dar de alta se pasa a edición
+          // para no volver a crear la prenda al reintentar.
+          const mensaje = `Los datos se guardaron, pero la foto no se pudo subir: ${err.message}`;
+          setErrorEnvio(mensaje);
+          if (esNueva) navigate(`/prendas/${prenda.id}/editar`, { replace: true, state: { errorFoto: mensaje } });
+          return;
+        }
+      }
       navigate(`/prendas/${prenda.id}`, { state: { aviso: esNueva ? 'Prenda dada de alta.' : 'Cambios guardados.' } });
     } catch (err) {
       if (err.code === 'CODIGO_DUPLICADO' || err.code === 'DUPLICADO') {
@@ -111,8 +151,23 @@ export default function PrendaFormPage() {
           </label>
           {campo('umbral_alerta', 'Alerta de stock bajo (piezas)', { type: 'number', min: 0, step: 1 })}
         </div>
-        {campo('foto_url', 'Foto (dirección web)', { type: 'url', placeholder: 'https://…' })}
-        {form.foto_url && !errores.foto_url && <img src={form.foto_url} alt="Vista previa" className="vista-previa" />}
+        <div className="campo">
+          <span>Foto</span>
+          <div className="subir-foto">
+            {vistaPrevia
+              ? <img src={vistaPrevia} alt="Vista previa de la foto" className="vista-previa" />
+              : <div className="vista-previa sin-foto">Sin foto</div>}
+            <div className="subir-foto-acciones">
+              <label className={`btn secundario${enviando ? ' deshabilitado' : ''}`}>
+                {vistaPrevia ? 'Cambiar imagen' : 'Subir imagen'}
+                <input type="file" accept={TIPOS_FOTO.join(',')} onChange={elegirFoto} disabled={enviando} className="oculto-visual" />
+              </label>
+              {archivo && <button type="button" className="btn-texto" onClick={quitarFoto} disabled={enviando}>Quitar</button>}
+              <span className="ayuda">{archivo ? archivo.name : 'JPG, PNG o WebP de hasta 5 MB.'}</span>
+              {errorFoto && <span className="error-campo" role="alert">{errorFoto}</span>}
+            </div>
+          </div>
+        </div>
 
         <div className="acciones">
           <button className="btn" type="submit" disabled={enviando}>
