@@ -288,3 +288,12 @@ fieldset:disabled .opcion-rol { cursor: not-allowed; opacity: .7; }
 .fila-inactiva td strong { font-weight: 600; }
 .celda-acciones .acciones { gap: .4rem; flex-wrap: nowrap; justify-content: flex-end; }
 .celda-acciones .btn { padding: .4rem .8rem; font-size: .88rem; }
+
+/* Traspasos entre sucursales */
+.badge.info { background: #e9e3fb; color: #4a2fb0; }
+.mensaje.info { background: #e9e3fb; color: #4a2fb0; }
+.solo-lectores { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.confirmacion { margin-top: 1rem; border: 1px solid var(--rosa-pastel); }
+.confirmacion p { margin: 0 0 .8rem; }
+.datos + .tabla-contenedor, .tarjeta.datos { margin-bottom: 1rem; }
+.encabezado .badge { margin-left: .2rem; }

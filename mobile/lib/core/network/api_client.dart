@@ -25,6 +25,9 @@ class ApiClient {
 
   final Dio _dio;
 
+  /// Dirección base de la API con la que se hacen las peticiones.
+  String get baseUrl => _dio.options.baseUrl;
+
   /// Envía un POST con JSON y devuelve el cuerpo. Lanza [ApiException] si falla.
   Future<Map<String, dynamic>> post(String path, {Object? data}) async {
     final body = await _send(
