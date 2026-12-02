@@ -21,6 +21,8 @@ export function createApiRepository(http) {
 
     listInventario: (filtros) => http.get(`/inventario${toQuery(filtros)}`),
     fijarExistencia: (datos) => http.put('/inventario', datos),
+    // Movimientos de una existencia (alta, venta, traspaso, ajuste), más recientes primero
+    historialInventario: (id) => http.get(`/inventario/${id}/historial`),
 
     // Traspasos entre sucursales: la API filtra por rol (el gerente solo ve los de su sucursal)
     listTraspasos: (filtros) => http.get(`/traspasos${toQuery(filtros)}`),

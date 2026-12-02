@@ -90,7 +90,7 @@ export default function ExistenciasPage() {
         <div className="tabla-contenedor tarjeta">
           <table>
             <thead>
-              <tr><th>Código</th><th>Prenda</th><th>Sucursal</th><th>Talla</th><th>Color</th><th className="num">Piezas</th></tr>
+              <tr><th>Código</th><th>Prenda</th><th>Sucursal</th><th>Talla</th><th>Color</th><th className="num">Piezas</th><th><span className="oculto-visual">Historial</span></th></tr>
             </thead>
             <tbody>
               {visibles.map((f) => (
@@ -101,6 +101,12 @@ export default function ExistenciasPage() {
                   <td>{f.talla}</td>
                   <td>{f.color}</td>
                   <td className="num"><Existencia cantidad={f.cantidad} umbral={f.umbral_alerta} /></td>
+                  <td>
+                    <Link to={`/existencias/${f.id}/historial`} state={{ fila: f, ...estadoVolver(location, 'Volver a existencias') }}
+                      className="enlace-historial" aria-label={`Historial de ${f.descripcion} talla ${f.talla} ${f.color} en ${f.sucursal}`}>
+                      Historial
+                    </Link>
+                  </td>
                 </tr>
               ))}
             </tbody>
