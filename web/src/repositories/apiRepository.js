@@ -21,5 +21,10 @@ export function createApiRepository(http) {
 
     listInventario: (filtros) => http.get(`/inventario${toQuery(filtros)}`),
     fijarExistencia: (datos) => http.put('/inventario', datos),
+
+    // Traspasos entre sucursales: la API filtra por rol (el gerente solo ve los de su sucursal)
+    listTraspasos: (filtros) => http.get(`/traspasos${toQuery(filtros)}`),
+    getTraspaso: (id) => http.get(`/traspasos/${id}`),
+    cambiarEstadoTraspaso: (id, estado) => http.patch(`/traspasos/${id}/estado`, { estado }),
   };
 }

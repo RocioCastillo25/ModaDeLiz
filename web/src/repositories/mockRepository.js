@@ -2,6 +2,7 @@
 // Permite usar y presentar la web sin Docker. Replica las reglas básicas de la API
 // (código de barras único, cantidades no negativas, gerente limitado a su sucursal).
 import { ApiError } from '../api/httpClient.js';
+import { puedeCambiarEstado, puedeVer, transicionValida } from '../pages/traspasos.js';
 
 const sucursales = [
   { id: 1, nombre: 'Huauchinango', ubicacion: 'Matriz - Huauchinango, Puebla' },
@@ -25,6 +26,36 @@ let inventario = [
   [4, 3, 'M', 'Gris', 5], [4, 1, 'G', 'Gris', 1],
 ].map(([id_prenda, id_sucursal, talla, color, cantidad], i) => ({ id: i + 1, id_prenda, id_sucursal, talla, color, cantidad }));
 
+// Traspasos de ejemplo, uno por estado, para probar la mesa de control sin la API.
+// Las personas son las de los usuarios demo (ids 1 y 2) más sus compañeros de otras sucursales.
+const personas = {
+  1: 'Dueña Moda de Liz', 2: 'Gerente Huauchinango', 3: 'Empleado Zacatlán', 4: 'Empleado Chignahuapan',
+  5: 'Gerente Zacatlán', 6: 'Gerente Chignahuapan', 8: 'Gerente Ahuazotepec',
+};
+const nombrePersona = (id) => personas[id] ?? `Usuario ${id}`;
+const hace = (horas) => new Date(Date.now() - horas * 3600 * 1000).toISOString();
+const renglon = (id_prenda, talla, color, cantidad) => {
+  const p = prendas.find((x) => x.id === id_prenda);
+  return { id_prenda, codigo_barras: p.codigo_barras, descripcion: p.descripcion, talla, color, cantidad };
+};
+const nuevoTraspaso = (id, estado, horas, origen, destino, solicita, aprueba, detalle) => ({
+  id, estado,
+  id_sucursal_origen: origen, sucursal_origen: sucursales.find((s) => s.id === origen).nombre,
+  id_sucursal_destino: destino, sucursal_destino: sucursales.find((s) => s.id === destino).nombre,
+  usuario_solicita: solicita, solicitante: nombrePersona(solicita),
+  usuario_aprueba: aprueba ?? null, aprobador: aprueba ? nombrePersona(aprueba) : null,
+  fecha_solicitud: hace(horas), fecha_actualizacion: hace(horas),
+  detalle,
+});
+const traspasos = [
+  nuevoTraspaso(1, 'SOLICITADO', 2, 1, 2, 3, null, [renglon(1, 'M', 'Blanco', 2), renglon(2, '28', 'Azul', 1)]),
+  nuevoTraspaso(2, 'APROBADO', 20, 1, 3, 4, 2, [renglon(2, '28', 'Azul', 2)]),
+  nuevoTraspaso(3, 'EN_CAMINO', 30, 4, 1, 2, 8, [renglon(2, '28', 'Azul', 3)]),
+  nuevoTraspaso(4, 'RECIBIDO', 72, 2, 1, 2, 5, [renglon(1, 'M', 'Blanco', 1)]),
+  nuevoTraspaso(5, 'RECHAZADO', 48, 3, 2, 3, 6, [renglon(4, 'M', 'Gris', 2)]),
+  nuevoTraspaso(6, 'SOLICITADO', 26, 2, 1, 2, null, [renglon(3, 'CH', 'Rosa', 1)]),
+];
+
 const delay = (v) => new Promise((r) => setTimeout(() => r(structuredClone(v)), 250));
 const incluye = (txt, q) => (txt || '').toLowerCase().includes(q.trim().toLowerCase());
 const nombreSucursal = (id) => sucursales.find((s) => s.id === id)?.nombre;
@@ -39,6 +70,31 @@ export function createMockRepository(usuario) {
     inventario
       .filter((i) => i.id_prenda === idPrenda)
       .map((i) => ({ id: i.id, id_sucursal: i.id_sucursal, sucursal: nombreSucursal(i.id_sucursal), talla: i.talla, color: i.color, cantidad: i.cantidad }));
+  const traspasoVisible = (id) => {
+    const t = traspasos.find((x) => x.id === Number(id));
+    if (!t) throw new ApiError(404, 'NO_ENCONTRADO', 'No se encontró lo que buscabas.');
+    if (!puedeVer(usuario, t)) throw new ApiError(403, 'PROHIBIDO', 'No puedes ver este traspaso');
+    return t;
+  };
+  // Resta del origen y suma al destino. Primero se revisa todo, para no dejar un movimiento a medias.
+  const moverStock = (t) => {
+    const fila = (idSucursal, d) => inventario.find((i) => i.id_prenda === d.id_prenda && i.id_sucursal === idSucursal
+      && i.talla === d.talla && i.color.toLowerCase() === d.color.toLowerCase());
+    for (const d of t.detalle) {
+      const origen = fila(t.id_sucursal_origen, d);
+      if (!origen || origen.cantidad < d.cantidad) {
+        throw new ApiError(409, 'STOCK_INSUFICIENTE',
+          `El origen ya no tiene ${d.cantidad} pieza(s) de "${d.descripcion}" talla ${d.talla} color ${d.color} (tiene ${origen?.cantidad ?? 0})`);
+      }
+    }
+    for (const d of t.detalle) {
+      const origen = fila(t.id_sucursal_origen, d);
+      origen.cantidad -= d.cantidad;
+      const destino = fila(t.id_sucursal_destino, d);
+      if (destino) destino.cantidad += d.cantidad;
+      else inventario = [...inventario, { id: Math.max(0, ...inventario.map((i) => i.id)) + 1, id_prenda: d.id_prenda, id_sucursal: t.id_sucursal_destino, talla: origen.talla, color: origen.color, cantidad: d.cantidad }];
+    }
+  };
   const buscarPrenda = (id) => {
     const p = prendas.find((x) => x.id === Number(id));
     if (!p) throw new ApiError(404, 'NO_ENCONTRADO', 'No se encontró lo que buscabas.');
@@ -134,6 +190,39 @@ export function createMockRepository(usuario) {
         inventario = [...inventario, fila];
       }
       return delay(fila);
+    },
+
+    async listTraspasos({ estado, sucursalId } = {}) {
+      const suc = sucursalId ? Number(sucursalId) : undefined;
+      const res = traspasos
+        .filter((t) => puedeVer(usuario, t))
+        .filter((t) => !estado || t.estado === estado)
+        .filter((t) => !suc || t.id_sucursal_origen === suc || t.id_sucursal_destino === suc)
+        .sort((a, b) => b.fecha_solicitud.localeCompare(a.fecha_solicitud) || b.id - a.id);
+      return delay(res);
+    },
+
+    async getTraspaso(id) {
+      return delay(traspasoVisible(id));
+    },
+
+    // Mismas reglas y errores que PATCH /traspasos/{id}/estado. Al recibir se mueve el stock.
+    async cambiarEstadoTraspaso(id, estado) {
+      const t = traspasoVisible(id);
+      if (!puedeCambiarEstado(usuario, t, estado)) {
+        throw new ApiError(403, 'PROHIBIDO', `Tu rol o sucursal no puede marcar este traspaso como ${estado}`);
+      }
+      if (!transicionValida(t.estado, estado)) {
+        throw new ApiError(409, 'TRANSICION_NO_PERMITIDA', `No se puede pasar de ${t.estado} a ${estado}`);
+      }
+      if (estado === 'RECIBIDO') moverStock(t);
+      t.estado = estado;
+      t.fecha_actualizacion = new Date().toISOString();
+      if (estado === 'APROBADO' || estado === 'RECHAZADO') {
+        t.usuario_aprueba = usuario.id;
+        t.aprobador = usuario.nombre;
+      }
+      return delay(t);
     },
   };
 }
