@@ -288,6 +288,12 @@ fieldset:disabled .opcion-rol { cursor: not-allowed; opacity: .7; }
 .fila-inactiva td strong { font-weight: 600; }
 .celda-acciones .acciones { gap: .4rem; flex-wrap: nowrap; justify-content: flex-end; }
 .celda-acciones .btn { padding: .4rem .8rem; font-size: .88rem; }
+/* La tabla debe caber junto al menú lateral: nombre y correo en una celda que puede partirse en líneas,
+   y la fecha de alta se oculta en pantallas angostas */
+.tabla-usuarios .celda-persona { white-space: normal; min-width: 200px; }
+.tabla-usuarios .correo { display: block; font-size: .85rem; color: var(--texto-2); overflow-wrap: anywhere; }
+.tabla-usuarios .celda-acciones { width: 1%; }
+@media (max-width: 1280px) { .tabla-usuarios .col-alta { display: none; } }
 
 /* Traspasos entre sucursales */
 .badge.info { background: #e9e3fb; color: #4a2fb0; }

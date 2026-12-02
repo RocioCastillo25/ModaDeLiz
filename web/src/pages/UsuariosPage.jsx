@@ -110,9 +110,9 @@ export default function UsuariosPage() {
       {lista.datos && visibles.length === 0 && <Vacio texto="No hay usuarios con estos filtros." />}
       {lista.datos && visibles.length > 0 && (
         <div className="tabla-contenedor tarjeta">
-          <table>
+          <table className="tabla-usuarios">
             <thead>
-              <tr><th>Nombre</th><th>Correo</th><th>Rol</th><th>Sucursal</th><th>Estado</th><th>Alta</th><th><span className="oculto-visual">Acciones</span></th></tr>
+              <tr><th>Persona</th><th>Rol</th><th>Sucursal</th><th>Estado</th><th className="col-alta">Alta</th><th><span className="oculto-visual">Acciones</span></th></tr>
             </thead>
             <tbody>
               {visibles.map((u) => {
@@ -120,12 +120,14 @@ export default function UsuariosPage() {
                 const ocupado = trabajando === u.id;
                 return (
                   <tr key={u.id} className={u.activo ? '' : 'fila-inactiva'}>
-                    <td><strong>{u.nombre}</strong>{soyYo && <span className="etiqueta-yo">Tú</span>}</td>
-                    <td>{u.email}</td>
+                    <td className="celda-persona">
+                      <strong>{u.nombre}</strong>{soyYo && <span className="etiqueta-yo">Tú</span>}
+                      <span className="correo">{u.email}</span>
+                    </td>
                     <td><span className={`rol rol-${u.rol}`}>{ROL_TEXTO[u.rol]}</span></td>
                     <td>{u.id_sucursal_asignada ? nombreSucursal(u.id_sucursal_asignada) : 'Todas'}</td>
                     <td>{u.activo ? <span className="badge ok">Activa</span> : <span className="badge agotado">Desactivada</span>}</td>
-                    <td className="texto-secundario">{fecha.format(new Date(u.creado_en))}</td>
+                    <td className="texto-secundario col-alta">{fecha.format(new Date(u.creado_en))}</td>
                     <td className="celda-acciones">
                       {porDesactivar === u.id ? (
                         <span className="acciones">
