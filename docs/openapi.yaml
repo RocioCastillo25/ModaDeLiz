@@ -112,8 +112,8 @@ paths:
         - { name: q, in: query, description: Texto en descripción o marca, schema: { type: string } }
         - { name: codigo, in: query, schema: { type: string } }
         - { name: categoria, in: query, schema: { type: string } }
-        - { name: talla, in: query, schema: { type: string } }
-        - { name: color, in: query, schema: { type: string } }
+        - { name: talla, in: query, description: 'Talla completa, sin distinguir mayúsculas (m encuentra M)', schema: { type: string } }
+        - { name: color, in: query, description: 'Color completo, sin distinguir mayúsculas; los acentos sí cuentan', schema: { type: string } }
         - { name: sucursalId, in: query, schema: { type: integer } }
       responses:
         '200': { description: Resultados, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/PrendaResumen' } } } } }

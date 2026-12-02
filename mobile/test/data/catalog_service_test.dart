@@ -195,6 +195,44 @@ void main() {
     });
   });
 
+  group('ApiPrendaRepository: fotos', () {
+    const subida = '/uploads/prendas/prenda-1-ab12.png';
+
+    test('la búsqueda pide la foto subida al servidor de la API', () async {
+      final repo = ApiPrendaRepository(
+        _service(_Adapter(200, [
+          {'id': 1, 'codigo_barras': '7501', 'descripcion': 'Blusa', 'foto_url': subida},
+        ])),
+      );
+      final list = await repo.search(SearchFilters());
+      expect(list.single.photoUrl, 'https://api.prueba$subida');
+    });
+
+    test('la ficha, por identificador y por código, también la completa', () async {
+      final repo = ApiPrendaRepository(
+        _service(_Adapter(200, {..._ficha, 'foto_url': subida})),
+      );
+      expect((await repo.getById(1)).prenda.photoUrl, 'https://api.prueba$subida');
+      expect(
+        (await repo.getByBarcode('7501')).prenda.photoUrl,
+        'https://api.prueba$subida',
+      );
+    });
+
+    test('un enlace externo se usa tal cual', () async {
+      const externa = 'https://cdn.ejemplo.com/blusa.jpg';
+      final repo = ApiPrendaRepository(
+        _service(_Adapter(200, {..._ficha, 'foto_url': externa})),
+      );
+      expect((await repo.getById(1)).prenda.photoUrl, externa);
+    });
+
+    test('sin foto no se inventa una dirección', () async {
+      final repo = ApiPrendaRepository(_service(_Adapter(200, _ficha)));
+      expect((await repo.getById(1)).prenda.photoUrl, isNull);
+    });
+  });
+
   group('ApiInventarioRepository: ventas', () {
     test('201 devuelve la existencia que informa la API', () async {
       final repo = ApiInventarioRepository(_service(_Adapter(201, _existencia)));

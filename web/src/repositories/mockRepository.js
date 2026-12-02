@@ -58,7 +58,7 @@ export function createMockRepository(usuario) {
         .filter((p) => {
           if (!talla && !color && !sucursalId) return true;
           return inventario.some((i) => i.id_prenda === p.id
-            && (!talla || i.talla === talla)
+            && (!talla || i.talla.toUpperCase() === talla.trim().toUpperCase())
             && (!color || incluye(i.color, color))
             && (!sucursalId || i.id_sucursal === Number(sucursalId)));
         })

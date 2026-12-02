@@ -26,8 +26,12 @@ class PrendaDto {
   final int? totalStock;
 
   /// Crea el DTO desde el JSON de la lista o de la ficha. Si falta un dato
-  /// obligatorio, falla con [CatalogFailureType.server].
-  factory PrendaDto.fromJson(Map<String, dynamic> json) {
+  /// obligatorio, falla con [CatalogFailureType.server]. Con [apiBaseUrl], la
+  /// ruta de una foto subida se convierte en una dirección completa.
+  factory PrendaDto.fromJson(
+    Map<String, dynamic> json, {
+    String apiBaseUrl = '',
+  }) {
     final id = json['id'];
     final barcode = json['codigo_barras'];
     final description = json['descripcion'];
@@ -44,7 +48,7 @@ class PrendaDto {
       brand: _text(json['marca']),
       category: _text(json['categoria']),
       season: _text(json['temporada']),
-      photoUrl: _text(json['foto_url']),
+      photoUrl: _photoUrl(_text(json['foto_url']), apiBaseUrl),
       alertThreshold: (json['umbral_alerta'] as num?)?.toInt(),
       totalStock: (json['existencia_total'] as num?)?.toInt(),
     );
@@ -54,6 +58,14 @@ class PrendaDto {
     if (value is! String) return null;
     final trimmed = value.trim();
     return trimmed.isEmpty ? null : trimmed;
+  }
+
+  /// La API entrega las fotos subidas como ruta relativa (`/uploads/...`) y se
+  /// piden a su origen: la dirección base sin `/api/v1`. Un enlace externo se
+  /// deja igual.
+  static String? _photoUrl(String? value, String apiBaseUrl) {
+    if (value == null || !value.startsWith('/uploads/')) return value;
+    return apiBaseUrl.replaceFirst(RegExp(r'/api/v1/?$'), '') + value;
   }
 
   /// Adapter: convierte el DTO en el modelo [Prenda].
