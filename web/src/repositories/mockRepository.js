@@ -25,6 +25,22 @@ let inventario = [
   [4, 3, 'M', 'Gris', 5], [4, 1, 'G', 'Gris', 1],
 ].map(([id_prenda, id_sucursal, talla, color, cantidad], i) => ({ id: i + 1, id_prenda, id_sucursal, talla, color, cantidad }));
 
+// Cuentas de ejemplo para la gestión de usuarios (los ids 1 y 2 son los usuarios demo).
+// `username` solo vive en Keycloak; aquí se guarda para simular su regla de usuario único.
+let usuarios = [
+  [1, 'Dueña Moda de Liz', 'liz@modadeliz.mx', 'liz', 'administrador', null, true, 400],
+  [2, 'Gerente Huauchinango', 'gerente.huauchinango@modadeliz.mx', 'gerente.huauchinango', 'gerente', 1, true, 300],
+  [3, 'Rosa Martínez', 'rosa.martinez@modadeliz.mx', 'rosa.martinez', 'gerente', 2, true, 290],
+  [10, 'Ana López', 'ana.lopez@modadeliz.mx', 'ana.lopez', 'empleado', 1, true, 120],
+  [11, 'Luis Pérez', 'luis.perez@modadeliz.mx', 'luis.perez', 'empleado', 5, true, 100],
+  [12, 'Carmen Ruiz', 'carmen.ruiz@modadeliz.mx', 'carmen.ruiz', 'empleado', 3, true, 80],
+  [13, 'Jorge Vega', 'jorge.vega@modadeliz.mx', 'jorge.vega', 'empleado', 4, false, 60],
+].map(([id, nombre, email, username, rol, id_sucursal_asignada, activo, dias]) => ({
+  id, nombre, email, username, id_keycloak: `demo-${id}`, rol, id_sucursal_asignada, activo,
+  creado_en: new Date(Date.now() - dias * 86400000).toISOString(),
+}));
+const sinUsername = ({ username: _u, ...u }) => u;
+
 const delay = (v) => new Promise((r) => setTimeout(() => r(structuredClone(v)), 250));
 const incluye = (txt, q) => (txt || '').toLowerCase().includes(q.trim().toLowerCase());
 const nombreSucursal = (id) => sucursales.find((s) => s.id === id)?.nombre;
@@ -135,5 +151,83 @@ export function createMockRepository(usuario) {
       }
       return delay(fila);
     },
+
+    // ---------- Usuarios (mismas reglas que api/src/services/usuariosService.js) ----------
+    async listUsuarios({ sucursalId, activo } = {}) {
+      soloAdmin();
+      const res = usuarios
+        .filter((u) => !sucursalId || u.id_sucursal_asignada === Number(sucursalId))
+        .filter((u) => activo === undefined || u.activo === (activo === true || activo === 'true'))
+        .map(sinUsername);
+      return delay(res);
+    },
+
+    getUsuario: async (id) => { soloAdmin(); return delay(sinUsername(buscarUsuario(id))); },
+
+    async crearUsuario({ nombre, email, username, password, rol, sucursalId }) {
+      soloAdmin();
+      if (!nombre || nombre.length < 2 || !email || !username || username.length < 3 || !password || password.length < 8) {
+        throw new ApiError(400, 'DATOS_INVALIDOS', 'La peticion tiene datos invalidos');
+      }
+      validarSucursalDe(rol, sucursalId);
+      const igual = (a, b) => a.toLowerCase() === b.toLowerCase();
+      if (usuarios.some((u) => igual(u.username, username) || igual(u.email, email))) {
+        throw new ApiError(409, 'USUARIO_DUPLICADO', 'Ya existe ese usuario o correo en Keycloak');
+      }
+      const id = Math.max(0, ...usuarios.map((u) => u.id)) + 1;
+      const nuevo = {
+        id, nombre, email, username, id_keycloak: `demo-${id}`, rol,
+        id_sucursal_asignada: sucursalId ?? null, activo: true, creado_en: new Date().toISOString(),
+      };
+      usuarios = [...usuarios, nuevo];
+      return delay(sinUsername(nuevo));
+    },
+
+    async actualizarUsuario(id, { nombre, email, rol, sucursalId }) {
+      soloAdmin();
+      const u = buscarUsuario(id);
+      validarSucursalDe(rol ?? u.rol, sucursalId ?? u.id_sucursal_asignada);
+      if (email && usuarios.some((x) => x.id !== u.id && x.email.toLowerCase() === email.toLowerCase())) {
+        throw new ApiError(409, 'DUPLICADO', 'Ya existe un registro con esos datos');
+      }
+      // Como la API (COALESCE): lo que no se envía se conserva, incluida la sucursal
+      Object.assign(u, {
+        nombre: nombre ?? u.nombre, email: email ?? u.email, rol: rol ?? u.rol,
+        id_sucursal_asignada: sucursalId ?? u.id_sucursal_asignada,
+      });
+      return delay(sinUsername(u));
+    },
+
+    async cambiarActivoUsuario(id, activo) {
+      soloAdmin();
+      const u = buscarUsuario(id);
+      if (!activo && u.id === usuario.id) {
+        throw new ApiError(400, 'AUTODESACTIVACION', 'No puedes desactivar tu propia cuenta');
+      }
+      u.activo = activo;
+      return delay(sinUsername(u));
+    },
   };
+
+  function soloAdmin() {
+    if (usuario.rol !== 'administrador') throw new ApiError(403, 'PROHIBIDO', 'No tienes permiso para esta acción.');
+  }
+}
+
+function buscarUsuario(id) {
+  const u = usuarios.find((x) => x.id === Number(id));
+  if (!u) throw new ApiError(404, 'NO_ENCONTRADO', 'No se encontró lo que buscabas.');
+  return u;
+}
+
+function validarSucursalDe(rol, sucursalId) {
+  if (!['administrador', 'gerente', 'empleado'].includes(rol)) {
+    throw new ApiError(400, 'DATOS_INVALIDOS', 'La peticion tiene datos invalidos');
+  }
+  if (rol !== 'administrador' && !sucursalId) {
+    throw new ApiError(400, 'SUCURSAL_REQUERIDA', 'Gerente y empleado necesitan una sucursal');
+  }
+  if (sucursalId && !sucursales.some((s) => s.id === Number(sucursalId))) {
+    throw new ApiError(404, 'NO_ENCONTRADO', 'No se encontró lo que buscabas.');
+  }
 }

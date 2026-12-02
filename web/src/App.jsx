@@ -8,6 +8,8 @@ import ExistenciasPage from './pages/ExistenciasPage';
 import PrendaDetallePage from './pages/PrendaDetallePage';
 import PrendaFormPage from './pages/PrendaFormPage';
 import CargaInventarioPage from './pages/CargaInventarioPage';
+import UsuariosPage from './pages/UsuariosPage';
+import UsuarioFormPage from './pages/UsuarioFormPage';
 
 export default function App() {
   const { cargando, error, demo, usuario } = useAuth();
@@ -37,6 +39,14 @@ export default function App() {
         <Route path="prendas/:id/editar" element={<PrendaFormPage />} />
         <Route path="existencias" element={<ExistenciasPage />} />
         <Route path="carga" element={<CargaInventarioPage />} />
+        {/* Gestión de usuarios: solo la administradora (la API también lo exige) */}
+        {usuario.rol === 'administrador' && (
+          <>
+            <Route path="usuarios" element={<UsuariosPage />} />
+            <Route path="usuarios/nuevo" element={<UsuarioFormPage />} />
+            <Route path="usuarios/:id/editar" element={<UsuarioFormPage />} />
+          </>
+        )}
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>

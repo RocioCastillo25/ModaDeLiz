@@ -263,3 +263,28 @@ button.cifra[aria-pressed="true"] { background: #fff7fb; outline: 2px solid var(
   .ficha { grid-template-columns: 1fr; }
   .barra { padding: .7rem 1rem; }
 }
+
+/* Gestión de usuarios */
+.grupo-form { border: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: .8rem; min-width: 0; }
+.grupo-form legend { font-weight: 700; font-size: 1rem; padding: 0; margin-bottom: .4rem; }
+.grupo-form + .grupo-form { border-top: 1px solid var(--linea); padding-top: 1rem; }
+.opciones-rol { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: .6rem; }
+.opcion-rol {
+  display: flex; gap: .55rem; align-items: flex-start; cursor: pointer;
+  border: 1px solid var(--linea); border-radius: 10px; padding: .7rem .8rem; background: #fff;
+}
+.opcion-rol > span { display: flex; flex-direction: column; gap: .2rem; }
+.opcion-rol .texto-secundario { font-size: .82rem; }
+.opcion-rol input { margin-top: .2rem; accent-color: var(--rosa); }
+.opcion-rol.elegida { border-color: var(--rosa); background: #fff7fb; box-shadow: 0 0 0 1px var(--rosa); }
+.opcion-rol:focus-within { outline: 3px solid var(--violeta); outline-offset: 2px; }
+fieldset:disabled .opcion-rol { cursor: not-allowed; opacity: .7; }
+.rol { font-size: .82rem; font-weight: 600; padding: .15rem .6rem; border-radius: 999px; }
+.rol-administrador { background: #ece6ff; color: #5236b8; }
+.rol-gerente { background: #ffe4f1; color: var(--rosa-oscuro); }
+.rol-empleado { background: rgba(58, 16, 48, .07); color: var(--texto-2); }
+.etiqueta-yo { margin-left: .5rem; font-size: .72rem; font-weight: 700; padding: .05rem .45rem; border-radius: 999px; background: var(--violeta); color: #fff; }
+.fila-inactiva td { color: var(--texto-2); }
+.fila-inactiva td strong { font-weight: 600; }
+.celda-acciones .acciones { gap: .4rem; flex-wrap: nowrap; justify-content: flex-end; }
+.celda-acciones .btn { padding: .4rem .8rem; font-size: .88rem; }
