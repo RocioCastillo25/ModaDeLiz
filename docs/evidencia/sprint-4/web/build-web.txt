@@ -1,0 +1,13 @@
+
+> checklizz-web@0.1.0 build
+> vite build
+
+vite v6.3.5 building for production...
+transforming...
+✓ 83 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.47 kB │ gzip:   0.31 kB
+dist/assets/index-E30pjoA6.css   19.25 kB │ gzip:   4.71 kB
+dist/assets/index-B68U1AVU.js   349.16 kB │ gzip: 107.08 kB
+✓ built in 757ms
