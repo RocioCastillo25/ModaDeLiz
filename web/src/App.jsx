@@ -4,6 +4,7 @@ import Layout from './components/Layout';
 import { Cargando, ErrorMensaje } from './components/Estados';
 import LoginDemoPage from './pages/LoginDemoPage';
 import CatalogoPage from './pages/CatalogoPage';
+import InicioPage from './pages/InicioPage';
 import ExistenciasPage from './pages/ExistenciasPage';
 import PrendaDetallePage from './pages/PrendaDetallePage';
 import PrendaFormPage from './pages/PrendaFormPage';
@@ -37,7 +38,8 @@ export default function App() {
   return (
     <Routes>
       <Route element={<Layout />}>
-        <Route index element={<CatalogoPage />} />
+        <Route index element={<InicioPage />} />
+        <Route path="catalogo" element={<CatalogoPage />} />
         <Route path="prendas/nueva" element={<PrendaFormPage />} />
         <Route path="prendas/:id" element={<PrendaDetallePage />} />
         <Route path="prendas/:id/editar" element={<PrendaFormPage />} />

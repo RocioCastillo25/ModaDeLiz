@@ -28,7 +28,7 @@ export default function PrendaDetallePage() {
 
   return (
     <section>
-      <Volver a="/" texto="Volver al catálogo" />
+      <Volver a="/catalogo" texto="Volver al catálogo" />
       <div className="encabezado">
         <h1>{p.descripcion}</h1>
         <Link to={`/prendas/${p.id}/editar`} state={state?.volver ? { volver: state.volver } : undefined} className="btn secundario">Editar</Link>

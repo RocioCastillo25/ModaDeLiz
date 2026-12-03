@@ -3,7 +3,8 @@
 // Los empleados no usan la web (App.jsx les muestra "Usa la app móvil").
 // `contador` indica que el enlace muestra un número de pendientes (lo calcula Layout).
 export const ENLACES = [
-  { to: '/', texto: 'Catálogo', grupo: 'Inventario', roles: ['administrador', 'gerente'], end: true },
+  { to: '/', texto: 'Inicio', grupo: 'General', roles: ['administrador', 'gerente'], end: true },
+  { to: '/catalogo', texto: 'Catálogo', grupo: 'Inventario', roles: ['administrador', 'gerente'] },
   { to: '/existencias', texto: 'Existencias', grupo: 'Inventario', roles: ['administrador', 'gerente'] },
   { to: '/carga', texto: 'Cargar o ajustar', grupo: 'Inventario', roles: ['administrador', 'gerente'] },
   { to: '/traspasos', texto: 'Traspasos', grupo: 'Operación', roles: ['administrador', 'gerente'], contador: 'traspasos' },
