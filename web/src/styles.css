@@ -375,6 +375,10 @@ fieldset:disabled .opcion-rol { cursor: not-allowed; opacity: .7; }
 .datos + .tabla-contenedor, .tarjeta.datos { margin-bottom: 1rem; }
 .encabezado .badge { margin-left: .2rem; }
 
+/* Enlace "Volver" cuando regresa en el historial (es botón, se ve igual que el enlace) */
+.btn-volver { font: inherit; font-weight: 600; color: var(--rosa); background: none; border: none; padding: 0; cursor: pointer; }
+.btn-volver:hover { text-decoration: underline; }
+
 /* Reportes y aviso de stock bajo */
 .pestanas { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1rem; }
 .pestanas button {

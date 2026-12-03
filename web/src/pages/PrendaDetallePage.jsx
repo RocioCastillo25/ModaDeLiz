@@ -1,14 +1,17 @@
-import { Link, useParams } from 'react-router-dom';
+import { Link, useLocation, useParams } from 'react-router-dom';
 import { useRepo } from '../auth/AuthProvider';
 import { useCarga } from '../components/useCarga';
 import { Cargando, ErrorMensaje } from '../components/Estados';
 import Existencia from '../components/Existencia';
 import Aviso from '../components/Aviso';
 import { urlFoto } from '../api/fotos';
+import Volver from '../components/Volver';
+import { textoTemporada } from './temporadas';
 
 export default function PrendaDetallePage() {
   const { id } = useParams();
   const repo = useRepo();
+  const { state } = useLocation();
   const prenda = useCarga(() => repo.getPrenda(id), [repo, id]);
   const sucursales = useCarga(() => repo.listSucursales(), [repo]);
 
@@ -22,10 +25,10 @@ export default function PrendaDetallePage() {
 
   return (
     <section>
-      <Link to="/" className="volver">← Volver al catálogo</Link>
+      <Volver a="/" texto="Volver al catálogo" />
       <div className="encabezado">
         <h1>{p.descripcion}</h1>
-        <Link to={`/prendas/${p.id}/editar`} className="btn secundario">Editar</Link>
+        <Link to={`/prendas/${p.id}/editar`} state={state?.volver ? { volver: state.volver } : undefined} className="btn secundario">Editar</Link>
       </div>
       <Aviso />
 
@@ -36,7 +39,7 @@ export default function PrendaDetallePage() {
             <dt>Código de barras</dt><dd className="mono">{p.codigo_barras}</dd>
             <dt>Marca</dt><dd>{p.marca || '—'}</dd>
             <dt>Categoría</dt><dd>{p.categoria || '—'}</dd>
-            <dt>Temporada</dt><dd>{p.temporada || '—'}</dd>
+            <dt>Temporada</dt><dd>{textoTemporada(p.temporada)}</dd>
             <dt>Alerta de stock bajo</dt><dd>{p.umbral_alerta} pieza(s) o menos</dd>
             <dt>Existencia total</dt><dd><Existencia cantidad={total} umbral={p.umbral_alerta} /></dd>
           </dl>

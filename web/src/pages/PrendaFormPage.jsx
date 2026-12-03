@@ -4,8 +4,7 @@ import { useRepo } from '../auth/AuthProvider';
 import { Cargando, ErrorMensaje } from '../components/Estados';
 import { TIPOS_FOTO, urlFoto, validarFoto } from '../api/fotos';
 import { PRENDA_VACIA, aCuerpo, aFormulario, validarPrenda } from './prendaValidacion';
-
-const TEMPORADAS = ['Primavera-Verano', 'Otono-Invierno', 'Todo el anio'];
+import { TEMPORADAS } from './temporadas';
 
 // Alta (/prendas/nueva) y edición (/prendas/:id/editar) de prendas en un solo formulario.
 export default function PrendaFormPage() {
@@ -21,6 +20,8 @@ export default function PrendaFormPage() {
   // Si al dar de alta la prenda se guardó pero la foto falló, se llega aquí (edición) con ese aviso.
   const location = useLocation();
   const [errorEnvio, setErrorEnvio] = useState(location.state?.errorFoto ?? null);
+  // Al regresar a la ficha, su "Volver" sigue llevando a donde estaba (catálogo o existencias con sus filtros)
+  const volverFicha = { volver: location.state?.volver ?? { a: '/', texto: 'Volver al catálogo' } };
   const [confirmarBaja, setConfirmarBaja] = useState(false);
   const [archivo, setArchivo] = useState(null);       // imagen elegida, aún sin subir
   const [previaLocal, setPreviaLocal] = useState(null);
@@ -83,7 +84,13 @@ export default function PrendaFormPage() {
           return;
         }
       }
-      navigate(`/prendas/${prenda.id}`, { state: { aviso: esNueva ? 'Prenda dada de alta.' : 'Cambios guardados.' } });
+      navigate(`/prendas/${prenda.id}`, {
+        replace: !esNueva,
+        state: {
+          aviso: esNueva ? 'Prenda dada de alta.' : 'Cambios guardados.',
+          volver: volverFicha.volver,
+        },
+      });
     } catch (err) {
       if (err.code === 'CODIGO_DUPLICADO' || err.code === 'DUPLICADO') {
         setErrores({ codigo_barras: 'Ya existe una prenda con este código de barras.' });
@@ -122,7 +129,7 @@ export default function PrendaFormPage() {
 
   return (
     <section className="formulario-pagina">
-      <Link to={esNueva ? '/' : `/prendas/${id}`} className="volver">← {esNueva ? 'Volver al catálogo' : 'Volver a la ficha'}</Link>
+      <Link to={esNueva ? '/' : `/prendas/${id}`} state={volverFicha} className="volver">← {esNueva ? 'Volver al catálogo' : 'Volver a la ficha'}</Link>
       <div className="encabezado"><h1>{esNueva ? 'Nueva prenda' : 'Editar prenda'}</h1></div>
 
       {errorEnvio && <p className="mensaje falla" role="alert">{errorEnvio}</p>}
@@ -145,8 +152,8 @@ export default function PrendaFormPage() {
             <span>Temporada</span>
             <select value={form.temporada} onChange={cambiar('temporada')}>
               <option value="">Sin temporada</option>
-              {TEMPORADAS.map((t) => <option key={t} value={t}>{t}</option>)}
-              {form.temporada && !TEMPORADAS.includes(form.temporada) && <option value={form.temporada}>{form.temporada}</option>}
+              {TEMPORADAS.map((t) => <option key={t.valor} value={t.valor}>{t.texto}</option>)}
+              {form.temporada && !TEMPORADAS.some((t) => t.valor === form.temporada) && <option value={form.temporada}>{form.temporada}</option>}
             </select>
           </label>
           {campo('umbral_alerta', 'Alerta de stock bajo (piezas)', { type: 'number', min: 0, step: 1 })}
@@ -173,7 +180,7 @@ export default function PrendaFormPage() {
           <button className="btn" type="submit" disabled={enviando}>
             {enviando ? 'Guardando…' : esNueva ? 'Dar de alta' : 'Guardar cambios'}
           </button>
-          <Link to={esNueva ? '/' : `/prendas/${id}`} className="btn secundario">Cancelar</Link>
+          <Link to={esNueva ? '/' : `/prendas/${id}`} state={volverFicha} className="btn secundario">Cancelar</Link>
         </div>
       </form>
 
