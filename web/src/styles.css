@@ -377,7 +377,6 @@ develop
 .datos + .tabla-contenedor, .tarjeta.datos { margin-bottom: 1rem; }
 .encabezado .badge { margin-left: .2rem; }
 
-feature/web-detalles-interfaz
 /* Enlace "Volver" cuando regresa en el historial (es botón, se ve igual que el enlace) */
 .btn-volver { font: inherit; font-weight: 600; color: var(--rosa); background: none; border: none; padding: 0; cursor: pointer; }
 .btn-volver:hover { text-decoration: underline; }
@@ -405,4 +404,3 @@ feature/web-detalles-interfaz
 .alerta-stock.critica { background: var(--agotado-fondo); color: var(--agotado-texto); }
 .alerta-stock:hover { filter: brightness(.96); }
 .alerta-stock:focus-visible { outline: 3px solid var(--violeta); outline-offset: 2px; }
-develop
