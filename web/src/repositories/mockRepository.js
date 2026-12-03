@@ -26,7 +26,6 @@ let inventario = [
   [4, 3, 'M', 'Gris', 5], [4, 1, 'G', 'Gris', 1],
 ].map(([id_prenda, id_sucursal, talla, color, cantidad], i) => ({ id: i + 1, id_prenda, id_sucursal, talla, color, cantidad }));
 
-feature/web-notificaciones
 // Avisos de ejemplo de los usuarios demo (1: administradora, 2: gerente de Huauchinango).
 // En la API los crea el flujo de traspasos; aquí se fijan para poder ver la campana sin Docker.
 // Corresponden a los traspasos de ejemplo de abajo (#1 pide piezas a Huauchinango; #3 y #4 los pidió el gerente).
@@ -57,7 +56,6 @@ let usuarios = [
   creado_en: new Date(Date.now() - dias * 86400000).toISOString(),
 }));
 const sinUsername = ({ username: _u, ...u }) => u;
-develop
 
 // Traspasos de ejemplo, uno por estado, para probar la mesa de control sin la API.
 // Las personas son las de los usuarios demo (ids 1 y 2) más sus compañeros de otras sucursales.
@@ -301,7 +299,6 @@ export function createMockRepository(usuario) {
       return delay(fila);
     },
 
-    feature/web-notificaciones
     // ---------- Notificaciones (mismas reglas que api/src/services/notificacionesService.js) ----------
     async listNotificaciones({ soloNoLeidas, limite = 50 } = {}) {
       const solo = soloNoLeidas === true || soloNoLeidas === 'true';
@@ -328,6 +325,7 @@ export function createMockRepository(usuario) {
       const mias = notificaciones.filter((n) => n.id_usuario === usuario.id && !n.leida);
       mias.forEach((n) => { n.leida = true; });
       return delay({ marcadas: mias.length });
+    },
 
     // ---------- Usuarios (mismas reglas que api/src/services/usuariosService.js) ----------
     async listUsuarios({ sucursalId, activo } = {}) {
@@ -383,7 +381,6 @@ export function createMockRepository(usuario) {
       }
       u.activo = activo;
       return delay(sinUsername(u));
-      develop
     },
 
     async listTraspasos({ estado, sucursalId } = {}) {
