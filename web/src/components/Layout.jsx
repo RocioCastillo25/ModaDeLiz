@@ -4,7 +4,11 @@ import { useAuth } from '../auth/AuthProvider';
 import { gruposPara } from '../auth/menu';
 import { useCarga } from './useCarga';
 import { accionesDisponibles } from '../pages/traspasos';
+feature/web-notificaciones
 import Campana from './Campana';
+
+import AlertaStockBajo from './AlertaStockBajo';
+develop
 
 const ROL_TEXTO = { administrador: 'Administradora', gerente: 'Gerente' };
 
@@ -31,7 +35,10 @@ export default function Layout() {
           {demo && <span className="chip">Modo demo</span>}
         </div>
         <div className="usuario">
+    feature/web-notificaciones
           <Campana />
+          <AlertaStockBajo />
+    develop
           <span>
             <strong>{usuario.nombre}</strong>
             <span className="texto-secundario"> · {ROL_TEXTO[usuario.rol]}</span>

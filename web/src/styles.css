@@ -289,6 +289,7 @@ button.cifra[aria-pressed="true"] { background: #fff7fb; outline: 2px solid var(
   .contenido { padding: 1rem 1rem 3rem; }
 }
 
+feature/web-notificaciones
 /* Campana de avisos (usa .badge.info de la sección de traspasos) */
 .campana { position: relative; }
 .campana-boton {
@@ -335,6 +336,37 @@ button.cifra[aria-pressed="true"] { background: #fff7fb; outline: 2px solid var(
   font: inherit; font-size: .88rem; font-weight: 600; cursor: pointer; border: none; background: none;
   color: var(--rosa); padding: .2rem 0; text-decoration: underline;
 }
+/* Gestión de usuarios */
+.grupo-form { border: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: .8rem; min-width: 0; }
+.grupo-form legend { font-weight: 700; font-size: 1rem; padding: 0; margin-bottom: .4rem; }
+.grupo-form + .grupo-form { border-top: 1px solid var(--linea); padding-top: 1rem; }
+.opciones-rol { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: .6rem; }
+.opcion-rol {
+  display: flex; gap: .55rem; align-items: flex-start; cursor: pointer;
+  border: 1px solid var(--linea); border-radius: 10px; padding: .7rem .8rem; background: #fff;
+}
+.opcion-rol > span { display: flex; flex-direction: column; gap: .2rem; }
+.opcion-rol .texto-secundario { font-size: .82rem; }
+.opcion-rol input { margin-top: .2rem; accent-color: var(--rosa); }
+.opcion-rol.elegida { border-color: var(--rosa); background: #fff7fb; box-shadow: 0 0 0 1px var(--rosa); }
+.opcion-rol:focus-within { outline: 3px solid var(--violeta); outline-offset: 2px; }
+fieldset:disabled .opcion-rol { cursor: not-allowed; opacity: .7; }
+.rol { font-size: .82rem; font-weight: 600; padding: .15rem .6rem; border-radius: 999px; }
+.rol-administrador { background: #ece6ff; color: #5236b8; }
+.rol-gerente { background: #ffe4f1; color: var(--rosa-oscuro); }
+.rol-empleado { background: rgba(58, 16, 48, .07); color: var(--texto-2); }
+.etiqueta-yo { margin-left: .5rem; font-size: .72rem; font-weight: 700; padding: .05rem .45rem; border-radius: 999px; background: var(--violeta); color: #fff; }
+.fila-inactiva td { color: var(--texto-2); }
+.fila-inactiva td strong { font-weight: 600; }
+.celda-acciones .acciones { gap: .4rem; flex-wrap: nowrap; justify-content: flex-end; }
+.celda-acciones .btn { padding: .4rem .8rem; font-size: .88rem; }
+/* La tabla debe caber junto al menú lateral: nombre y correo en una celda que puede partirse en líneas,
+   y la fecha de alta se oculta en pantallas angostas */
+.tabla-usuarios .celda-persona { white-space: normal; min-width: 200px; }
+.tabla-usuarios .correo { display: block; font-size: .85rem; color: var(--texto-2); overflow-wrap: anywhere; }
+.tabla-usuarios .celda-acciones { width: 1%; }
+@media (max-width: 1280px) { .tabla-usuarios .col-alta { display: none; } }
+develop
 
 /* Traspasos entre sucursales */
 .badge.info { background: #e9e3fb; color: #4a2fb0; }
@@ -344,3 +376,27 @@ button.cifra[aria-pressed="true"] { background: #fff7fb; outline: 2px solid var(
 .confirmacion p { margin: 0 0 .8rem; }
 .datos + .tabla-contenedor, .tarjeta.datos { margin-bottom: 1rem; }
 .encabezado .badge { margin-left: .2rem; }
+
+/* Reportes y aviso de stock bajo */
+.pestanas { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1rem; }
+.pestanas button {
+  font: inherit; font-weight: 600; cursor: pointer; padding: .5rem 1rem; border-radius: 999px;
+  background: #fff; color: var(--rosa); border: 1px solid var(--rosa-pastel);
+}
+.pestanas button:hover { background: rgba(249, 168, 212, .35); }
+.pestanas button.activa { background: var(--rosa); color: #fff; border-color: var(--rosa); }
+.pestanas button:focus-visible { outline: 3px solid var(--violeta); outline-offset: 2px; }
+.descarga { margin-left: auto; align-self: flex-end; }
+.descarga .mensaje { margin: .6rem 0 0; }
+.sucursal-reporte { margin-bottom: .8rem; padding: 0; }
+.sucursal-reporte summary { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem; padding: .8rem 1rem; cursor: pointer; }
+.sucursal-reporte[open] summary { border-bottom: 1px solid var(--linea); }
+.sucursal-reporte .texto-secundario { padding: .8rem 1rem; margin: 0; }
+.resumen-3 { grid-template-columns: repeat(3, 1fr); }
+.alerta-stock {
+  display: inline-block; text-decoration: none; font-weight: 600; font-size: .85rem; white-space: nowrap;
+  padding: .3rem .8rem; border-radius: 999px; background: var(--bajo-fondo); color: var(--bajo-texto);
+}
+.alerta-stock.critica { background: var(--agotado-fondo); color: var(--agotado-texto); }
+.alerta-stock:hover { filter: brightness(.96); }
+.alerta-stock:focus-visible { outline: 3px solid var(--violeta); outline-offset: 2px; }
