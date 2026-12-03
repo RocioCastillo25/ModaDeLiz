@@ -21,6 +21,18 @@ export function createApiRepository(http) {
 
     listInventario: (filtros) => http.get(`/inventario${toQuery(filtros)}`),
     fijarExistencia: (datos) => http.put('/inventario', datos),
+    // Notificaciones: cada persona solo ve y marca las suyas (la API lo filtra por el token)
+    listNotificaciones: (filtros) => http.get(`/notificaciones${toQuery(filtros)}`),
+    resumenNotificaciones: () => http.get('/notificaciones/resumen'),
+    marcarNotificacionLeida: (id) => http.patch(`/notificaciones/${id}/leida`),
+    marcarNotificacionesLeidas: () => http.post('/notificaciones/marcar-leidas'),
+    // Usuarios (solo administradora). Crear y desactivar también actualizan la cuenta en Keycloak.
+    listUsuarios: (filtros) => http.get(`/usuarios${toQuery(filtros)}`),
+    getUsuario: (id) => http.get(`/usuarios/${id}`),
+    crearUsuario: (datos) => http.post('/usuarios', datos),
+    actualizarUsuario: (id, datos) => http.put(`/usuarios/${id}`, datos),
+    cambiarActivoUsuario: (id, activo) => http.patch(`/usuarios/${id}/activo`, { activo }),
+
     // Movimientos de una existencia (alta, venta, traspaso, ajuste), más recientes primero
     historialInventario: (id) => http.get(`/inventario/${id}/historial`),
 
@@ -28,5 +40,11 @@ export function createApiRepository(http) {
     listTraspasos: (filtros) => http.get(`/traspasos${toQuery(filtros)}`),
     getTraspaso: (id) => http.get(`/traspasos/${id}`),
     cambiarEstadoTraspaso: (id, estado) => http.patch(`/traspasos/${id}/estado`, { estado }),
+
+    // Reportes (JSON para verlos en pantalla; PDF o Excel para descargar con el mismo filtro)
+    reporteExistencias: (filtros) => http.get(`/reportes/existencias${toQuery(filtros)}`),
+    reporteMasVendidos: (filtros) => http.get(`/reportes/mas-vendidos${toQuery(filtros)}`),
+    reporteStockBajo: (filtros) => http.get(`/reportes/stock-bajo${toQuery(filtros)}`),
+    descargarReporte: (clave, filtros, formato) => http.descargar(`/reportes/${clave}${toQuery({ ...filtros, formato })}`),
   };
 }
