@@ -72,6 +72,12 @@ const traspasos = [
   nuevoTraspaso(6, 'SOLICITADO', 26, 2, 1, 2, null, [renglon(3, 'CH', 'Rosa', 1)]),
 ];
 
+// Ventas de ejemplo (un día, una prenda, una sucursal) para el reporte de más vendidos del modo demo.
+const ventas = [
+  ['2026-11-03', 1, 1, 3], ['2026-11-10', 2, 1, 2], ['2026-11-18', 1, 2, 4], ['2026-11-21', 3, 2, 5],
+  ['2026-11-22', 1, 1, 2], ['2026-11-24', 4, 3, 1], ['2026-11-27', 2, 4, 3], ['2026-11-29', 3, 5, 2],
+].map(([fecha, id_prenda, id_sucursal, piezas]) => ({ fecha, id_prenda, id_sucursal, piezas }));
+
 const delay = (v) => new Promise((r) => setTimeout(() => r(structuredClone(v)), 250));
 const incluye = (txt, q) => (txt || '').toLowerCase().includes(q.trim().toLowerCase());
 const nombreSucursal = (id) => sucursales.find((s) => s.id === id)?.nombre;
@@ -110,6 +116,76 @@ export function createMockRepository(usuario) {
       if (destino) destino.cantidad += d.cantidad;
       else inventario = [...inventario, { id: Math.max(0, ...inventario.map((i) => i.id)) + 1, id_prenda: d.id_prenda, id_sucursal: t.id_sucursal_destino, talla: origen.talla, color: origen.color, cantidad: d.cantidad }];
     }
+  };
+  // A qué sucursal puede acceder en los reportes: la administradora a la que pida o a todas; el gerente solo a la suya
+  const alcanceReporte = (sucursalId) => {
+    const suc = sucursalId ? Number(sucursalId) : undefined;
+    if (usuario.rol === 'administrador') return suc;
+    if (usuario.rol === 'gerente') {
+      if (suc && suc !== usuario.sucursalId) throw new ApiError(403, 'PROHIBIDO', 'Solo puedes consultar los reportes de tu sucursal');
+      return usuario.sucursalId;
+    }
+    throw new ApiError(403, 'PROHIBIDO', 'Tu rol no puede consultar reportes');
+  };
+  const armarExistencias = ({ sucursalId } = {}) => {
+    const suc = alcanceReporte(sucursalId);
+    return {
+      generado_en: new Date().toISOString(),
+      sucursales: sucursales.filter((s) => !suc || s.id === suc).map((s) => {
+        const detalle = inventario
+          .filter((i) => i.id_sucursal === s.id && i.cantidad > 0)
+          .map((i) => {
+            const p = prendas.find((x) => x.id === i.id_prenda);
+            return { id_prenda: p.id, descripcion: p.descripcion, talla: i.talla, color: i.color, cantidad: i.cantidad, activa: p.activa };
+          })
+          .filter((d) => d.activa)
+          .map(({ activa, ...resto }) => resto)
+          .sort((a, b) => a.descripcion.localeCompare(b.descripcion) || a.talla.localeCompare(b.talla));
+        return {
+          id_sucursal: s.id, sucursal: s.nombre,
+          productos_distintos: new Set(detalle.map((d) => d.id_prenda)).size,
+          piezas: detalle.reduce((n, d) => n + d.cantidad, 0),
+          detalle,
+        };
+      }),
+    };
+  };
+  const armarMasVendidos = ({ sucursalId, desde, hasta, limite = 10 } = {}) => {
+    if (usuario.rol !== 'administrador') throw new ApiError(403, 'PROHIBIDO', 'Solo el administrador puede ver lo más vendido');
+    if (desde && hasta && desde > hasta) throw new ApiError(400, 'DATOS_INVALIDOS', 'La fecha "desde" no puede ser posterior a "hasta"');
+    const suc = sucursalId ? Number(sucursalId) : undefined;
+    const totales = new Map();
+    ventas
+      .filter((v) => (!suc || v.id_sucursal === suc) && (!desde || v.fecha >= desde) && (!hasta || v.fecha <= hasta))
+      .forEach((v) => totales.set(v.id_prenda, (totales.get(v.id_prenda) ?? 0) + v.piezas));
+    const items = [...totales.entries()]
+      .map(([id_prenda, piezas_vendidas]) => ({
+        id_prenda, descripcion: prendas.find((p) => p.id === id_prenda).descripcion,
+        id_sucursal: suc ?? null, sucursal: suc ? nombreSucursal(suc) : null, piezas_vendidas,
+      }))
+      .sort((a, b) => b.piezas_vendidas - a.piezas_vendidas || a.descripcion.localeCompare(b.descripcion))
+      .slice(0, Number(limite));
+    return { desde: desde || null, hasta: hasta || null, items };
+  };
+  const armarStockBajo = ({ sucursalId } = {}) => {
+    const suc = alcanceReporte(sucursalId);
+    const items = inventario
+      .map((i) => {
+        const p = prendas.find((x) => x.id === i.id_prenda);
+        return { id: i.id, id_prenda: p.id, descripcion: p.descripcion, id_sucursal: i.id_sucursal, sucursal: nombreSucursal(i.id_sucursal), talla: i.talla, color: i.color, cantidad: i.cantidad, umbral_alerta: p.umbral_alerta };
+      })
+      .filter((i) => (!suc || i.id_sucursal === suc) && i.cantidad <= i.umbral_alerta)
+      .sort((a, b) => a.descripcion.localeCompare(b.descripcion) || a.id_sucursal - b.id_sucursal);
+    return { generado_en: new Date().toISOString(), items };
+  };
+  // En modo demo no hay PDF ni Excel: se descarga un CSV con las mismas filas que se ven en pantalla.
+  const aCsv = (clave, reporte) => {
+    const filas = clave === 'existencias'
+      ? [['Sucursal', 'Prenda', 'Talla', 'Color', 'Piezas'], ...reporte.sucursales.flatMap((s) => s.detalle.map((d) => [s.sucursal, d.descripcion, d.talla, d.color, d.cantidad]))]
+      : clave === 'mas-vendidos'
+        ? [['Posición', 'Prenda', 'Piezas vendidas'], ...reporte.items.map((it, i) => [i + 1, it.descripcion, it.piezas_vendidas])]
+        : [['Prenda', 'Sucursal', 'Talla', 'Color', 'Piezas', 'Umbral'], ...reporte.items.map((it) => [it.descripcion, it.sucursal, it.talla, it.color, it.cantidad, it.umbral_alerta])];
+    return filas.map((f) => f.map((c) => `"${String(c).replaceAll('"', '""')}"`).join(',')).join('\r\n');
   };
   const buscarPrenda = (id) => {
     const p = prendas.find((x) => x.id === Number(id));
@@ -295,6 +371,17 @@ export function createMockRepository(usuario) {
         t.aprobador = usuario.nombre;
       }
       return delay(t);
+    },
+
+    async reporteExistencias(filtros) { return delay(armarExistencias(filtros)); },
+    async reporteMasVendidos(filtros) { return delay(armarMasVendidos(filtros)); },
+    async reporteStockBajo(filtros) { return delay(armarStockBajo(filtros)); },
+
+    async descargarReporte(clave, filtros = {}) {
+      const armar = { existencias: armarExistencias, 'mas-vendidos': armarMasVendidos, 'stock-bajo': armarStockBajo }[clave];
+      if (!armar) throw new ApiError(404, 'NO_ENCONTRADO', 'No se encontró lo que buscabas.');
+      const csv = aCsv(clave, armar(filtros));
+      return { blob: new Blob(['﻿', csv], { type: 'text/csv;charset=utf-8' }), nombre: `${clave}-${new Date().toISOString().slice(0, 10)}.csv` };
     },
   };
 

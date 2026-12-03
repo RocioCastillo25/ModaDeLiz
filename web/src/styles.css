@@ -328,3 +328,27 @@ fieldset:disabled .opcion-rol { cursor: not-allowed; opacity: .7; }
 .confirmacion p { margin: 0 0 .8rem; }
 .datos + .tabla-contenedor, .tarjeta.datos { margin-bottom: 1rem; }
 .encabezado .badge { margin-left: .2rem; }
+
+/* Reportes y aviso de stock bajo */
+.pestanas { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1rem; }
+.pestanas button {
+  font: inherit; font-weight: 600; cursor: pointer; padding: .5rem 1rem; border-radius: 999px;
+  background: #fff; color: var(--rosa); border: 1px solid var(--rosa-pastel);
+}
+.pestanas button:hover { background: rgba(249, 168, 212, .35); }
+.pestanas button.activa { background: var(--rosa); color: #fff; border-color: var(--rosa); }
+.pestanas button:focus-visible { outline: 3px solid var(--violeta); outline-offset: 2px; }
+.descarga { margin-left: auto; align-self: flex-end; }
+.descarga .mensaje { margin: .6rem 0 0; }
+.sucursal-reporte { margin-bottom: .8rem; padding: 0; }
+.sucursal-reporte summary { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem; padding: .8rem 1rem; cursor: pointer; }
+.sucursal-reporte[open] summary { border-bottom: 1px solid var(--linea); }
+.sucursal-reporte .texto-secundario { padding: .8rem 1rem; margin: 0; }
+.resumen-3 { grid-template-columns: repeat(3, 1fr); }
+.alerta-stock {
+  display: inline-block; text-decoration: none; font-weight: 600; font-size: .85rem; white-space: nowrap;
+  padding: .3rem .8rem; border-radius: 999px; background: var(--bajo-fondo); color: var(--bajo-texto);
+}
+.alerta-stock.critica { background: var(--agotado-fondo); color: var(--agotado-texto); }
+.alerta-stock:hover { filter: brightness(.96); }
+.alerta-stock:focus-visible { outline: 3px solid var(--violeta); outline-offset: 2px; }

@@ -33,5 +33,11 @@ export function createApiRepository(http) {
     listTraspasos: (filtros) => http.get(`/traspasos${toQuery(filtros)}`),
     getTraspaso: (id) => http.get(`/traspasos/${id}`),
     cambiarEstadoTraspaso: (id, estado) => http.patch(`/traspasos/${id}/estado`, { estado }),
+
+    // Reportes (JSON para verlos en pantalla; PDF o Excel para descargar con el mismo filtro)
+    reporteExistencias: (filtros) => http.get(`/reportes/existencias${toQuery(filtros)}`),
+    reporteMasVendidos: (filtros) => http.get(`/reportes/mas-vendidos${toQuery(filtros)}`),
+    reporteStockBajo: (filtros) => http.get(`/reportes/stock-bajo${toQuery(filtros)}`),
+    descargarReporte: (clave, filtros, formato) => http.descargar(`/reportes/${clave}${toQuery({ ...filtros, formato })}`),
   };
 }
