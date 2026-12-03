@@ -33,6 +33,9 @@ export function createApiRepository(http) {
     actualizarUsuario: (id, datos) => http.put(`/usuarios/${id}`, datos),
     cambiarActivoUsuario: (id, activo) => http.patch(`/usuarios/${id}/activo`, { activo }),
 
+    // Movimientos de una existencia (alta, venta, traspaso, ajuste), más recientes primero
+    historialInventario: (id) => http.get(`/inventario/${id}/historial`),
+
     // Traspasos entre sucursales: la API filtra por rol (el gerente solo ve los de su sucursal)
     listTraspasos: (filtros) => http.get(`/traspasos${toQuery(filtros)}`),
     getTraspaso: (id) => http.get(`/traspasos/${id}`),

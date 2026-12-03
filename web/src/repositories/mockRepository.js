@@ -93,6 +93,31 @@ const ventas = [
   ['2026-11-22', 1, 1, 2], ['2026-11-24', 4, 3, 1], ['2026-11-27', 2, 4, 3], ['2026-11-29', 3, 5, 2],
 ].map(([fecha, id_prenda, id_sucursal, piezas]) => ({ fecha, id_prenda, id_sucursal, piezas }));
 
+// Historial de movimientos por existencia (tabla historial_auditoria_inventario de la API).
+// Cada existencia de ejemplo arranca con un alta y unas ventas que terminan en su cantidad actual;
+// la carga de inventario y los traspasos recibidos del modo demo agregan movimientos nuevos.
+const GERENTES_DEMO = { 1: 'Gerente Huauchinango', 2: 'Gerente Zacatlán', 3: 'Gerente Chignahuapan', 4: 'Gerente Ahuazotepec', 5: 'Gerente Xicotepec' };
+let movimientos = [];
+const registrarMovimiento = (idInventario, tipo, anterior, nueva, usuario, fecha = new Date().toISOString()) => {
+  movimientos = [...movimientos, {
+    id: movimientos.length + 1, id_inventario: idInventario, tipo_movimiento: tipo,
+    cantidad_anterior: anterior, cantidad_nueva: nueva, usuario, timestamp: fecha,
+  }];
+};
+for (const i of inventario) {
+  const ventas = (i.id % 3) + 1;
+  const ajuste = i.id % 4 === 0 ? 1 : 0; // algunas existencias tienen un conteo corregido
+  let cantidad = i.cantidad + ventas + ajuste;
+  const diasAtras = (d) => new Date(Date.now() - d * 86400000 - i.id * 3600000).toISOString();
+  registrarMovimiento(i.id, 'alta', 0, cantidad, 'Dueña Moda de Liz', diasAtras(20));
+  if (ajuste) { registrarMovimiento(i.id, 'ajuste', cantidad, cantidad - 1, GERENTES_DEMO[i.id_sucursal], diasAtras(12)); cantidad -= 1; }
+  for (let v = 0; v < ventas; v += 1) {
+    registrarMovimiento(i.id, 'venta', cantidad, cantidad - 1, `Vendedora ${nombreSucursalDe(i.id_sucursal)}`, diasAtras(8 - v * 2));
+    cantidad -= 1;
+  }
+}
+function nombreSucursalDe(id) { return sucursales.find((s) => s.id === id)?.nombre; }
+
 const delay = (v) => new Promise((r) => setTimeout(() => r(structuredClone(v)), 250));
 const incluye = (txt, q) => (txt || '').toLowerCase().includes(q.trim().toLowerCase());
 const nombreSucursal = (id) => sucursales.find((s) => s.id === id)?.nombre;
@@ -126,10 +151,17 @@ export function createMockRepository(usuario) {
     }
     for (const d of t.detalle) {
       const origen = fila(t.id_sucursal_origen, d);
+      registrarMovimiento(origen.id, 'traspaso', origen.cantidad, origen.cantidad - d.cantidad, usuario.nombre);
       origen.cantidad -= d.cantidad;
       const destino = fila(t.id_sucursal_destino, d);
-      if (destino) destino.cantidad += d.cantidad;
-      else inventario = [...inventario, { id: Math.max(0, ...inventario.map((i) => i.id)) + 1, id_prenda: d.id_prenda, id_sucursal: t.id_sucursal_destino, talla: origen.talla, color: origen.color, cantidad: d.cantidad }];
+      if (destino) {
+        registrarMovimiento(destino.id, 'traspaso', destino.cantidad, destino.cantidad + d.cantidad, usuario.nombre);
+        destino.cantidad += d.cantidad;
+      } else {
+        const nueva = { id: Math.max(0, ...inventario.map((i) => i.id)) + 1, id_prenda: d.id_prenda, id_sucursal: t.id_sucursal_destino, talla: origen.talla, color: origen.color, cantidad: d.cantidad };
+        inventario = [...inventario, nueva];
+        registrarMovimiento(nueva.id, 'traspaso', 0, d.cantidad, usuario.nombre);
+      }
     }
   };
   // A qué sucursal puede acceder en los reportes: la administradora a la que pida o a todas; el gerente solo a la suya
@@ -291,10 +323,13 @@ export function createMockRepository(usuario) {
         throw new ApiError(400, 'DATOS_INVALIDOS', 'La cantidad debe ser un entero mayor o igual a 0');
       }
       let fila = inventario.find((i) => i.id_prenda === idPrenda && i.id_sucursal === idSucursal && i.talla === talla && i.color === color);
-      if (fila) fila.cantidad = cantidad;
-      else {
+      if (fila) {
+        registrarMovimiento(fila.id, 'ajuste', fila.cantidad, cantidad, usuario.nombre);
+        fila.cantidad = cantidad;
+      } else {
         fila = { id: Math.max(0, ...inventario.map((i) => i.id)) + 1, id_prenda: idPrenda, id_sucursal: idSucursal, talla, color, cantidad };
         inventario = [...inventario, fila];
+        registrarMovimiento(fila.id, 'alta', 0, cantidad, usuario.nombre);
       }
       return delay(fila);
     },
@@ -381,6 +416,19 @@ export function createMockRepository(usuario) {
       }
       u.activo = activo;
       return delay(sinUsername(u));
+    },
+
+    // Igual que GET /inventario/{id}/historial: solo administradora y gerentes, más reciente primero, máximo 100
+    async historialInventario(id) {
+      if (usuario.rol !== 'administrador' && usuario.rol !== 'gerente') {
+        throw new ApiError(403, 'PROHIBIDO', 'No tienes permiso para esta acción.');
+      }
+      const res = movimientos
+        .filter((m) => m.id_inventario === Number(id))
+        .sort((a, b) => b.timestamp.localeCompare(a.timestamp) || b.id - a.id)
+        .slice(0, 100)
+        .map(({ id_inventario: _i, ...m }) => m);
+      return delay(res);
     },
 
     async listTraspasos({ estado, sucursalId } = {}) {

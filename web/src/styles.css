@@ -402,3 +402,11 @@ fieldset:disabled .opcion-rol { cursor: not-allowed; opacity: .7; }
 .alerta-stock.critica { background: var(--agotado-fondo); color: var(--agotado-texto); }
 .alerta-stock:hover { filter: brightness(.96); }
 .alerta-stock:focus-visible { outline: 3px solid var(--violeta); outline-offset: 2px; }
+
+/* Historial de movimientos */
+.enlace-historial { font-size: .85rem; font-weight: 600; white-space: nowrap; }
+.existencia-actual { display: inline-flex; align-items: center; gap: .5rem; font-weight: 600; color: var(--texto-2); }
+.cambio { font-weight: 700; font-variant-numeric: tabular-nums; }
+.cambio.sube { color: var(--ok-texto); }
+.cambio.baja { color: var(--agotado-texto); }
+.ayuda-filtro { align-self: center; font-size: .88rem; padding-bottom: .55rem; }

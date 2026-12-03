@@ -10,6 +10,7 @@ import PrendaFormPage from './pages/PrendaFormPage';
 import CargaInventarioPage from './pages/CargaInventarioPage';
 import UsuariosPage from './pages/UsuariosPage';
 import UsuarioFormPage from './pages/UsuarioFormPage';
+import HistorialPage from './pages/HistorialPage';
 import TraspasosPage from './pages/TraspasosPage';
 import TraspasoDetallePage from './pages/TraspasoDetallePage';
 import ReportesPage from './pages/ReportesPage';
@@ -41,6 +42,7 @@ export default function App() {
         <Route path="prendas/:id" element={<PrendaDetallePage />} />
         <Route path="prendas/:id/editar" element={<PrendaFormPage />} />
         <Route path="existencias" element={<ExistenciasPage />} />
+        <Route path="existencias/:id/historial" element={<HistorialPage />} />
         <Route path="traspasos" element={<TraspasosPage />} />
         <Route path="traspasos/:id" element={<TraspasoDetallePage />} />
         <Route path="reportes" element={<ReportesPage />} />
