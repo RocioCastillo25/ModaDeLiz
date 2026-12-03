@@ -2,10 +2,12 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { enlacesPara, gruposPara } from '../src/auth/menu.js';
 
-test('la administradora y el gerente ven inventario, traspasos y reportes', () => {
-  for (const rol of ['administrador', 'gerente']) {
-    assert.deepEqual(enlacesPara(rol).map((e) => e.to), ['/', '/existencias', '/carga', '/traspasos', '/reportes']);
-  }
+test('la administradora ve inventario, traspasos, reportes y usuarios', () => {
+  assert.deepEqual(enlacesPara('administrador').map((e) => e.to), ['/', '/existencias', '/carga', '/traspasos', '/reportes', '/usuarios']);
+});
+
+test('el gerente ve inventario, traspasos y reportes, pero no usuarios', () => {
+  assert.deepEqual(enlacesPara('gerente').map((e) => e.to), ['/', '/existencias', '/carga', '/traspasos', '/reportes']);
 });
 
 test('el menú se agrupa por secciones en orden', () => {

@@ -8,6 +8,8 @@ import ExistenciasPage from './pages/ExistenciasPage';
 import PrendaDetallePage from './pages/PrendaDetallePage';
 import PrendaFormPage from './pages/PrendaFormPage';
 import CargaInventarioPage from './pages/CargaInventarioPage';
+import UsuariosPage from './pages/UsuariosPage';
+import UsuarioFormPage from './pages/UsuarioFormPage';
 import TraspasosPage from './pages/TraspasosPage';
 import TraspasoDetallePage from './pages/TraspasoDetallePage';
 import ReportesPage from './pages/ReportesPage';
@@ -43,6 +45,14 @@ export default function App() {
         <Route path="traspasos/:id" element={<TraspasoDetallePage />} />
         <Route path="reportes" element={<ReportesPage />} />
         <Route path="carga" element={<CargaInventarioPage />} />
+        {/* Gestión de usuarios: solo la administradora (la API también lo exige) */}
+        {usuario.rol === 'administrador' && (
+          <>
+            <Route path="usuarios" element={<UsuariosPage />} />
+            <Route path="usuarios/nuevo" element={<UsuarioFormPage />} />
+            <Route path="usuarios/:id/editar" element={<UsuarioFormPage />} />
+          </>
+        )}
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>

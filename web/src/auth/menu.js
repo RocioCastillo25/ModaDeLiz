@@ -8,6 +8,7 @@ export const ENLACES = [
   { to: '/carga', texto: 'Cargar o ajustar', grupo: 'Inventario', roles: ['administrador', 'gerente'] },
   { to: '/traspasos', texto: 'Traspasos', grupo: 'Operación', roles: ['administrador', 'gerente'], contador: 'traspasos' },
   { to: '/reportes', texto: 'Reportes', grupo: 'Operación', roles: ['administrador', 'gerente'] },
+  { to: '/usuarios', texto: 'Usuarios', grupo: 'Administración', roles: ['administrador'] },
 ];
 
 export const enlacesPara = (rol) => ENLACES.filter((e) => e.roles.includes(rol));
