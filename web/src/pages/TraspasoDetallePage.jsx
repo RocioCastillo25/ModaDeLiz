@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useOutletContext, useParams } from 'react-router-dom';
 import { useAuth } from '../auth/AuthProvider';
 import { useCarga } from '../components/useCarga';
 import { Cargando, ErrorMensaje } from '../components/Estados';
@@ -20,6 +20,8 @@ export default function TraspasoDetallePage() {
   const [error, setError] = useState('');
   const [exito, setExito] = useState('');
   const [pendiente, setPendiente] = useState(null); // acción que espera confirmación
+  // El menú lateral cuenta los traspasos que esperan acción: se le avisa después de cada cambio
+  const { recargarPendientes } = useOutletContext() ?? {};
 
   if (traspaso.cargando && !traspaso.datos) return <Cargando />;
   if (traspaso.error) return <ErrorMensaje mensaje={traspaso.error} onReintentar={traspaso.recargar} />;
@@ -41,6 +43,7 @@ export default function TraspasoDetallePage() {
     } finally {
       setGuardando(false);
       traspaso.recargar();
+      recargarPendientes?.();
     }
   }
 
