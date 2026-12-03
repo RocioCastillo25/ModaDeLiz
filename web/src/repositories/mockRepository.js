@@ -26,6 +26,22 @@ let inventario = [
   [4, 3, 'M', 'Gris', 5], [4, 1, 'G', 'Gris', 1],
 ].map(([id_prenda, id_sucursal, talla, color, cantidad], i) => ({ id: i + 1, id_prenda, id_sucursal, talla, color, cantidad }));
 
+feature/web-notificaciones
+// Avisos de ejemplo de los usuarios demo (1: administradora, 2: gerente de Huauchinango).
+// En la API los crea el flujo de traspasos; aquí se fijan para poder ver la campana sin Docker.
+// Corresponden a los traspasos de ejemplo de abajo (#1 pide piezas a Huauchinango; #3 y #4 los pidió el gerente).
+const haceMin = (m) => new Date(Date.now() - m * 60000).toISOString();
+let notificaciones = [
+  [1, 2, 1, 'TRASPASO_SOLICITADO', 'Nueva solicitud de traspaso #1 de Zacatlan: 3 pieza(s)', false, 110],
+  [2, 2, 3, 'TRASPASO_EN_CAMINO', 'Tu traspaso #3 va en camino', false, 60 * 28],
+  [3, 2, 4, 'TRASPASO_RECIBIDO', 'Tu traspaso #4 fue recibido y el inventario ya se actualizo', true, 60 * 70],
+  [4, 2, 4, 'TRASPASO_APROBADO', 'Tu solicitud de traspaso #4 fue aprobada', true, 60 * 71],
+  [5, 1, 2, 'TRASPASO_APROBADO', 'El traspaso #2 de Huauchinango a Chignahuapan fue aprobado', false, 60 * 19],
+].map(([id, id_usuario, id_traspaso, tipo, mensaje, leida, minutos]) => ({
+  id, id_usuario, id_traspaso, tipo, mensaje, leida, creada_en: haceMin(minutos),
+}));
+const sinDueno = ({ id_usuario: _u, ...n }) => n;
+
 // Cuentas de ejemplo para la gestión de usuarios (los ids 1 y 2 son los usuarios demo).
 // `username` solo vive en Keycloak; aquí se guarda para simular su regla de usuario único.
 let usuarios = [
@@ -41,6 +57,7 @@ let usuarios = [
   creado_en: new Date(Date.now() - dias * 86400000).toISOString(),
 }));
 const sinUsername = ({ username: _u, ...u }) => u;
+develop
 
 // Traspasos de ejemplo, uno por estado, para probar la mesa de control sin la API.
 // Las personas son las de los usuarios demo (ids 1 y 2) más sus compañeros de otras sucursales.
@@ -284,6 +301,34 @@ export function createMockRepository(usuario) {
       return delay(fila);
     },
 
+    feature/web-notificaciones
+    // ---------- Notificaciones (mismas reglas que api/src/services/notificacionesService.js) ----------
+    async listNotificaciones({ soloNoLeidas, limite = 50 } = {}) {
+      const solo = soloNoLeidas === true || soloNoLeidas === 'true';
+      const res = notificaciones
+        .filter((n) => n.id_usuario === usuario.id && (!solo || !n.leida))
+        .sort((a, b) => b.creada_en.localeCompare(a.creada_en) || b.id - a.id)
+        .slice(0, Number(limite))
+        .map(sinDueno);
+      return delay(res);
+    },
+
+    resumenNotificaciones: async () =>
+      delay({ no_leidas: notificaciones.filter((n) => n.id_usuario === usuario.id && !n.leida).length }),
+
+    async marcarNotificacionLeida(id) {
+      // Un aviso ajeno responde igual que uno inexistente, para no revelar que existe
+      const n = notificaciones.find((x) => x.id === Number(id) && x.id_usuario === usuario.id);
+      if (!n) throw new ApiError(404, 'NO_ENCONTRADO', 'No se encontró lo que buscabas.');
+      n.leida = true;
+      return delay(sinDueno(n));
+    },
+
+    async marcarNotificacionesLeidas() {
+      const mias = notificaciones.filter((n) => n.id_usuario === usuario.id && !n.leida);
+      mias.forEach((n) => { n.leida = true; });
+      return delay({ marcadas: mias.length });
+
     // ---------- Usuarios (mismas reglas que api/src/services/usuariosService.js) ----------
     async listUsuarios({ sucursalId, activo } = {}) {
       soloAdmin();
@@ -338,6 +383,7 @@ export function createMockRepository(usuario) {
       }
       u.activo = activo;
       return delay(sinUsername(u));
+      develop
     },
 
     async listTraspasos({ estado, sucursalId } = {}) {

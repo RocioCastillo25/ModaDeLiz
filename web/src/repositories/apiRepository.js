@@ -21,13 +21,19 @@ export function createApiRepository(http) {
 
     listInventario: (filtros) => http.get(`/inventario${toQuery(filtros)}`),
     fijarExistencia: (datos) => http.put('/inventario', datos),
-
+    feature/web-notificaciones
+    // Notificaciones: cada persona solo ve y marca las suyas (la API lo filtra por el token)
+    listNotificaciones: (filtros) => http.get(`/notificaciones${toQuery(filtros)}`),
+    resumenNotificaciones: () => http.get('/notificaciones/resumen'),
+    marcarNotificacionLeida: (id) => http.patch(`/notificaciones/${id}/leida`),
+    marcarNotificacionesLeidas: () => http.post('/notificaciones/marcar-leidas'),
     // Usuarios (solo administradora). Crear y desactivar también actualizan la cuenta en Keycloak.
     listUsuarios: (filtros) => http.get(`/usuarios${toQuery(filtros)}`),
     getUsuario: (id) => http.get(`/usuarios/${id}`),
     crearUsuario: (datos) => http.post('/usuarios', datos),
     actualizarUsuario: (id, datos) => http.put(`/usuarios/${id}`, datos),
     cambiarActivoUsuario: (id, activo) => http.patch(`/usuarios/${id}/activo`, { activo }),
+    develop
 
     // Traspasos entre sucursales: la API filtra por rol (el gerente solo ve los de su sucursal)
     listTraspasos: (filtros) => http.get(`/traspasos${toQuery(filtros)}`),
