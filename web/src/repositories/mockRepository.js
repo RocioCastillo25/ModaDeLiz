@@ -13,10 +13,10 @@ const sucursales = [
 ];
 
 const prendas = [
-  { id: 1, codigo_barras: '7501000000011', descripcion: 'Blusa manga corta lisa', marca: 'Lizz', categoria: 'Blusas', temporada: 'Primavera-Verano', foto_url: null, umbral_alerta: 2, activa: true },
-  { id: 2, codigo_barras: '7501000000028', descripcion: 'Jeans tiro alto', marca: 'Lizz', categoria: 'Pantalones', temporada: 'Todo el anio', foto_url: null, umbral_alerta: 2, activa: true },
-  { id: 3, codigo_barras: '7501000000035', descripcion: 'Vestido floral midi', marca: 'Lizz', categoria: 'Vestidos', temporada: 'Primavera-Verano', foto_url: null, umbral_alerta: 2, activa: true },
-  { id: 4, codigo_barras: '7501000000042', descripcion: 'Sueter tejido cuello alto', marca: 'Lizz', categoria: 'Sueteres', temporada: 'Otono-Invierno', foto_url: null, umbral_alerta: 3, activa: true },
+  { id: 1, codigo_barras: '7501000000011', descripcion: 'Blusa manga corta lisa', marca: 'Lizz', categoria: 'Blusas', temporada: 'Primavera-Verano', foto_url: '/fotos-demo/1-blusa.png', umbral_alerta: 2, activa: true },
+  { id: 2, codigo_barras: '7501000000028', descripcion: 'Jeans tiro alto', marca: 'Lizz', categoria: 'Pantalones', temporada: 'Todo el anio', foto_url: '/fotos-demo/2-jeans.png', umbral_alerta: 2, activa: true },
+  { id: 3, codigo_barras: '7501000000035', descripcion: 'Vestido floral midi', marca: 'Lizz', categoria: 'Vestidos', temporada: 'Primavera-Verano', foto_url: '/fotos-demo/3-vestido.png', umbral_alerta: 2, activa: true },
+  { id: 4, codigo_barras: '7501000000042', descripcion: 'Sueter tejido cuello alto', marca: 'Lizz', categoria: 'Sueteres', temporada: 'Otono-Invierno', foto_url: '/fotos-demo/4-sueter.png', umbral_alerta: 3, activa: true },
 ];
 
 let inventario = [

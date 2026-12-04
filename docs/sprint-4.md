@@ -51,7 +51,7 @@ Como empleado, quiero una guía corta de uso dentro de la app para aprender sin 
 ### 4.1 Conexión con el sistema real
 
 - Cambiar todos los repositorios a la implementación real.
-- Dirección de la API de producción configurada por entorno, con HTTPS, mediante el dominio publicado por el equipo de infraestructura.
+- Dirección de la API configurada por entorno. La entrega es local: la API corre con Docker Compose en la computadora de la tienda y se usa por su IP en la red local (sin dominio ni HTTPS).
 - Conservar la implementación simulada solo para pruebas.
 - Verificar el inicio de sesión con los usuarios reales de Keycloak y con cada rol.
 
@@ -180,7 +180,7 @@ No se agregan entidades. Se reutilizan Usuario, Sesión, Sucursal, Prenda, Inven
 
 | Necesita | De quién | Mientras tanto |
 |---|---|---|
-| Servidor desplegado con dominio HTTPS (Cloudflare Tunnel) | Integrante 2 | Probar contra el entorno local con Docker Compose |
+| ~~Servidor desplegado con dominio HTTPS (Cloudflare Tunnel)~~ Ya no aplica: la entrega es local con Docker Compose | Integrante 2 | — |
 | Datos reales de inventario cargados | Integrante 1 y gerentes | Datos de prueba identificados |
 | Usuarios reales y roles en Keycloak | Integrante 2 | Usuarios de prueba |
 | Mesa de control de traspasos en la web | Web, por asignar | Cambios de estado simulados |
