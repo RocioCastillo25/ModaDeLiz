@@ -53,6 +53,10 @@ Real: `ApiPushRegistrationRepository` (propuesta: [push-dispositivos-propuesta.m
 
 ```dart
 abstract class PushService {
+  /// `false` si esta compilación no tiene servicio de mensajería (sin
+  /// Firebase configurado): la app no ofrece activar el push.
+  bool get isAvailable;
+
   /// Pregunta al sistema por el permiso de notificaciones. Solo se llama
   /// después de explicar su uso.
   Future<PushPermission> requestPermission();

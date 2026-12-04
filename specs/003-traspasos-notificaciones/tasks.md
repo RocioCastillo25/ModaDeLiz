@@ -170,11 +170,11 @@
 
 ### Pruebas y partes independientes
 
-- [ ] T051 [P] [US3] Prueba de la lógica de push en `mobile/test/features/notificaciones/push_view_model_test.dart` con `FakePushService`: el permiso solo se pide tras la explicación, concedido obtiene el token y lo registra, negado no registra nada, un `false` de registro (servidor sin soporte, 404) no muestra error, al cerrar sesión se da de baja, tocar la notificación abre el detalle (`openedTransfers`) y no se duplica el aviso
-- [ ] T052 [P] [US3] Crear la interfaz `PushService`, `PushPermission` y `NoopPushService` en `mobile/lib/data/services/push_service.dart` y el doble `FakePushService` en `mobile/test/helpers/fake_push_service.dart`
-- [ ] T053 [P] [US3] Crear `PushRegistrationRepository` con versión real (`ApiPushRegistrationRepository`, `POST /dispositivos` y `DELETE /dispositivos/{token}` de la propuesta; `PushToken.token` nunca se imprime) y simulada en `mobile/lib/data/repositories/push_registration_repository.dart`; un 404 devuelve `false` sin error
-- [ ] T054 [US3] Crear la lógica de push en `mobile/lib/features/notificaciones/push_view_model.dart`: explicación previa, permiso, registro al iniciar sesión, baja al cerrar sesión y apertura del detalle al tocar la notificación; mostrar la explicación en `mobile/lib/features/home/home_view.dart` solo la primera vez y registrar todo en `mobile/lib/core/di/service_locator.dart`
-- [ ] T055 [US3] Conectar `PushViewModel` con `SessionViewModel.addCleanup` y con la navegación en `mobile/lib/app.dart`, usando `NoopPushService` por defecto; prueba de recorrido en `mobile/test/app_test.dart` con el doble
+- [X] T051 [P] [US3] Prueba de la lógica de push en `mobile/test/features/notificaciones/push_view_model_test.dart` con `FakePushService`: el permiso solo se pide tras la explicación, concedido obtiene el token y lo registra, negado no registra nada, un `false` de registro (servidor sin soporte, 404) no muestra error, al cerrar sesión se da de baja, tocar la notificación abre el detalle (`openedTransfers`) y no se duplica el aviso
+- [X] T052 [P] [US3] Crear la interfaz `PushService`, `PushPermission` y `NoopPushService` en `mobile/lib/data/services/push_service.dart` y el doble `FakePushService` en `mobile/test/helpers/fake_push_service.dart`
+- [X] T053 [P] [US3] Crear `PushRegistrationRepository` con versión real (`ApiPushRegistrationRepository`, `POST /dispositivos` y `DELETE /dispositivos/{token}` de la propuesta; `PushToken.token` nunca se imprime) y simulada en `mobile/lib/data/repositories/push_registration_repository.dart`; un 404 devuelve `false` sin error
+- [X] T054 [US3] Crear la lógica de push en `mobile/lib/features/notificaciones/push_view_model.dart`: explicación previa, permiso, registro al iniciar sesión, baja al cerrar sesión y apertura del detalle al tocar la notificación; mostrar la explicación en `mobile/lib/features/home/home_view.dart` solo la primera vez y registrar todo en `mobile/lib/core/di/service_locator.dart`
+- [X] T055 [US3] Conectar `PushViewModel` con `SessionViewModel.addCleanup` y con la navegación en `mobile/lib/app.dart`, usando `NoopPushService` por defecto; prueba de recorrido en `mobile/test/app_test.dart` con el doble
 
 ### Bloqueadas por otros integrantes
 

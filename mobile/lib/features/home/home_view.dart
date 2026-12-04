@@ -5,6 +5,7 @@ import '../../shared/brand_logo.dart';
 import '../../shared/glass_card.dart';
 import '../../shared/notification_badge.dart';
 import '../notificaciones/notificaciones_view_model.dart';
+import '../notificaciones/push_view_model.dart';
 import '../../shared/gradient_background.dart';
 import 'home_view_model.dart';
 
@@ -16,7 +17,11 @@ class HomeView extends StatefulWidget {
     this.onOpenSection,
     this.notifications,
     this.onOpenNotifications,
+    this.push,
   });
+
+  /// Push del teléfono: muestra la explicación la primera vez.
+  final PushViewModel? push;
 
   final HomeViewModel viewModel;
 
@@ -61,6 +66,10 @@ class _HomeViewState extends State<HomeView> {
   Future<void> _logout() async {
     if (_loggingOut) return;
     setState(() => _loggingOut = true);
+    // La baja del teléfono necesita la sesión: va antes de cerrarla.
+    await widget.push
+        ?.unregister()
+        .timeout(const Duration(seconds: 3), onTimeout: () {});
     await widget.viewModel.logout();
     if (mounted) setState(() => _loggingOut = false);
   }
@@ -99,6 +108,63 @@ class _HomeViewState extends State<HomeView> {
           ),
         ),
       ],
+    );
+  }
+
+  /// Explicación previa al permiso de notificaciones del teléfono. Solo
+  /// aparece la primera vez; el permiso del sistema se pide hasta aceptar.
+  Widget _pushExplanation() {
+    return ListenableBuilder(
+      listenable: widget.push!,
+      builder: (context, _) {
+        if (widget.push!.status != PushStatus.needsExplanation) {
+          return const SizedBox.shrink();
+        }
+        return Padding(
+          padding: const EdgeInsets.only(top: 16),
+          child: GlassCard(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Row(
+                  children: [
+                    Icon(Icons.notifications_active_outlined, color: AppColors.pink),
+                    SizedBox(width: 10),
+                    Expanded(
+                      child: Text(
+                        'Avisos en tu teléfono',
+                        style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                const Text(
+                  'Te avisamos cuando cambie el estado de tus traspasos, '
+                  'aunque no tengas la app abierta.',
+                  style: TextStyle(color: AppColors.textSecondary, fontSize: 15),
+                ),
+                const SizedBox(height: 12),
+                Row(
+                  children: [
+                    Expanded(
+                      child: FilledButton(
+                        onPressed: widget.push!.accept,
+                        child: const Text('Activar avisos'),
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    TextButton(
+                      onPressed: widget.push!.decline,
+                      child: const Text('Ahora no'),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        );
+      },
     );
   }
 
@@ -160,6 +226,7 @@ class _HomeViewState extends State<HomeView> {
             if (widget.notifications != null) _bell(),
           ],
         ),
+        if (widget.push != null) _pushExplanation(),
         const SizedBox(height: 16),
         GlassCard(
           child: Column(

@@ -1,3 +1,3 @@
-00:14 +370: C:/Users/moni2/ChekLizz/mobile/test/app_test.dart: al cerrar sesión se cierran las pantallas abiertas
-00:14 +371: C:/Users/moni2/ChekLizz/mobile/test/app_test.dart: con contraseña incorrecta muestra el mensaje genérico
-00:14 +372: All tests passed!
+00:14 +393: C:/Users/moni2/ChekLizz/mobile/test/app_test.dart: al cerrar sesión se cierran las pantallas abiertas
+00:14 +394: C:/Users/moni2/ChekLizz/mobile/test/app_test.dart: con contraseña incorrecta muestra el mensaje genérico
+00:14 +395: All tests passed!

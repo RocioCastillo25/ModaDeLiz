@@ -28,6 +28,10 @@ import '../../features/escaner/escaner_view_model.dart';
 import '../../data/models/prenda_ficha.dart';
 import '../../data/models/transfer.dart';
 import '../../features/notificaciones/notificaciones_view_model.dart';
+import '../../features/notificaciones/push_view_model.dart';
+import '../../data/repositories/push_registration_repository.dart';
+import '../../data/services/push_service.dart';
+import '../security/secure_push_prompt_store.dart';
 import '../../features/traspasos/mis_solicitudes_view_model.dart';
 import '../../features/traspasos/solicitud_view_model.dart';
 import '../../features/traspasos/traspaso_detalle_view_model.dart';
@@ -157,6 +161,22 @@ void registerDependencies(
     ..registerFactory<BarcodeScannerService>(MobileScannerService.new)
     ..registerFactoryParam<EscanerViewModel, BarcodeScannerService, void>(
       (scanner, _) => EscanerViewModel(scanner, getIt<PrendaRepository>()),
+    )
+    ..registerLazySingleton<PushService>(() => const NoopPushService())
+    ..registerLazySingleton<PushPromptStore>(
+      () => useMock ? InMemoryPushPromptStore() : SecurePushPromptStore(),
+    )
+    ..registerLazySingleton<PushRegistrationRepository>(
+      () => useMock
+          ? MockPushRegistrationRepository()
+          : ApiPushRegistrationRepository(getIt<ApiClient>()),
+    )
+    ..registerLazySingleton<PushViewModel>(
+      () => PushViewModel(
+        getIt<PushService>(),
+        getIt<PushRegistrationRepository>(),
+        getIt<PushPromptStore>(),
+      ),
     )
     ..registerLazySingleton<NotificacionesViewModel>(
       () => NotificacionesViewModel(getIt<NotificacionRepository>()),

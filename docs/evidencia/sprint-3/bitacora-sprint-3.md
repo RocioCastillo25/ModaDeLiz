@@ -8,7 +8,7 @@
 
 ## Resumen
 
-La app móvil ya permite **solicitar traspasos desde la ficha de una prenda, consultar mis solicitudes con su detalle, recibir avisos dentro de la app con indicador de no leídos, y (para el gerente) ver los traspasos de su sucursal en solo lectura**. Todo está probado en un teléfono Android con datos de ejemplo. Hay **372 pruebas automáticas en verde** (249 al cerrar el Sprint 2) y el análisis no marca avisos.
+La app móvil ya permite **solicitar traspasos desde la ficha de una prenda, consultar mis solicitudes con su detalle, recibir avisos dentro de la app con indicador de no leídos, y (para el gerente) ver los traspasos de su sucursal en solo lectura**. Todo está probado en un teléfono Android con datos de ejemplo. Hay **395 pruebas automáticas en verde** (249 al cerrar el Sprint 2) y el análisis no marca avisos.
 
 Quedan pendientes lo que depende de otras personas: la prueba contra Keycloak y la API reales, y las notificaciones push (necesitan el servidor y un proyecto de mensajería). Los avisos dentro de la app funcionan sin ellos.
 
@@ -25,7 +25,7 @@ Que un empleado solicite un traspaso, vea su estado y reciba aviso cuando cambie
 
 ## 3. Avance
 
-**47 de 57 tareas completadas.**
+**52 de 57 tareas completadas.**
 
 | Fase | Estado |
 |---|---|
@@ -36,7 +36,8 @@ Que un empleado solicite un traspaso, vea su estado y reciba aviso cuando cambie
 | Traspasos de mi sucursal (gerente, solo lectura) | Hecha |
 | Pulido: análisis, pruebas, revisión de reglas, APK y capturas | Hecha (falta prueba real) |
 | Prueba contra la API y Keycloak reales | Pendiente (depende de los Integrantes 1 y 2) |
-| Notificaciones push | Pendiente (7 tareas; 2 bloqueadas por otros integrantes) |
+| Push: lógica de la app (explicación previa, permiso, registro y baja del teléfono, abrir el detalle al tocar la notificación; sin Firebase por defecto) | Hecha (T051 a T055) |
+| Push: Firebase y envío real | Pendiente (T056 y T057, bloqueadas por los Integrantes 1 y 2) |
 
 ## 4. Evidencia en el teléfono (datos de ejemplo)
 
@@ -57,9 +58,10 @@ Las capturas se recortaron para no mostrar la barra de estado del teléfono.
 
 ## 5. Pruebas
 
-- **372 pruebas automáticas en verde**, `flutter analyze` sin avisos y **88,3 % de cobertura de líneas** (resultados en `pruebas-flutter.txt`, `analisis-flutter.txt` y `cobertura-resumen.txt`).
+- **395 pruebas automáticas en verde**, `flutter analyze` sin avisos y **88,1 % de cobertura de líneas** (resultados en `pruebas-flutter.txt`, `analisis-flutter.txt` y `cobertura-resumen.txt`).
 - Pruebas de los ViewModels sin interfaz y con repositorios simulados (solicitud, lista, detalle y avisos, incluido el temporizador de 30 segundos con tiempo simulado).
 - Pruebas de recorrido: solicitar con dos líneas, ver el detalle, filtrar mis solicitudes, centro de avisos, vista del gerente y que el empleado no vea el acceso del gerente.
+- Pruebas del push con un servicio falso: el permiso solo se pide tras la explicación, un 404 del servidor no muestra error, la baja al cerrar sesión y abrir el detalle al tocar la notificación.
 - Revisión de reglas: las pantallas del sprint no importan `dio` ni servicios, no usan colores sueltos, no muestran precios ni mensajes técnicos, y no se agregaron animaciones.
 
 ## 6. Hallazgos de la prueba en el teléfono

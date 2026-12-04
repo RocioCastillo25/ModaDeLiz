@@ -4,6 +4,9 @@ import 'package:checklizz/data/repositories/mock_auth_repository.dart';
 import 'package:checklizz/data/repositories/mock_catalog_repositories.dart';
 import 'package:checklizz/data/repositories/mock_transfer_repositories.dart';
 import 'package:checklizz/features/notificaciones/notificaciones_view_model.dart';
+import 'package:checklizz/features/notificaciones/push_view_model.dart';
+import 'package:checklizz/data/repositories/push_registration_repository.dart';
+import 'helpers/fake_push_service.dart';
 import 'package:checklizz/shared/notification_badge.dart';
 import 'package:checklizz/features/traspasos/mis_solicitudes_view_model.dart';
 import 'package:checklizz/features/traspasos/solicitud_sheet.dart';
@@ -29,7 +32,7 @@ class _Online implements ConnectivityService {
   Future<bool> isOnline() async => true;
 }
 
-Widget _buildApp() {
+Widget _buildApp({PushViewModel? push}) {
   final storage = InMemoryTokenStorage();
   final repository = MockAuthRepository(storage, delay: Duration.zero);
   final session = SessionViewModel(repository);
@@ -48,6 +51,7 @@ Widget _buildApp() {
     session: session,
     login: login,
     home: HomeViewModel(session),
+    push: push,
     notifications: NotificacionesViewModel(
       MockNotificacionRepository(transferStore),
       interval: const Duration(minutes: 10),
@@ -93,8 +97,12 @@ void _phoneSize(WidgetTester tester) {
   addTearDown(tester.view.reset);
 }
 
-Future<void> _signIn(WidgetTester tester, {String user = 'demo.vendedor'}) async {
-  await tester.pumpWidget(_buildApp());
+Future<void> _signIn(
+  WidgetTester tester, {
+  String user = 'demo.vendedor',
+  PushViewModel? push,
+}) async {
+  await tester.pumpWidget(_buildApp(push: push));
   await tester.pumpAndSettle();
   await tester.enterText(find.byType(TextField).at(0), user);
   await tester.enterText(find.byType(TextField).at(1), 'demo1234');
@@ -397,6 +405,78 @@ void main() {
       _phoneSize(tester);
       await _signIn(tester);
       expect(find.text('Traspasos de mi sucursal'), findsNothing);
+    });
+  });
+
+  group('Push', () {
+    late FakePushService fake;
+    late MockPushRegistrationRepository registration;
+    late PushViewModel push;
+
+    setUp(() {
+      fake = FakePushService();
+      registration = MockPushRegistrationRepository();
+      push = PushViewModel(fake, registration, InMemoryPushPromptStore());
+    });
+
+    testWidgets('la primera vez explica antes de pedir el permiso y al aceptar registra el teléfono', (tester) async {
+      _phoneSize(tester);
+      await _signIn(tester, push: push);
+      expect(find.text('Avisos en tu teléfono'), findsOneWidget);
+      expect(fake.permissionRequests, 0,
+          reason: 'el permiso solo se pide tras la explicación');
+
+      await tester.tap(find.text('Activar avisos'));
+      await tester.pumpAndSettle();
+      expect(find.text('Avisos en tu teléfono'), findsNothing);
+      expect(fake.permissionRequests, 1);
+      expect(registration.tokens, {'token-de-prueba'});
+    });
+
+    testWidgets('"Ahora no" oculta la explicación y no pide el permiso', (tester) async {
+      _phoneSize(tester);
+      await _signIn(tester, push: push);
+      await tester.tap(find.text('Ahora no'));
+      await tester.pumpAndSettle();
+      expect(find.text('Avisos en tu teléfono'), findsNothing);
+      expect(fake.permissionRequests, 0);
+    });
+
+    testWidgets('al tocar una notificación se abre el detalle de su traspaso', (tester) async {
+      _phoneSize(tester);
+      await _signIn(tester, push: push);
+      await tester.tap(find.text('Activar avisos'));
+      await tester.pumpAndSettle();
+
+      fake.tapNotification(2);
+      await tester.pumpAndSettle();
+      expect(find.text('Detalle del traspaso'), findsOneWidget);
+      expect(find.text('Traspaso #2'), findsOneWidget);
+    });
+
+    testWidgets('al cerrar sesión se da de baja el teléfono', (tester) async {
+      _phoneSize(tester);
+      await _signIn(tester, push: push);
+      await tester.tap(find.text('Activar avisos'));
+      await tester.pumpAndSettle();
+      expect(registration.tokens, isNotEmpty);
+
+      await tester.tap(find.text('Cerrar sesión'));
+      await tester.pumpAndSettle();
+      expect(registration.tokens, isEmpty);
+      expect(find.text('Iniciar sesión'), findsOneWidget);
+    });
+
+    testWidgets('sin servicio de push no aparece la explicación', (tester) async {
+      _phoneSize(tester);
+      final noPush = PushViewModel(
+        FakePushService(available: false),
+        registration,
+        InMemoryPushPromptStore(),
+      );
+      await _signIn(tester, push: noPush);
+      expect(find.text('Avisos en tu teléfono'), findsNothing);
+      expect(find.text('Mis solicitudes'), findsOneWidget);
     });
   });
 

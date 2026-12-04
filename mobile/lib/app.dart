@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import 'core/theme/app_colors.dart';
@@ -19,6 +21,7 @@ import 'features/escaner/escaner_view_model.dart';
 import 'data/models/transfer.dart';
 import 'features/notificaciones/notificaciones_view.dart';
 import 'features/notificaciones/notificaciones_view_model.dart';
+import 'features/notificaciones/push_view_model.dart';
 import 'features/traspasos/mis_solicitudes_view.dart';
 import 'features/traspasos/mis_solicitudes_view_model.dart';
 import 'features/traspasos/solicitud_sheet.dart';
@@ -80,6 +83,7 @@ class CheckLizzApp extends StatelessWidget {
     required this.home,
     this.features,
     this.notifications,
+    this.push,
     this.showDemoHint = false,
   });
 
@@ -88,6 +92,7 @@ class CheckLizzApp extends StatelessWidget {
   final HomeViewModel home;
   final FeatureFactory? features;
   final NotificacionesViewModel? notifications;
+  final PushViewModel? push;
   final bool showDemoHint;
 
   @override
@@ -102,6 +107,7 @@ class CheckLizzApp extends StatelessWidget {
         home: home,
         features: features,
         notifications: notifications,
+        push: push,
         showDemoHint: showDemoHint,
       ),
     );
@@ -117,6 +123,7 @@ class SessionGate extends StatefulWidget {
     required this.home,
     this.features,
     this.notifications,
+    this.push,
     this.showDemoHint = false,
   });
 
@@ -125,6 +132,7 @@ class SessionGate extends StatefulWidget {
   final HomeViewModel home;
   final FeatureFactory? features;
   final NotificacionesViewModel? notifications;
+  final PushViewModel? push;
   final bool showDemoHint;
 
   @override
@@ -149,6 +157,7 @@ class _SessionGateState extends State<SessionGate> with WidgetsBindingObserver {
     widget.session.removeListener(_closeScreensWhenSignedOut);
     widget.session.removeListener(_syncNotifications);
     widget.notifications?.stop();
+    _pushOpenedSubscription?.cancel();
     super.dispose();
   }
 
@@ -160,12 +169,31 @@ class _SessionGateState extends State<SessionGate> with WidgetsBindingObserver {
     if (signedIn && !_notificationsRunning) {
       _notificationsRunning = true;
       notifications.start();
+      _startPush();
     } else if (!signedIn &&
         widget.session.status == SessionStatus.unauthenticated &&
         _notificationsRunning) {
       _notificationsRunning = false;
       notifications.reset();
+      _pushOpenedSubscription?.cancel();
+      _pushOpenedSubscription = null;
+      widget.push?.reset();
     }
+  }
+
+  StreamSubscription<int>? _pushOpenedSubscription;
+
+  /// Inicia el push y abre el detalle del traspaso al tocar una notificación.
+  void _startPush() {
+    final push = widget.push;
+    final features = widget.features;
+    if (push == null) return;
+    _pushOpenedSubscription ??= push.transferOpened.listen((id) {
+      if (!mounted || features == null) return;
+      widget.notifications?.refreshSummary();
+      _openTransferById(features, id);
+    });
+    push.start();
   }
 
   /// En segundo plano no se consulta; al volver se consulta de inmediato.
@@ -389,6 +417,7 @@ class _SessionGateState extends State<SessionGate> with WidgetsBindingObserver {
               viewModel: widget.home,
               onOpenSection: _openSection,
               notifications: widget.notifications,
+              push: widget.push,
               onOpenNotifications: widget.features == null
                   ? null
                   : () => _openNotifications(widget.features!),
