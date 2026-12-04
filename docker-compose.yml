@@ -65,6 +65,8 @@ services:
       KEYCLOAK_ADMIN: ${KEYCLOAK_ADMIN:-admin}
       KEYCLOAK_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:-admin}
       UPLOADS_DIR: /app/uploads
+      # Notificaciones push (opcional): cuenta de servicio de Firebase en base64. Ver docs/push.md.
+      FIREBASE_SERVICE_ACCOUNT: ${FIREBASE_SERVICE_ACCOUNT:-}
       # Emisores aceptados en el token (PC y emulador Android). Siguen a KEYCLOAK_PORT:
       # si cambias el puerto de Keycloak (ej. 8180) el emisor del token cambia con el.
       # Telefono fisico: define ALLOWED_ISSUERS en .env con la IP de la PC (ver .env.example).

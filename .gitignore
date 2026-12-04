@@ -7,6 +7,8 @@ node_modules/
 .env
 .env.*
 !.env.example
+# Llaves de Firebase (push): nunca se suben
+*firebase-adminsdk*.json
 
 # Builds y caché
 dist/
