@@ -3,14 +3,33 @@ import 'package:flutter/material.dart';
 import '../../core/theme/app_colors.dart';
 import '../../shared/brand_logo.dart';
 import '../../shared/glass_card.dart';
+import '../../shared/notification_badge.dart';
+import '../notificaciones/notificaciones_view_model.dart';
+import '../notificaciones/push_view_model.dart';
 import '../../shared/gradient_background.dart';
 import 'home_view_model.dart';
 
 /// Pantalla principal: confirma quién entró y muestra los accesos futuros.
 class HomeView extends StatefulWidget {
-  const HomeView({super.key, required this.viewModel, this.onOpenSection});
+  const HomeView({
+    super.key,
+    required this.viewModel,
+    this.onOpenSection,
+    this.notifications,
+    this.onOpenNotifications,
+    this.push,
+  });
+
+  /// Push del teléfono: muestra la explicación la primera vez.
+  final PushViewModel? push;
 
   final HomeViewModel viewModel;
+
+  /// Avisos: aporta el número de no leídos del indicador.
+  final NotificacionesViewModel? notifications;
+
+  /// Se llama al tocar el botón de notificaciones.
+  final VoidCallback? onOpenNotifications;
 
   /// Se llama al tocar una sección disponible (búsqueda, escáner...).
   final void Function(HomeSectionId id)? onOpenSection;
@@ -47,6 +66,10 @@ class _HomeViewState extends State<HomeView> {
   Future<void> _logout() async {
     if (_loggingOut) return;
     setState(() => _loggingOut = true);
+    // La baja del teléfono necesita la sesión: va antes de cerrarla.
+    await widget.push
+        ?.unregister()
+        .timeout(const Duration(seconds: 3), onTimeout: () {});
     await widget.viewModel.logout();
     if (mounted) setState(() => _loggingOut = false);
   }
@@ -88,19 +111,105 @@ class _HomeViewState extends State<HomeView> {
     );
   }
 
+  /// Explicación previa al permiso de notificaciones del teléfono. Solo
+  /// aparece la primera vez; el permiso del sistema se pide hasta aceptar.
+  Widget _pushExplanation() {
+    return ListenableBuilder(
+      listenable: widget.push!,
+      builder: (context, _) {
+        if (widget.push!.status != PushStatus.needsExplanation) {
+          return const SizedBox.shrink();
+        }
+        return Padding(
+          padding: const EdgeInsets.only(top: 16),
+          child: GlassCard(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Row(
+                  children: [
+                    Icon(Icons.notifications_active_outlined, color: AppColors.pink),
+                    SizedBox(width: 10),
+                    Expanded(
+                      child: Text(
+                        'Avisos en tu teléfono',
+                        style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                const Text(
+                  'Te avisamos cuando cambie el estado de tus traspasos, '
+                  'aunque no tengas la app abierta.',
+                  style: TextStyle(color: AppColors.textSecondary, fontSize: 15),
+                ),
+                const SizedBox(height: 12),
+                Row(
+                  children: [
+                    Expanded(
+                      child: FilledButton(
+                        onPressed: widget.push!.accept,
+                        child: const Text('Activar avisos'),
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    TextButton(
+                      onPressed: widget.push!.decline,
+                      child: const Text('Ahora no'),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  /// Campana de avisos con el número de no leídos.
+  Widget _bell() {
+    return ListenableBuilder(
+      listenable: widget.notifications!,
+      builder: (context, _) {
+        final count = widget.notifications!.badgeCount;
+        return Stack(
+          clipBehavior: Clip.none,
+          children: [
+            IconButton(
+              tooltip: 'Notificaciones',
+              iconSize: 30,
+              constraints: const BoxConstraints(minWidth: 52, minHeight: 52),
+              color: AppColors.pink,
+              onPressed: widget.onOpenNotifications,
+              icon: const Icon(Icons.notifications_outlined),
+            ),
+            if (count > 0)
+              Positioned(
+                right: 0,
+                top: 0,
+                child: IgnorePointer(child: NotificationBadge(count: count)),
+              ),
+          ],
+        );
+      },
+    );
+  }
+
   Widget _buildScrollable(HomeViewModel vm) {
     return ListView(
       padding: const EdgeInsets.fromLTRB(24, 24, 24, 8),
       children: [
-        const Row(
+        Row(
           children: [
-            GlassCard(
+            const GlassCard(
               padding: EdgeInsets.symmetric(horizontal: 10, vertical: 6),
               child: BrandLogo(height: 44),
             ),
-            SizedBox(width: 12),
+            const SizedBox(width: 12),
             // Se reduce solo si no cabe, para no cortarse en pantallas pequeñas.
-            Expanded(
+            const Expanded(
               child: FittedBox(
                 fit: BoxFit.scaleDown,
                 alignment: Alignment.centerLeft,
@@ -114,8 +223,10 @@ class _HomeViewState extends State<HomeView> {
                 ),
               ),
             ),
+            if (widget.notifications != null) _bell(),
           ],
         ),
+        if (widget.push != null) _pushExplanation(),
         const SizedBox(height: 16),
         GlassCard(
           child: Column(
@@ -210,6 +321,8 @@ class _SectionTile extends StatelessWidget {
         return Icons.qr_code_scanner;
       case HomeSectionId.transfers:
         return Icons.swap_horiz;
+      case HomeSectionId.branchTransfers:
+        return Icons.store_mall_directory_outlined;
     }
   }
 

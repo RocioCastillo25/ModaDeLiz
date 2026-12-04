@@ -2,6 +2,16 @@
 import 'package:checklizz/core/security/in_memory_token_storage.dart';
 import 'package:checklizz/data/repositories/mock_auth_repository.dart';
 import 'package:checklizz/data/repositories/mock_catalog_repositories.dart';
+import 'package:checklizz/data/repositories/mock_transfer_repositories.dart';
+import 'package:checklizz/features/notificaciones/notificaciones_view_model.dart';
+import 'package:checklizz/features/notificaciones/push_view_model.dart';
+import 'package:checklizz/data/repositories/push_registration_repository.dart';
+import 'helpers/fake_push_service.dart';
+import 'package:checklizz/shared/notification_badge.dart';
+import 'package:checklizz/features/traspasos/mis_solicitudes_view_model.dart';
+import 'package:checklizz/features/traspasos/solicitud_sheet.dart';
+import 'package:checklizz/features/traspasos/solicitud_view_model.dart';
+import 'package:checklizz/features/traspasos/traspaso_detalle_view_model.dart';
 import 'package:checklizz/data/services/connectivity_service.dart';
 import 'package:checklizz/features/auth/login_view_model.dart';
 import 'package:checklizz/features/auth/session_view_model.dart';
@@ -22,7 +32,7 @@ class _Online implements ConnectivityService {
   Future<bool> isOnline() async => true;
 }
 
-Widget _buildApp() {
+Widget _buildApp({PushViewModel? push}) {
   final storage = InMemoryTokenStorage();
   final repository = MockAuthRepository(storage, delay: Duration.zero);
   final session = SessionViewModel(repository);
@@ -32,10 +42,20 @@ Widget _buildApp() {
   final prendas = MockPrendaRepository(store);
   final branches = MockBranchRepository(store);
   final inventario = MockInventarioRepository(store);
+  final transferStore = MockTransferStore(delay: Duration.zero, catalog: store);
+  final traspasos = MockTraspasoRepository(
+    transferStore,
+    () => session.session?.user,
+  );
   return CheckLizzApp(
     session: session,
     login: login,
     home: HomeViewModel(session),
+    push: push,
+    notifications: NotificacionesViewModel(
+      MockNotificacionRepository(transferStore),
+      interval: const Duration(minutes: 10),
+    ),
     features: FeatureFactory(
       createSearch: () => BusquedaViewModel(prendas, branches),
       createFicha: () => FichaViewModel(prendas, session),
@@ -48,6 +68,20 @@ Widget _buildApp() {
       ),
       createScannerService: () => _scanner = FakeBarcodeScannerService(),
       createScanner: (scanner) => EscanerViewModel(scanner, prendas),
+      createRequest: (ficha, ownBranchId) => SolicitudViewModel(
+        traspasos,
+        prendas,
+        _Online(),
+        ficha: ficha,
+        ownBranchId: ownBranchId,
+      ),
+      createTransferList: (mode) => MisSolicitudesViewModel(
+        traspasos,
+        userId: session.session?.user.id ?? '',
+        mode: mode,
+      ),
+      createTransferDetail: (id, initial) =>
+          TraspasoDetalleViewModel(traspasos, id: id, initial: initial),
     ),
     showDemoHint: true,
   );
@@ -63,8 +97,12 @@ void _phoneSize(WidgetTester tester) {
   addTearDown(tester.view.reset);
 }
 
-Future<void> _signIn(WidgetTester tester, {String user = 'demo.vendedor'}) async {
-  await tester.pumpWidget(_buildApp());
+Future<void> _signIn(
+  WidgetTester tester, {
+  String user = 'demo.vendedor',
+  PushViewModel? push,
+}) async {
+  await tester.pumpWidget(_buildApp(push: push));
   await tester.pumpAndSettle();
   await tester.enterText(find.byType(TextField).at(0), user);
   await tester.enterText(find.byType(TextField).at(1), 'demo1234');
@@ -107,8 +145,9 @@ void main() {
     expect(find.text('Zacatlán'), findsOneWidget);
     expect(find.text('Buscar prendas'), findsOneWidget);
     expect(find.text('Escanear código'), findsOneWidget);
-    expect(find.text('Próximamente'), findsOneWidget,
-        reason: 'solo los traspasos aún no están disponibles');
+    expect(find.text('Mis solicitudes'), findsOneWidget);
+    expect(find.text('Próximamente'), findsNothing,
+        reason: 'todas las secciones de este sprint ya están disponibles');
     expect(find.text('Cerrar sesión'), findsOneWidget);
   });
 
@@ -138,8 +177,8 @@ void main() {
       scrollable: find.byType(Scrollable).last,
     );
     expect(find.text('Solicitar traspaso'), findsOneWidget);
-    expect(find.text('Próximamente'), findsOneWidget,
-        reason: 'el traspaso aparece deshabilitado, con su leyenda');
+    expect(find.text('Próximamente'), findsNothing,
+        reason: 'el traspaso ya está habilitado');
     await tester.scrollUntilVisible(
       find.text('Tu sucursal'),
       -300,
@@ -226,6 +265,268 @@ void main() {
     await tester.tap(find.text('Continuar'));
     await tester.pumpAndSettle();
     expect(find.text('¿Confirmas la venta?'), findsNothing);
+  });
+
+  group('Traspasos', () {
+    Future<void> openRequestSheet(WidgetTester tester) async {
+      _phoneSize(tester);
+      await _signIn(tester);
+      await tester.tap(find.text('Buscar prendas'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Blusa floral manga corta'));
+      await tester.pumpAndSettle();
+      await tester.scrollUntilVisible(
+        find.text('Solicitar traspaso'),
+        300,
+        scrollable: find.byType(Scrollable).last,
+      );
+      await tester.tap(find.text('Solicitar traspaso'));
+      await tester.pumpAndSettle();
+    }
+
+    Finder inSheet(Finder finder) =>
+        find.descendant(of: find.byType(SolicitudSheet), matching: finder);
+
+    testWidgets('se solicita un traspaso con dos líneas y se ve su detalle', (tester) async {
+      await openRequestSheet(tester);
+      expect(inSheet(find.text('¿A qué sucursal se lo pides?')), findsOneWidget);
+
+      // Elegir el origen.
+      await tester.tap(inSheet(find.byType(DropdownButtonFormField<String>)));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Huauchinango').last);
+      await tester.pumpAndSettle();
+
+      // Agregar dos combinaciones de talla y color.
+      await tester.tap(inSheet(find.text('Agregar talla y color')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.textContaining('Talla M · Rosa').last);
+      await tester.pumpAndSettle();
+      await tester.tap(inSheet(find.text('Agregar talla y color')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.textContaining('Talla G · Rosa').last);
+      await tester.pumpAndSettle();
+      expect(inSheet(find.byType(TextFormField)), findsNWidgets(2));
+
+      // Una cantidad inválida impide continuar.
+      await tester.enterText(inSheet(find.byType(TextFormField)).at(0), '0');
+      await tester.pump();
+      expect(inSheet(find.text('La cantidad debe ser mayor que cero.')), findsOneWidget);
+
+      await tester.enterText(inSheet(find.byType(TextFormField)).at(0), '2');
+      await tester.enterText(inSheet(find.byType(TextFormField)).at(1), '1');
+      await tester.pump();
+      await tester.tap(inSheet(find.text('Continuar')));
+      await tester.pumpAndSettle();
+      expect(inSheet(find.text('¿Confirmas la solicitud?')), findsOneWidget);
+      expect(inSheet(find.text('Talla M · Rosa · 2 piezas')), findsOneWidget);
+      expect(inSheet(find.text('Talla G · Rosa · 1 pieza')), findsOneWidget);
+
+      await tester.tap(inSheet(find.text('Confirmar solicitud')));
+      await tester.pumpAndSettle();
+      expect(inSheet(find.text('Solicitud enviada')), findsOneWidget);
+      expect(inSheet(find.text('Solicitado')), findsOneWidget);
+
+      await tester.tap(inSheet(find.text('Ver detalle')));
+      await tester.pumpAndSettle();
+      expect(find.text('Detalle del traspaso'), findsOneWidget);
+      expect(find.text('Traspaso #100'), findsOneWidget);
+      expect(find.text('Solicitado'), findsWidgets);
+      expect(find.text('Huauchinango'), findsWidgets);
+    });
+
+    testWidgets('un traspaso rechazado indica quién lo rechazó, no "Aprobó"', (tester) async {
+      _phoneSize(tester);
+      await _signIn(tester);
+      await tester.tap(find.text('Mis solicitudes'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.textContaining('Falda plisada rosa'));
+      await tester.pumpAndSettle();
+      expect(find.text('Rechazó'), findsOneWidget);
+      expect(find.text('Aprobó'), findsNothing);
+    });
+
+    testWidgets('no se puede continuar sin elegir un origen ni líneas', (tester) async {
+      await openRequestSheet(tester);
+      await tester.tap(inSheet(find.text('Continuar')));
+      await tester.pumpAndSettle();
+      expect(inSheet(find.text('¿Confirmas la solicitud?')), findsNothing);
+    });
+
+    testWidgets('"Mis solicitudes" muestra las del usuario, filtra y abre el detalle', (tester) async {
+      _phoneSize(tester);
+      await _signIn(tester);
+      await tester.tap(find.text('Mis solicitudes'));
+      await tester.pumpAndSettle();
+      expect(find.text('Mis solicitudes'), findsOneWidget);
+      expect(find.text('Blusa floral manga corta'), findsOneWidget);
+      expect(find.text('Chamarra de mezclilla'), findsOneWidget);
+
+      final approved = find.widgetWithText(ChoiceChip, 'Aprobado');
+      await tester.ensureVisible(approved);
+      await tester.pumpAndSettle();
+      await tester.tap(approved);
+      await tester.pumpAndSettle();
+      expect(find.text('Blusa floral manga corta'), findsNothing);
+      expect(find.textContaining('Jeans skinny azul'), findsOneWidget);
+
+      await tester.tap(find.textContaining('Jeans skinny azul'));
+      await tester.pumpAndSettle();
+      expect(find.text('Detalle del traspaso'), findsOneWidget);
+      expect(find.text('Traspaso #2'), findsOneWidget);
+      expect(find.text('Aprobó'), findsOneWidget);
+      expect(find.textContaining('se hacen en la página web'), findsNothing,
+          reason: 'la leyenda es solo para el gerente');
+
+      await tester.tap(find.byTooltip('Volver'));
+      await tester.pumpAndSettle();
+      expect(find.text('Mis solicitudes'), findsOneWidget);
+    });
+  });
+
+  group('Gerente', () {
+    testWidgets('ve los traspasos de su sucursal en solo lectura, con la leyenda de la web', (tester) async {
+      _phoneSize(tester);
+      await _signIn(tester, user: 'demo.encargado');
+      await tester.tap(find.text('Traspasos de mi sucursal'));
+      await tester.pumpAndSettle();
+      expect(find.text('Traspasos de mi sucursal'), findsOneWidget);
+      expect(find.text('Blusa floral manga corta'), findsWidgets);
+
+      await tester.tap(find.text('Blusa floral manga corta').first);
+      await tester.pumpAndSettle();
+      expect(find.text('Detalle del traspaso'), findsOneWidget);
+      expect(find.textContaining('se hacen en la página web'), findsOneWidget);
+      expect(find.text('Aprobar'), findsNothing);
+      expect(find.text('Rechazar'), findsNothing);
+    });
+
+    testWidgets('el empleado no ve el acceso de la sucursal', (tester) async {
+      _phoneSize(tester);
+      await _signIn(tester);
+      expect(find.text('Traspasos de mi sucursal'), findsNothing);
+    });
+  });
+
+  group('Push', () {
+    late FakePushService fake;
+    late MockPushRegistrationRepository registration;
+    late PushViewModel push;
+
+    setUp(() {
+      fake = FakePushService();
+      registration = MockPushRegistrationRepository();
+      push = PushViewModel(fake, registration, InMemoryPushPromptStore());
+    });
+
+    testWidgets('la primera vez explica antes de pedir el permiso y al aceptar registra el teléfono', (tester) async {
+      _phoneSize(tester);
+      await _signIn(tester, push: push);
+      expect(find.text('Avisos en tu teléfono'), findsOneWidget);
+      expect(fake.permissionRequests, 0,
+          reason: 'el permiso solo se pide tras la explicación');
+
+      await tester.tap(find.text('Activar avisos'));
+      await tester.pumpAndSettle();
+      expect(find.text('Avisos en tu teléfono'), findsNothing);
+      expect(fake.permissionRequests, 1);
+      expect(registration.tokens, {'token-de-prueba'});
+    });
+
+    testWidgets('"Ahora no" oculta la explicación y no pide el permiso', (tester) async {
+      _phoneSize(tester);
+      await _signIn(tester, push: push);
+      await tester.tap(find.text('Ahora no'));
+      await tester.pumpAndSettle();
+      expect(find.text('Avisos en tu teléfono'), findsNothing);
+      expect(fake.permissionRequests, 0);
+    });
+
+    testWidgets('al tocar una notificación se abre el detalle de su traspaso', (tester) async {
+      _phoneSize(tester);
+      await _signIn(tester, push: push);
+      await tester.tap(find.text('Activar avisos'));
+      await tester.pumpAndSettle();
+
+      fake.tapNotification(2);
+      await tester.pumpAndSettle();
+      expect(find.text('Detalle del traspaso'), findsOneWidget);
+      expect(find.text('Traspaso #2'), findsOneWidget);
+    });
+
+    testWidgets('al cerrar sesión se da de baja el teléfono', (tester) async {
+      _phoneSize(tester);
+      await _signIn(tester, push: push);
+      await tester.tap(find.text('Activar avisos'));
+      await tester.pumpAndSettle();
+      expect(registration.tokens, isNotEmpty);
+
+      await tester.tap(find.text('Cerrar sesión'));
+      await tester.pumpAndSettle();
+      expect(registration.tokens, isEmpty);
+      expect(find.text('Iniciar sesión'), findsOneWidget);
+    });
+
+    testWidgets('sin servicio de push no aparece la explicación', (tester) async {
+      _phoneSize(tester);
+      final noPush = PushViewModel(
+        FakePushService(available: false),
+        registration,
+        InMemoryPushPromptStore(),
+      );
+      await _signIn(tester, push: noPush);
+      expect(find.text('Avisos en tu teléfono'), findsNothing);
+      expect(find.text('Mis solicitudes'), findsOneWidget);
+    });
+  });
+
+  group('Avisos', () {
+    testWidgets('la campana muestra los no leídos, abre el centro y baja al leer uno', (tester) async {
+      _phoneSize(tester);
+      await _signIn(tester);
+      expect(find.byTooltip('Notificaciones'), findsOneWidget);
+      expect(
+          find.descendant(of: find.byType(NotificationBadge), matching: find.text('3')),
+          findsOneWidget);
+
+      await tester.tap(find.byTooltip('Notificaciones'));
+      await tester.pumpAndSettle();
+      expect(find.text('Notificaciones'), findsOneWidget);
+      expect(find.text('Nuevo'), findsNWidgets(3),
+          reason: 'los no leídos se distinguen con texto, no solo con color');
+
+      await tester.tap(find.text('Nuevo').first);
+      await tester.pumpAndSettle();
+      expect(find.text('Detalle del traspaso'), findsOneWidget);
+
+      await tester.tap(find.byTooltip('Volver'));
+      await tester.pumpAndSettle();
+      expect(find.text('Nuevo'), findsNWidgets(2));
+
+      await tester.tap(find.text('Marcar todo como leído'));
+      await tester.pumpAndSettle();
+      expect(find.text('Nuevo'), findsNothing);
+
+      await tester.tap(find.byTooltip('Volver'));
+      await tester.pumpAndSettle();
+      expect(find.byType(NotificationBadge), findsNothing,
+          reason: 'con cero avisos no se muestra número');
+    });
+
+    testWidgets('al cerrar sesión se limpia el indicador', (tester) async {
+      _phoneSize(tester);
+      await _signIn(tester);
+      await tester.tap(find.text('Cerrar sesión'));
+      await tester.pumpAndSettle();
+      expect(find.text('Iniciar sesión'), findsOneWidget);
+      await tester.enterText(find.byType(TextField).at(0), 'demo.vendedor');
+      await tester.enterText(find.byType(TextField).at(1), 'demo1234');
+      await tester.tap(find.text('Iniciar sesión'));
+      await tester.pumpAndSettle();
+      expect(
+          find.descendant(of: find.byType(NotificationBadge), matching: find.text('3')),
+          findsOneWidget);
+    });
   });
 
   group('Escáner', () {

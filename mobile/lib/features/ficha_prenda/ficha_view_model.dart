@@ -46,6 +46,15 @@ class FichaViewModel extends ChangeNotifier {
   /// `true` si el usuario tiene sucursal y hay existencias propias.
   bool get canSell => ownBranchId != null && ownStock.isNotEmpty;
 
+  /// `true` si alguna otra sucursal tiene piezas de la prenda, es decir, si se
+  /// puede pedir un traspaso.
+  bool get canRequestTransfer {
+    final own = ownBranchId;
+    final ficha = _ficha;
+    if (own == null || ficha == null) return false;
+    return ficha.stock.any((item) => item.quantity > 0 && item.branchId != own);
+  }
+
   /// Indica si la existencia es de la sucursal del usuario.
   bool isOwn(StockItem item) => item.belongsTo(ownBranchId);
 

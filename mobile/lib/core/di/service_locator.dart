@@ -2,6 +2,12 @@ import 'package:get_it/get_it.dart';
 
 import '../../data/repositories/api_auth_repository.dart';
 import '../../data/repositories/api_catalog_repositories.dart';
+import '../../data/repositories/api_transfer_repositories.dart';
+import '../../data/repositories/mock_transfer_repositories.dart';
+import '../../data/repositories/notificacion_repository.dart';
+import '../../data/repositories/traspaso_repository.dart';
+import '../../data/services/notification_service.dart';
+import '../../data/services/transfer_service.dart';
 import '../../data/repositories/auth_repository.dart';
 import '../../data/repositories/branch_repository.dart';
 import '../../data/repositories/inventario_repository.dart';
@@ -19,6 +25,16 @@ import '../../features/ficha_prenda/ficha_view_model.dart';
 import '../../data/services/barcode_scanner_service.dart';
 import '../../data/services/mobile_scanner_service.dart';
 import '../../features/escaner/escaner_view_model.dart';
+import '../../data/models/prenda_ficha.dart';
+import '../../data/models/transfer.dart';
+import '../../features/notificaciones/notificaciones_view_model.dart';
+import '../../features/notificaciones/push_view_model.dart';
+import '../../data/repositories/push_registration_repository.dart';
+import '../../data/services/push_service.dart';
+import '../security/secure_push_prompt_store.dart';
+import '../../features/traspasos/mis_solicitudes_view_model.dart';
+import '../../features/traspasos/solicitud_view_model.dart';
+import '../../features/traspasos/traspaso_detalle_view_model.dart';
 import '../../features/venta/venta_view_model.dart';
 import '../../data/models/stock_item.dart';
 import '../../features/home/home_view_model.dart';
@@ -87,6 +103,29 @@ void registerDependencies(
           ? MockBranchRepository(getIt<MockCatalogStore>())
           : ApiBranchRepository(getIt<CatalogService>()),
     )
+    // Traspasos y avisos: real o simulado según la configuración.
+    ..registerLazySingleton<TransferService>(
+      () => TransferService(getIt<ApiClient>()),
+    )
+    ..registerLazySingleton<NotificationService>(
+      () => NotificationService(getIt<ApiClient>()),
+    )
+    ..registerLazySingleton<MockTransferStore>(
+      () => MockTransferStore(catalog: getIt<MockCatalogStore>()),
+    )
+    ..registerLazySingleton<TraspasoRepository>(
+      () => useMock
+          ? MockTraspasoRepository(
+              getIt<MockTransferStore>(),
+              () => getIt<SessionViewModel>().session?.user,
+            )
+          : ApiTraspasoRepository(getIt<TransferService>()),
+    )
+    ..registerLazySingleton<NotificacionRepository>(
+      () => useMock
+          ? MockNotificacionRepository(getIt<MockTransferStore>())
+          : ApiNotificacionRepository(getIt<NotificationService>()),
+    )
     // ViewModels.
     ..registerLazySingleton<SessionViewModel>(() {
       final viewModel = SessionViewModel(getIt<AuthRepository>());
@@ -122,6 +161,48 @@ void registerDependencies(
     ..registerFactory<BarcodeScannerService>(MobileScannerService.new)
     ..registerFactoryParam<EscanerViewModel, BarcodeScannerService, void>(
       (scanner, _) => EscanerViewModel(scanner, getIt<PrendaRepository>()),
+    )
+    ..registerLazySingleton<PushService>(() => const NoopPushService())
+    ..registerLazySingleton<PushPromptStore>(
+      () => useMock ? InMemoryPushPromptStore() : SecurePushPromptStore(),
+    )
+    ..registerLazySingleton<PushRegistrationRepository>(
+      () => useMock
+          ? MockPushRegistrationRepository()
+          : ApiPushRegistrationRepository(getIt<ApiClient>()),
+    )
+    ..registerLazySingleton<PushViewModel>(
+      () => PushViewModel(
+        getIt<PushService>(),
+        getIt<PushRegistrationRepository>(),
+        getIt<PushPromptStore>(),
+      ),
+    )
+    ..registerLazySingleton<NotificacionesViewModel>(
+      () => NotificacionesViewModel(getIt<NotificacionRepository>()),
+    )
+    ..registerFactoryParam<SolicitudViewModel, PrendaFicha, String?>(
+      (ficha, ownBranchId) => SolicitudViewModel(
+        getIt<TraspasoRepository>(),
+        getIt<PrendaRepository>(),
+        getIt<ConnectivityService>(),
+        ficha: ficha,
+        ownBranchId: ownBranchId,
+      ),
+    )
+    ..registerFactoryParam<MisSolicitudesViewModel, TransferListMode, void>(
+      (mode, _) => MisSolicitudesViewModel(
+        getIt<TraspasoRepository>(),
+        userId: getIt<SessionViewModel>().session?.user.id ?? '',
+        mode: mode,
+      ),
+    )
+    ..registerFactoryParam<TraspasoDetalleViewModel, int, Transfer?>(
+      (id, initial) => TraspasoDetalleViewModel(
+        getIt<TraspasoRepository>(),
+        id: id,
+        initial: initial,
+      ),
     )
     ..registerFactoryParam<VentaViewModel, int, List<StockItem>>(
       (prendaId, options) => VentaViewModel(
