@@ -3,9 +3,9 @@
 | | |
 |---|---|
 | Versión del sistema | `v1.0.0` (candidata, `develop` al 4 de diciembre de 2026) |
-| Fecha de ejecución | 4 de diciembre de 2026 (la primera corrida fue el 27 de noviembre, con `v0.1.0`). Pruebas de integración con Docker: 3 de diciembre, sobre `develop` `24ad637` (PR #69) |
+| Fecha de ejecución | 4 de diciembre de 2026 (la primera corrida fue el 27 de noviembre, con `v0.1.0`). Pruebas de integración con Docker: 3 de diciembre, sobre `develop` `24ad637` (PR #69), y 4 de diciembre (P-02, P-04, P-05, P-07, P-08) |
 | Responsable | Integrante 4 (RocioCastillo25) · proceso y documentación |
-| Evidencia | `docs/evidencia/entrega/` (salidas de pruebas) · `entrega/integracion-3-dic/` (sistema completo) · `sprint-1/` y `sprint-2/` (app) · `sprint-3/web/` y `sprint-4/web/` (web) |
+| Evidencia | `docs/evidencia/entrega/` (salidas de pruebas) · `entrega/integracion-3-dic/` y `entrega/sistema-completo-4-dic/` (sistema completo) · `sprint-1/` y `sprint-2/` (app) · `sprint-3/web/` y `sprint-4/web/` (web) |
 
 ## Cómo leer este documento
 
@@ -57,7 +57,7 @@ Las pruebas de la web usan el **repositorio simulado** (`mockRepository.js`), qu
 | MOV-01 | Búsqueda universal | Busca por texto, talla, color y sucursal; muestra estados de cargando, sin resultados y error | Automática (Flutter) + manual | ✅ Aceptada | `sprint-2/01` a `05-*.png`, PR #46 |
 | MOV-02 | Ficha de prenda con existencias | Muestra la existencia en las 5 sucursales, destaca la propia y marca agotado o bajo con ícono y texto | Automática (Flutter) + manual | ✅ Aceptada | `sprint-2/06`, `07-*.png`, PR #46 |
 | MOV-03 | Escaneo de código de barras | Al escanear una etiqueta abre la ficha; un código desconocido muestra un aviso; sin permiso de cámara se ofrece la búsqueda manual | Automática (Flutter) + manual con cámara real | ✅ Aceptada | `sprint-2/16` a `25-escaner-*`, PR #49 |
-| MOV-04 | Descuento de stock por venta | El empleado descuenta piezas solo de su sucursal; la existencia nunca queda negativa; un doble toque no descuenta dos veces | Automática (Flutter) + manual; API con `FOR UPDATE` y `CHECK cantidad >= 0` | 🟡 Parcial | `sprint-2/09` a `15-*.png`, PR #49; falta la venta simultánea con la base real (P-02) |
+| MOV-04 | Descuento de stock por venta | El empleado descuenta piezas solo de su sucursal; la existencia nunca queda negativa; un doble toque no descuenta dos veces | Automática (Flutter) + manual + sistema completo | ✅ Aceptada | `sprint-2/09` a `15-*.png`, PR #49; venta simultánea con la base real (P-02) · `evidencia/entrega/sistema-completo-4-dic/resultados.txt` |
 | MOV-05 | Solicitud de traspasos desde la app | El empleado pide piezas a otra sucursal y ve el estado de su solicitud | Código en PR #66 | 🔵 En revisión | PR #66 (traspasos y avisos en la app) y PR #67 (avisos push en la API) |
 
 ## 3. Página web
@@ -72,8 +72,8 @@ Las pruebas de la web usan el **repositorio simulado** (`mockRepository.js`), qu
 | WEB-02 | Gerente limitado a su sucursal | Un gerente no puede cargar a otra sucursal: la página lo avisa y la API responde 403 | Automática | ✅ Aceptada | `pruebas-web.txt` |
 | WEB-03 / RF-11 | Traspasos en la web | Aprobar o rechazar: gerente del origen o del destino, o administradora, nunca quien solicitó; *en camino* lo marca el origen y *recibido* el destino; rechazar y recibir piden confirmación; al recibir se mueve el inventario | Automática + manual (modo demo) | ✅ Aceptada | `pruebas-web.txt` (Acciones según el rol, Traspasos en datos simulados), `sprint-3/web/01` a `04-*.jpg` · PR #54, #57 |
 | WEB-04 | Stock bajo y agotadas | *Stock bajo* y *Agotadas* son filtros distintos; una existencia en o por debajo del umbral de la prenda cuenta como baja; el filtro se conserva en la dirección | Automática + manual | ✅ Aceptada | `pruebas-web.txt` (Existencias, Resumen de stock bajo), `sprint-4/web/04-*.jpg` · PR #60 |
-| WEB-05 / RF-15 | Reporte de existencias | La administradora ve todas las sucursales y el gerente la suya; se descarga en PDF y Excel con los mismos filtros | Automática (reglas y descarga) + manual | 🟡 Parcial | `sprint-4/web/06-*.jpg` · PR #56; falta abrir los archivos reales (P-05) |
-| RF-14 | Más vendidos en la web | Solo la administradora lo ve, con periodo y número de prendas | Automática + manual | 🟡 Parcial | `pruebas-web.txt` (Qué reportes ve cada rol, Periodo), `sprint-4/web/07-*.jpg`; falta P-05 |
+| WEB-05 / RF-15 | Reporte de existencias | La administradora ve todas las sucursales y el gerente la suya; se descarga en PDF y Excel con los mismos filtros | Automática (reglas y descarga) + manual + sistema completo | ✅ Aceptada | `sprint-4/web/06-*.jpg` · PR #56; archivos reales abiertos (P-05) · `evidencia/entrega/sistema-completo-4-dic/resultados.txt` |
+| RF-14 | Más vendidos en la web | Solo la administradora lo ve, con periodo y número de prendas | Automática + manual + sistema completo | ✅ Aceptada | `pruebas-web.txt` (Qué reportes ve cada rol, Periodo), `sprint-4/web/07-*.jpg`; P-05 · `evidencia/entrega/sistema-completo-4-dic/resultados.txt` |
 | RF-13 | Reporte y alerta de stock bajo | El reporte lista las existencias en o por debajo del umbral; la barra superior avisa cuántas hay | Automática + manual | 🟡 Parcial | `sprint-4/web/08-*.jpg`; la alerta cuenta las agotadas dentro de «stock bajo» (ver *Hallazgos*) |
 | RF-07 | Avisos de traspasos en la web | La campana muestra los avisos sin leer de quien inició sesión; cada aviso lleva a su traspaso; se marcan uno o todos como leídos; un aviso ajeno responde 404 | Automática + manual (modo demo) | ✅ Aceptada | `pruebas-web.txt` (Avisos), `sprint-3/web/05-avisos-campana.jpg` · PR #59 |
 | — | Gestión de usuarios | Solo la administradora entra; usuario y correo únicos; la sucursal es obligatoria para gerente y empleado; la administradora no puede desactivar su propia cuenta | Automática + manual | ✅ Aceptada | `pruebas-web.txt` (Usuarios), `sprint-4/web/09`, `10-*.jpg` · PR #58 |
@@ -85,11 +85,11 @@ Las pruebas de la web usan el **repositorio simulado** (`mockRepository.js`), qu
 
 | ID | Requerimiento | Criterio de aceptación | Tipo de prueba | Resultado | Evidencia |
 |---|---|---|---|---|---|
-| RF-06 | Solicitud de traspasos | No se piden más piezas de las que tiene el origen; los estados siguen `SOLICITADO → APROBADO/RECHAZADO → EN_CAMINO → RECIBIDO`; al recibir se mueve el stock | Automática: dominio ✔; servicio con BD ✔ (P-03) | 🟡 Parcial | `evidencia/entrega/integracion-3-dic/pruebas-api.txt`; falta el flujo en el sistema completo (P-04) |
-| RF-07 | Notificaciones | Quien solicitó recibe aviso en cada cambio de estado; cada usuario solo ve y marca los suyos | Automática con BD ✔ (P-03) | 🟡 Parcial | `evidencia/entrega/integracion-3-dic/pruebas-api.txt`; falta P-04 |
+| RF-06 | Solicitud de traspasos | No se piden más piezas de las que tiene el origen; los estados siguen `SOLICITADO → APROBADO/RECHAZADO → EN_CAMINO → RECIBIDO`; al recibir se mueve el stock | Automática con BD ✔ (P-03) + sistema completo | ✅ Aceptada | `evidencia/entrega/integracion-3-dic/pruebas-api.txt`; flujo completo con stock movido y permisos por paso (P-04) · `evidencia/entrega/sistema-completo-4-dic/resultados.txt` |
+| RF-07 | Notificaciones | Quien solicitó recibe aviso en cada cambio de estado; cada usuario solo ve y marca los suyos | Automática con BD ✔ (P-03) + sistema completo | ✅ Aceptada | P-04: quien solicitó recibe *aprobado* y *en camino*; el origen ve la solicitud en la campana; el empleado no ve avisos ajenos · `evidencia/entrega/sistema-completo-4-dic/resultados.txt`. El push al teléfono llega con el PR #67 |
 | RF-13 | Stock bajo | El reporte lista las prendas en o por debajo del umbral | Automática: dominio y servicio con BD ✔ + sistema completo | ✅ Aceptada | `evidencia/entrega/integracion-3-dic/pruebas-api.txt`; en el sistema completo la administradora obtiene 6 renglones y el gerente 3 (solo su sucursal) · `carga-y-sistema.txt` |
 | RF-14 | Más vendidos | Solo la administradora consulta las prendas más vendidas por sucursal y periodo | Automática con BD ✔ + sistema completo | ✅ Aceptada | La administradora recibe 200; gerente y empleado, 403 · `evidencia/entrega/integracion-3-dic/carga-y-sistema.txt` |
-| RF-15 | Reporte de existencias | Se descarga en PDF y Excel; el gerente solo obtiene su sucursal | Automática con BD ✔ + sistema completo | ✅ Aceptada | PDF y Excel válidos para administradora y gerente; el gerente recibe solo su sucursal · `evidencia/entrega/integracion-3-dic/carga-y-sistema.txt`. Abrir los archivos queda en P-05 |
+| RF-15 | Reporte de existencias | Se descarga en PDF y Excel; el gerente solo obtiene su sucursal | Automática con BD ✔ + sistema completo | ✅ Aceptada | PDF y Excel válidos para administradora y gerente; el gerente recibe solo su sucursal · `evidencia/entrega/integracion-3-dic/carga-y-sistema.txt`. Los archivos se abrieron en P-05 |
 | — | Foto de prenda | Solo JPG, PNG o WebP de hasta 5 MB, reconocidos por su contenido; no se puede salir de la carpeta de fotos | Automática (dominio y middleware) | ✅ Aceptada | `pruebas-api.txt` (`fotos.dominio`, `subirFoto.middleware`) |
 | — | Historial por sucursal | Un gerente solo consulta el historial de existencias de su sucursal | Revisión de código | ⏳ Pendiente | `GET /inventario/{id}/historial` no revisa la sucursal (Integrante 1) |
 
@@ -98,7 +98,7 @@ Las pruebas de la web usan el **repositorio simulado** (`mockRepository.js`), qu
 | ID | Requerimiento | Criterio de aceptación | Tipo de prueba | Resultado | Evidencia |
 |---|---|---|---|---|---|
 | RNF-08 | Respaldo diario | `pg_dump` comprimido todos los días a las 10:00 p. m. en `./backups` | Configuración + restauración | ✅ Aceptada | P-06: el respaldo automático del 2 de diciembre (10:00 p. m.) se restauró en una base temporal con las mismas filas · `evidencia/entrega/integracion-3-dic/carga-y-sistema.txt` |
-| — | Existencia nunca negativa | Dos ventas simultáneas de la última pieza: una se rechaza | Diseño (`FOR UPDATE` + `CHECK`) | 🟡 Parcial | P-02 |
+| — | Existencia nunca negativa | Dos ventas simultáneas de la última pieza: una se rechaza | Diseño (`FOR UPDATE` + `CHECK`) + sistema completo | ✅ Aceptada | P-02: en 3 rondas una venta da 201 y la otra 409; la existencia queda en 0 · `evidencia/entrega/sistema-completo-4-dic/resultados.txt` |
 | — | Despliegue con Docker | `docker compose up -d --build` levanta PostgreSQL, Keycloak, API y web; `/health` responde `ok` | Manual | 🟡 Parcial | `/health` responde 200 tras reconstruir API y web (P-00); falta levantar desde cero, sin volúmenes previos |
 | RNF-03 | Carga concurrente | 30 usuarios consultan al mismo tiempo sin errores | Automática (`carga.js`, 2 corridas de 600 consultas) | ✅ Aceptada | 0 errores; p95 de 952 ms y 589 ms · `evidencia/entrega/integracion-3-dic/README.md` |
 | — | Secretos fuera del repositorio | Solo se versiona `.env.example`; `.env` está en `.gitignore` | Revisión | ✅ Aceptada | `.gitignore` |
@@ -132,13 +132,13 @@ Se ejecutan con Docker, idealmente antes o durante la demostración con la dueñ
 |---|---|---|---|---|
 | P-00 | `cp .env.example .env`, `docker compose up -d --build`, `curl http://localhost:3000/health` y abrir http://localhost:5173 | `{"status":"ok","db":"ok"}` y la web pide iniciar sesión en Keycloak | 🟡 Parcial: `/health` 200 y la web responde 200 tras reconstruir; falta levantar desde cero sin volúmenes | 3 dic · kar5788-S (PR #69) |
 | P-01 | Llamar `GET /api/v1/usuarios` sin token y luego con el token de un empleado | ✅ Sin token, 401; empleado en `GET /usuarios`, 403 | 3 dic · kar5788-S (PR #69) |
-| P-02 | Con dos sesiones de empleado de la misma sucursal, vender al mismo tiempo la última pieza | Una venta da 201 y la otra 409; la existencia queda en 0 | | |
+| P-02 | Con dos sesiones de empleado de la misma sucursal, vender al mismo tiempo la última pieza | Una venta da 201 y la otra 409; la existencia queda en 0 | ✅ En 3 rondas, una 201 y otra 409; existencia final 0 (dos sesiones del mismo empleado) | 4 dic · RocioCastillo25 |
 | P-03 | `cd api && npm test` con la base levantada | ✅ 120 pasan, 0 omitidas | 3 dic · kar5788-S (PR #69) |
-| P-04 | Solicitar un traspaso, aprobarlo como gerente del origen, enviarlo y recibirlo en el destino | El inventario se mueve; quien solicitó ve el aviso en la campana; otro usuario no lo ve | | |
-| P-05 | Como administradora descargar existencias, más vendidos y stock bajo en PDF y Excel; repetir como gerente | Los archivos abren; el gerente no puede pedir *más vendidos* (403) | 🟡 Parcial: existencias en PDF y Excel como administradora y gerente; gerente en *más vendidos*, 403. Faltan stock bajo y más vendidos en archivo, y abrir los archivos | 3 dic · kar5788-S (PR #69) |
+| P-04 | Solicitar un traspaso, aprobarlo como gerente del origen, enviarlo y recibirlo en el destino | El inventario se mueve; quien solicitó ve el aviso en la campana; otro usuario no lo ve | ✅ Stock 3→2 en el origen y 6→7 en el destino; avisos al solicitante y al origen; el empleado no los ve (403 al traspaso) | 4 dic · RocioCastillo25 |
+| P-05 | Como administradora descargar existencias, más vendidos y stock bajo en PDF y Excel; repetir como gerente | Los archivos abren; el gerente no puede pedir *más vendidos* (403) | 🟡 Parcial: existencias en PDF y Excel como administradora y gerente; gerente en *más vendidos*, 403. Faltan stock bajo y más vendidos en archivo, y abrir los archivos. **4 dic: ✅** los tres reportes en PDF y Excel; los Excel se abrieron y los PDF están completos | 3 dic · kar5788-S (PR #69) · 4 dic · RocioCastillo25 |
 | P-06 | `docker compose exec backup sh /scripts/backup.sh` (o esperar a las 10:00 p. m.) | Aparece un `.sql.gz` en `./backups` que se puede restaurar | ✅ Se restauró el respaldo del 2 dic; coinciden prendas, inventario, traspasos y usuarios | 3 dic · kar5788-S (PR #69) |
-| P-07 | Web con la API real: dar de alta una prenda con foto y cargar un CSV | La prenda, la foto y las existencias aparecen en la app móvil | | |
-| P-08 | Web: crear un usuario gerente y entrar con él | Puede iniciar sesión en Keycloak y solo ve su sucursal | | |
+| P-07 | Web con la API real: dar de alta una prenda con foto y cargar un CSV | La prenda, la foto y las existencias aparecen en la app móvil | 🟡 Parcial: prenda con foto y CSV en la web; la API entrega prenda, foto y existencias por escaneo como empleado. Falta verla en un teléfono | 4 dic · RocioCastillo25 |
+| P-08 | Web: crear un usuario gerente y entrar con él | Puede iniciar sesión en Keycloak y solo ve su sucursal | ✅ `gerente.zacatlan` entra y solo ve Zacatlán; 403 al pedir otra sucursal | 4 dic · RocioCastillo25 |
 
 ## Hallazgos abiertos
 
@@ -147,7 +147,7 @@ Se ejecutan con Docker, idealmente antes o durante la demostración con la dueñ
 | La alerta de la barra superior dice «5 con stock bajo, 1 agotada(s)» mientras el inicio dice 4 y 1: cuenta las agotadas dentro de stock bajo | kar5788-S | PR #56 (alerta de stock bajo) |
 | `GET /inventario/{id}/historial` no revisa la sucursal del gerente | kar5788-S | API |
 | Traspasos y avisos en la app móvil, y avisos push | MonicaItzel25, kar5788-S | PR #66, #67 |
-| Pruebas con el sistema completo (sección 7): faltan P-02, P-04, P-07 y P-08, y completar P-00 y P-05. Tampoco se ha probado HTTPS ni la app en un teléfono contra la API real | Equipo | PR #69 |
+| Pruebas con el sistema completo (sección 7): falta P-00 desde cero (sin volúmenes) y ver en un teléfono lo de P-07. Tampoco se ha probado HTTPS | Equipo | PR #69, `sistema-completo-4-dic/` |
 
 ## Aceptación de la dueña (Product Owner)
 
