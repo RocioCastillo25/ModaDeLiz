@@ -17,6 +17,8 @@ import 'data/services/barcode_scanner_service.dart';
 import 'features/escaner/escaner_view.dart';
 import 'features/escaner/escaner_view_model.dart';
 import 'data/models/transfer.dart';
+import 'features/notificaciones/notificaciones_view.dart';
+import 'features/notificaciones/notificaciones_view_model.dart';
 import 'features/traspasos/mis_solicitudes_view.dart';
 import 'features/traspasos/mis_solicitudes_view_model.dart';
 import 'features/traspasos/solicitud_sheet.dart';
@@ -77,6 +79,7 @@ class CheckLizzApp extends StatelessWidget {
     required this.login,
     required this.home,
     this.features,
+    this.notifications,
     this.showDemoHint = false,
   });
 
@@ -84,6 +87,7 @@ class CheckLizzApp extends StatelessWidget {
   final LoginViewModel login;
   final HomeViewModel home;
   final FeatureFactory? features;
+  final NotificacionesViewModel? notifications;
   final bool showDemoHint;
 
   @override
@@ -97,6 +101,7 @@ class CheckLizzApp extends StatelessWidget {
         login: login,
         home: home,
         features: features,
+        notifications: notifications,
         showDemoHint: showDemoHint,
       ),
     );
@@ -111,6 +116,7 @@ class SessionGate extends StatefulWidget {
     required this.login,
     required this.home,
     this.features,
+    this.notifications,
     this.showDemoHint = false,
   });
 
@@ -118,24 +124,85 @@ class SessionGate extends StatefulWidget {
   final LoginViewModel login;
   final HomeViewModel home;
   final FeatureFactory? features;
+  final NotificacionesViewModel? notifications;
   final bool showDemoHint;
 
   @override
   State<SessionGate> createState() => _SessionGateState();
 }
 
-class _SessionGateState extends State<SessionGate> {
+class _SessionGateState extends State<SessionGate> with WidgetsBindingObserver {
+  bool _notificationsRunning = false;
+
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     widget.session.addListener(_closeScreensWhenSignedOut);
+    widget.session.addListener(_syncNotifications);
     widget.session.restore();
   }
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     widget.session.removeListener(_closeScreensWhenSignedOut);
+    widget.session.removeListener(_syncNotifications);
+    widget.notifications?.stop();
     super.dispose();
+  }
+
+  /// Los avisos se consultan solo con la sesión iniciada; al cerrarla se limpian.
+  void _syncNotifications() {
+    final notifications = widget.notifications;
+    if (notifications == null) return;
+    final signedIn = widget.session.status == SessionStatus.authenticated;
+    if (signedIn && !_notificationsRunning) {
+      _notificationsRunning = true;
+      notifications.start();
+    } else if (!signedIn &&
+        widget.session.status == SessionStatus.unauthenticated &&
+        _notificationsRunning) {
+      _notificationsRunning = false;
+      notifications.reset();
+    }
+  }
+
+  /// En segundo plano no se consulta; al volver se consulta de inmediato.
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    final notifications = widget.notifications;
+    if (notifications == null) return;
+    if (state == AppLifecycleState.resumed) {
+      notifications.resume();
+    } else if (state == AppLifecycleState.paused) {
+      notifications.pause();
+    }
+  }
+
+  /// Abre el centro de avisos; tocar un aviso abre el detalle de su traspaso.
+  Future<void> _openNotifications(FeatureFactory features) async {
+    final notifications = widget.notifications;
+    if (notifications == null) return;
+    await Navigator.of(context).push<void>(
+      MaterialPageRoute(
+        builder: (context) => NotificacionesView(
+          viewModel: notifications,
+          onOpenTransfer: (id) => _openTransferById(features, id),
+        ),
+      ),
+    );
+    await notifications.refreshSummary();
+  }
+
+  Future<void> _openTransferById(FeatureFactory features, int id) async {
+    final detail = features.createTransferDetail(id, null);
+    await Navigator.of(context).push<void>(
+      MaterialPageRoute(
+        builder: (context) => TraspasoDetalleView(viewModel: detail),
+      ),
+    );
+    detail.dispose();
   }
 
   /// Si la sesión termina (cierre o vencimiento), se cierran las pantallas
@@ -156,6 +223,8 @@ class _SessionGateState extends State<SessionGate> {
         _openScanner(features);
       case HomeSectionId.transfers:
         _openTransfers(features, TransferListMode.mine);
+      case HomeSectionId.branchTransfers:
+        _openTransfers(features, TransferListMode.branch);
     }
   }
 
@@ -319,6 +388,10 @@ class _SessionGateState extends State<SessionGate> {
               key: const ValueKey('home'),
               viewModel: widget.home,
               onOpenSection: _openSection,
+              notifications: widget.notifications,
+              onOpenNotifications: widget.features == null
+                  ? null
+                  : () => _openNotifications(widget.features!),
             );
           case SessionStatus.unauthenticated:
             screen = widget.login.showAdminNotice

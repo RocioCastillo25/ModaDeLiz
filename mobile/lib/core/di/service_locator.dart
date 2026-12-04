@@ -27,6 +27,7 @@ import '../../data/services/mobile_scanner_service.dart';
 import '../../features/escaner/escaner_view_model.dart';
 import '../../data/models/prenda_ficha.dart';
 import '../../data/models/transfer.dart';
+import '../../features/notificaciones/notificaciones_view_model.dart';
 import '../../features/traspasos/mis_solicitudes_view_model.dart';
 import '../../features/traspasos/solicitud_view_model.dart';
 import '../../features/traspasos/traspaso_detalle_view_model.dart';
@@ -156,6 +157,9 @@ void registerDependencies(
     ..registerFactory<BarcodeScannerService>(MobileScannerService.new)
     ..registerFactoryParam<EscanerViewModel, BarcodeScannerService, void>(
       (scanner, _) => EscanerViewModel(scanner, getIt<PrendaRepository>()),
+    )
+    ..registerLazySingleton<NotificacionesViewModel>(
+      () => NotificacionesViewModel(getIt<NotificacionRepository>()),
     )
     ..registerFactoryParam<SolicitudViewModel, PrendaFicha, String?>(
       (ficha, ownBranchId) => SolicitudViewModel(

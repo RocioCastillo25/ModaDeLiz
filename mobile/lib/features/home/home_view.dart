@@ -3,14 +3,28 @@ import 'package:flutter/material.dart';
 import '../../core/theme/app_colors.dart';
 import '../../shared/brand_logo.dart';
 import '../../shared/glass_card.dart';
+import '../../shared/notification_badge.dart';
+import '../notificaciones/notificaciones_view_model.dart';
 import '../../shared/gradient_background.dart';
 import 'home_view_model.dart';
 
 /// Pantalla principal: confirma quién entró y muestra los accesos futuros.
 class HomeView extends StatefulWidget {
-  const HomeView({super.key, required this.viewModel, this.onOpenSection});
+  const HomeView({
+    super.key,
+    required this.viewModel,
+    this.onOpenSection,
+    this.notifications,
+    this.onOpenNotifications,
+  });
 
   final HomeViewModel viewModel;
+
+  /// Avisos: aporta el número de no leídos del indicador.
+  final NotificacionesViewModel? notifications;
+
+  /// Se llama al tocar el botón de notificaciones.
+  final VoidCallback? onOpenNotifications;
 
   /// Se llama al tocar una sección disponible (búsqueda, escáner...).
   final void Function(HomeSectionId id)? onOpenSection;
@@ -88,19 +102,48 @@ class _HomeViewState extends State<HomeView> {
     );
   }
 
+  /// Campana de avisos con el número de no leídos.
+  Widget _bell() {
+    return ListenableBuilder(
+      listenable: widget.notifications!,
+      builder: (context, _) {
+        final count = widget.notifications!.badgeCount;
+        return Stack(
+          clipBehavior: Clip.none,
+          children: [
+            IconButton(
+              tooltip: 'Notificaciones',
+              iconSize: 30,
+              constraints: const BoxConstraints(minWidth: 52, minHeight: 52),
+              color: AppColors.pink,
+              onPressed: widget.onOpenNotifications,
+              icon: const Icon(Icons.notifications_outlined),
+            ),
+            if (count > 0)
+              Positioned(
+                right: 0,
+                top: 0,
+                child: IgnorePointer(child: NotificationBadge(count: count)),
+              ),
+          ],
+        );
+      },
+    );
+  }
+
   Widget _buildScrollable(HomeViewModel vm) {
     return ListView(
       padding: const EdgeInsets.fromLTRB(24, 24, 24, 8),
       children: [
-        const Row(
+        Row(
           children: [
-            GlassCard(
+            const GlassCard(
               padding: EdgeInsets.symmetric(horizontal: 10, vertical: 6),
               child: BrandLogo(height: 44),
             ),
-            SizedBox(width: 12),
+            const SizedBox(width: 12),
             // Se reduce solo si no cabe, para no cortarse en pantallas pequeñas.
-            Expanded(
+            const Expanded(
               child: FittedBox(
                 fit: BoxFit.scaleDown,
                 alignment: Alignment.centerLeft,
@@ -114,6 +157,7 @@ class _HomeViewState extends State<HomeView> {
                 ),
               ),
             ),
+            if (widget.notifications != null) _bell(),
           ],
         ),
         const SizedBox(height: 16),
@@ -210,6 +254,8 @@ class _SectionTile extends StatelessWidget {
         return Icons.qr_code_scanner;
       case HomeSectionId.transfers:
         return Icons.swap_horiz;
+      case HomeSectionId.branchTransfers:
+        return Icons.store_mall_directory_outlined;
     }
   }
 

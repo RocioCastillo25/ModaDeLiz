@@ -1,9 +1,10 @@
 import 'package:flutter/foundation.dart';
 
+import '../../data/models/app_role.dart';
 import '../auth/session_view_model.dart';
 
 /// Secciones que llegarán en los siguientes sprints.
-enum HomeSectionId { search, scanner, transfers }
+enum HomeSectionId { search, scanner, transfers, branchTransfers }
 
 /// Acceso a una sección de la pantalla principal.
 class HomeSection {
@@ -35,22 +36,29 @@ class HomeViewModel extends ChangeNotifier {
   String get branchName => _session.session?.user.branch?.name ?? 'Sin sucursal';
 
   /// Búsqueda y escáner (Sprint 2) y "Mis solicitudes" de traspasos (Sprint 3).
-  List<HomeSection> get sections => const [
-    HomeSection(
+  /// El gerente además ve los traspasos de su sucursal, en solo lectura.
+  List<HomeSection> get sections => [
+    const HomeSection(
       id: HomeSectionId.search,
       title: 'Buscar prendas',
       enabled: true,
     ),
-    HomeSection(
+    const HomeSection(
       id: HomeSectionId.scanner,
       title: 'Escanear código',
       enabled: true,
     ),
-    HomeSection(
+    const HomeSection(
       id: HomeSectionId.transfers,
       title: 'Mis solicitudes',
       enabled: true,
     ),
+    if (_session.session?.user.role == AppRole.manager)
+      const HomeSection(
+        id: HomeSectionId.branchTransfers,
+        title: 'Traspasos de mi sucursal',
+        enabled: true,
+      ),
   ];
 
   /// Cierra la sesión del usuario.

@@ -3,6 +3,8 @@ import 'package:checklizz/core/security/in_memory_token_storage.dart';
 import 'package:checklizz/data/repositories/mock_auth_repository.dart';
 import 'package:checklizz/data/repositories/mock_catalog_repositories.dart';
 import 'package:checklizz/data/repositories/mock_transfer_repositories.dart';
+import 'package:checklizz/features/notificaciones/notificaciones_view_model.dart';
+import 'package:checklizz/shared/notification_badge.dart';
 import 'package:checklizz/features/traspasos/mis_solicitudes_view_model.dart';
 import 'package:checklizz/features/traspasos/solicitud_sheet.dart';
 import 'package:checklizz/features/traspasos/solicitud_view_model.dart';
@@ -46,6 +48,10 @@ Widget _buildApp() {
     session: session,
     login: login,
     home: HomeViewModel(session),
+    notifications: NotificacionesViewModel(
+      MockNotificacionRepository(transferStore),
+      interval: const Duration(minutes: 10),
+    ),
     features: FeatureFactory(
       createSearch: () => BusquedaViewModel(prendas, branches),
       createFicha: () => FichaViewModel(prendas, session),
@@ -356,6 +362,79 @@ void main() {
       await tester.tap(find.byTooltip('Volver'));
       await tester.pumpAndSettle();
       expect(find.text('Mis solicitudes'), findsOneWidget);
+    });
+  });
+
+  group('Gerente', () {
+    testWidgets('ve los traspasos de su sucursal en solo lectura, con la leyenda de la web', (tester) async {
+      _phoneSize(tester);
+      await _signIn(tester, user: 'demo.encargado');
+      await tester.tap(find.text('Traspasos de mi sucursal'));
+      await tester.pumpAndSettle();
+      expect(find.text('Traspasos de mi sucursal'), findsOneWidget);
+      expect(find.text('Blusa floral manga corta'), findsWidgets);
+
+      await tester.tap(find.text('Blusa floral manga corta').first);
+      await tester.pumpAndSettle();
+      expect(find.text('Detalle del traspaso'), findsOneWidget);
+      expect(find.textContaining('se hacen en la página web'), findsOneWidget);
+      expect(find.text('Aprobar'), findsNothing);
+      expect(find.text('Rechazar'), findsNothing);
+    });
+
+    testWidgets('el empleado no ve el acceso de la sucursal', (tester) async {
+      _phoneSize(tester);
+      await _signIn(tester);
+      expect(find.text('Traspasos de mi sucursal'), findsNothing);
+    });
+  });
+
+  group('Avisos', () {
+    testWidgets('la campana muestra los no leídos, abre el centro y baja al leer uno', (tester) async {
+      _phoneSize(tester);
+      await _signIn(tester);
+      expect(find.byTooltip('Notificaciones'), findsOneWidget);
+      expect(
+          find.descendant(of: find.byType(NotificationBadge), matching: find.text('3')),
+          findsOneWidget);
+
+      await tester.tap(find.byTooltip('Notificaciones'));
+      await tester.pumpAndSettle();
+      expect(find.text('Notificaciones'), findsOneWidget);
+      expect(find.text('Nuevo'), findsNWidgets(3),
+          reason: 'los no leídos se distinguen con texto, no solo con color');
+
+      await tester.tap(find.text('Nuevo').first);
+      await tester.pumpAndSettle();
+      expect(find.text('Detalle del traspaso'), findsOneWidget);
+
+      await tester.tap(find.byTooltip('Volver'));
+      await tester.pumpAndSettle();
+      expect(find.text('Nuevo'), findsNWidgets(2));
+
+      await tester.tap(find.text('Marcar todo como leído'));
+      await tester.pumpAndSettle();
+      expect(find.text('Nuevo'), findsNothing);
+
+      await tester.tap(find.byTooltip('Volver'));
+      await tester.pumpAndSettle();
+      expect(find.byType(NotificationBadge), findsNothing,
+          reason: 'con cero avisos no se muestra número');
+    });
+
+    testWidgets('al cerrar sesión se limpia el indicador', (tester) async {
+      _phoneSize(tester);
+      await _signIn(tester);
+      await tester.tap(find.text('Cerrar sesión'));
+      await tester.pumpAndSettle();
+      expect(find.text('Iniciar sesión'), findsOneWidget);
+      await tester.enterText(find.byType(TextField).at(0), 'demo.vendedor');
+      await tester.enterText(find.byType(TextField).at(1), 'demo1234');
+      await tester.tap(find.text('Iniciar sesión'));
+      await tester.pumpAndSettle();
+      expect(
+          find.descendant(of: find.byType(NotificationBadge), matching: find.text('3')),
+          findsOneWidget);
     });
   });
 

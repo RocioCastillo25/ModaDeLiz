@@ -119,16 +119,16 @@
 
 ### Pruebas de la historia 3 (escribir primero)
 
-- [ ] T032 [P] [US3] Prueba de `NotificacionesViewModel` en `mobile/test/features/notificaciones/notificaciones_view_model_test.dart` (con tiempo simulado): consulta al iniciar y cada 30 segundos solo en primer plano, `pause()` y `resume()`, el indicador conserva el último valor o se oculta si la consulta falla, un aviso nuevo sube el contador, sin duplicados por identificador, abrir un aviso lo marca leído y abre su traspaso (`AppNotification.transferId`), aviso sin traspaso solo queda leído, marcar todo, estado vacío y error con reintento, y `reset()` al cerrar sesión
+- [X] T032 [P] [US3] Prueba de `NotificacionesViewModel` en `mobile/test/features/notificaciones/notificaciones_view_model_test.dart` (con tiempo simulado): consulta al iniciar y cada 30 segundos solo en primer plano, `pause()` y `resume()`, el indicador conserva el último valor o se oculta si la consulta falla, un aviso nuevo sube el contador, sin duplicados por identificador, abrir un aviso lo marca leído y abre su traspaso (`AppNotification.transferId`), aviso sin traspaso solo queda leído, marcar todo, estado vacío y error con reintento, y `reset()` al cerrar sesión
 
 ### Implementación de la historia 3
 
-- [ ] T033 [US3] Crear `NotificacionesViewModel` único en `mobile/lib/features/notificaciones/notificaciones_view_model.dart` según `contracts/internal-interfaces.md`: temporizador de 30 segundos, `start()`, `stop()`, `resume()`, `pause()`, `refreshSummary()`, `loadList()`, `open(notification)`, `markAllRead()` y `reset()`; sin importar `material.dart`
-- [ ] T034 [P] [US3] Crear el widget compartido `NotificationBadge` en `mobile/lib/shared/notification_badge.dart` (número de avisos con etiqueta accesible, oculto en cero o sin dato)
-- [ ] T035 [US3] Crear `NotificacionesView` en `mobile/lib/features/notificaciones/notificaciones_view.dart`: lista de avisos con mensaje y fecha, los no leídos con texto e ícono además del color, "Marcar todo como leído", jalar para actualizar y estados vacío y error con reintento; tocar un aviso abre el detalle
-- [ ] T036 [US3] En `mobile/lib/features/home/home_view_model.dart` y `mobile/lib/features/home/home_view.dart`, agregar el acceso "Notificaciones" con el indicador
-- [ ] T037 [US3] En `mobile/lib/app.dart`, observar el ciclo de vida de la app (`AppLifecycleListener`) y avisar a `NotificacionesViewModel` (`resume()` y `pause()`); iniciarlo al iniciar sesión y limpiarlo al cerrarla con `SessionViewModel.addCleanup`; registrarlo como singleton perezoso en `mobile/lib/core/di/service_locator.dart`
-- [ ] T038 [US3] Pruebas de recorrido en `mobile/test/app_test.dart`: indicador en la pantalla principal, centro de avisos, tocar un aviso abre el detalle y baja el indicador, y "Marcar todo como leído" lo deja en cero
+- [X] T033 [US3] Crear `NotificacionesViewModel` único en `mobile/lib/features/notificaciones/notificaciones_view_model.dart` según `contracts/internal-interfaces.md`: temporizador de 30 segundos, `start()`, `stop()`, `resume()`, `pause()`, `refreshSummary()`, `loadList()`, `open(notification)`, `markAllRead()` y `reset()`; sin importar `material.dart`
+- [X] T034 [P] [US3] Crear el widget compartido `NotificationBadge` en `mobile/lib/shared/notification_badge.dart` (número de avisos con etiqueta accesible, oculto en cero o sin dato)
+- [X] T035 [US3] Crear `NotificacionesView` en `mobile/lib/features/notificaciones/notificaciones_view.dart`: lista de avisos con mensaje y fecha, los no leídos con texto e ícono además del color, "Marcar todo como leído", jalar para actualizar y estados vacío y error con reintento; tocar un aviso abre el detalle
+- [X] T036 [US3] En `mobile/lib/features/home/home_view_model.dart` y `mobile/lib/features/home/home_view.dart`, agregar el acceso "Notificaciones" con el indicador
+- [X] T037 [US3] En `mobile/lib/app.dart`, observar el ciclo de vida de la app (`AppLifecycleListener`) y avisar a `NotificacionesViewModel` (`resume()` y `pause()`); iniciarlo al iniciar sesión y limpiarlo al cerrarla con `SessionViewModel.addCleanup`; registrarlo como singleton perezoso en `mobile/lib/core/di/service_locator.dart`
+- [X] T038 [US3] Pruebas de recorrido en `mobile/test/app_test.dart`: indicador en la pantalla principal, centro de avisos, tocar un aviso abre el detalle y baja el indicador, y "Marcar todo como leído" lo deja en cero
 
 **Punto de control**: los avisos dentro de la app funcionan con datos de ejemplo.
 
@@ -140,10 +140,10 @@
 
 **Prueba independiente**: entrar como gerente de ejemplo, abrir "Traspasos de mi sucursal", ver la lista y un detalle sin botones de acción.
 
-- [ ] T039 [P] [US4] Pruebas en `mobile/test/features/home/home_view_model_test.dart` y `mobile/test/features/traspasos/mis_solicitudes_view_model_test.dart`: el acceso solo existe para el rol de gerente, el modo `branch` muestra todo lo que devuelve la API y las del gerente se separan de las de su sucursal
-- [ ] T040 [US4] Agregar `HomeSectionId.branchTransfers` y mostrarlo solo para gerentes en `mobile/lib/features/home/home_view_model.dart` y `mobile/lib/features/home/home_view.dart`
-- [ ] T041 [US4] Abrir `MisSolicitudesView` en modo `branch` desde `mobile/lib/app.dart` y agregar en `mobile/lib/features/traspasos/traspaso_detalle_view.dart` la leyenda "Las acciones sobre el traspaso se hacen en la página web" para el gerente, sin botones de acción
-- [ ] T042 [US4] Prueba de recorrido en `mobile/test/app_test.dart` con `demo.encargado`: aparece el acceso, la lista, el detalle sin acciones, y con `demo.vendedor` no aparece
+- [X] T039 [P] [US4] Pruebas en `mobile/test/features/home/home_view_model_test.dart` y `mobile/test/features/traspasos/mis_solicitudes_view_model_test.dart`: el acceso solo existe para el rol de gerente, el modo `branch` muestra todo lo que devuelve la API y las del gerente se separan de las de su sucursal
+- [X] T040 [US4] Agregar `HomeSectionId.branchTransfers` y mostrarlo solo para gerentes en `mobile/lib/features/home/home_view_model.dart` y `mobile/lib/features/home/home_view.dart`
+- [X] T041 [US4] Abrir `MisSolicitudesView` en modo `branch` desde `mobile/lib/app.dart` y agregar en `mobile/lib/features/traspasos/traspaso_detalle_view.dart` la leyenda "Las acciones sobre el traspaso se hacen en la página web" para el gerente, sin botones de acción
+- [X] T042 [US4] Prueba de recorrido en `mobile/test/app_test.dart` con `demo.encargado`: aparece el acceso, la lista, el detalle sin acciones, y con `demo.vendedor` no aparece
 
 **Punto de control**: el gerente ve los traspasos de su sucursal.
 

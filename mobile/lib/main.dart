@@ -11,6 +11,7 @@ import 'features/busqueda/busqueda_view_model.dart';
 import 'features/ficha_prenda/ficha_view_model.dart';
 import 'data/services/barcode_scanner_service.dart';
 import 'features/escaner/escaner_view_model.dart';
+import 'features/notificaciones/notificaciones_view_model.dart';
 import 'features/traspasos/mis_solicitudes_view_model.dart';
 import 'features/traspasos/solicitud_view_model.dart';
 import 'features/traspasos/traspaso_detalle_view_model.dart';
@@ -29,6 +30,7 @@ Future<void> main() async {
       session: getIt<SessionViewModel>(),
       login: getIt<LoginViewModel>(),
       home: getIt<HomeViewModel>(),
+      notifications: getIt<NotificacionesViewModel>(),
       features: FeatureFactory(
         createSearch: () => getIt<BusquedaViewModel>(),
         createFicha: () => getIt<FichaViewModel>(),
