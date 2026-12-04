@@ -35,7 +35,7 @@ Que un empleado solicite un traspaso, vea su estado y reciba aviso cuando cambie
 | Avisos dentro de la app | Hecha |
 | Traspasos de mi sucursal (gerente, solo lectura) | Hecha |
 | Pulido: análisis, pruebas, revisión de reglas, APK y capturas | Hecha (falta prueba real) |
-| Prueba contra la API y Keycloak reales | Pendiente (depende de los Integrantes 1 y 2) |
+| Prueba contra la API y Keycloak reales | Hecha el 2026-12-04 con el stack de `develop` en Docker y un teléfono (capturas 11 a 14) |
 | Push: lógica de la app (explicación previa, permiso, registro y baja del teléfono, abrir el detalle al tocar la notificación; sin Firebase por defecto) | Hecha (T051 a T055) |
 | Push: Firebase y envío real | Pendiente (T056 y T057, bloqueadas por los Integrantes 1 y 2) |
 
@@ -73,9 +73,9 @@ Las capturas se recortaron para no mostrar la barra de estado del teléfono.
 
 | Pendiente | Responsable | Nota |
 |---|---|---|
-| Prueba contra Keycloak y la API reales | Integrante 3 con 1 y 2 | Confirmar que `usuario_solicita` coincide con el usuario de `GET /me` y el comportamiento del 409 |
+| Prueba contra Keycloak y la API reales | Integrante 3 | Hecha: `usuario_solicita` coincide con `GET /me`, el 409 trae el mensaje con la existencia y el `id` de los avisos llega como texto (corregido) |
 | Push: soporte del servidor (`POST /dispositivos`, `DELETE /dispositivos/{token}` y envío) | Integrante 1 | Propuesta en `specs/003-traspasos-notificaciones/contracts/push-dispositivos-propuesta.md` |
 | Push: proyecto de mensajería y archivo `google-services.json` (no se sube al repositorio) | Integrante 2 | Sin esto, la app sigue con los avisos dentro de ella |
-| APK para la dueña | Integrante 3 | Generado y probado en el teléfono con datos de ejemplo (anterior a la corrección de "Rechazó"); falta el APK contra la API real |
+| APK para la dueña | Integrante 3 | Generado y probado en el teléfono con datos de ejemplo (anterior a la corrección de "Rechazó"); falta generar el APK final apuntando a la API real |
 | Aprobación del PR #66 y etiqueta `v0.3.0` | Integrante 4 u otra persona del equipo | El PR ya está listo para revisión; falta que alguien lo apruebe y lo fusione |
 | Etiqueta `v0.2.0` del Sprint 2 | Integrante 4 | Sigue pendiente |

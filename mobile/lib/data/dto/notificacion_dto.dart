@@ -22,14 +22,16 @@ class NotificationDto {
   /// Crea el DTO desde el JSON. Si falta un dato obligatorio falla con
   /// [TransferFailureType.server]; un tipo desconocido se conserva.
   factory NotificationDto.fromJson(Map<String, dynamic> json) {
-    final id = json['id'];
+    // La API real entrega el `id` del aviso como texto ("1"), no como número.
+    final rawId = json['id'];
+    final id = rawId is num ? rawId.toInt() : int.tryParse('$rawId');
     final message = json['mensaje'];
     final createdAt = DateTime.tryParse('${json['creada_en']}');
-    if (id is! num || message is! String || createdAt == null) {
+    if (id == null || message is! String || createdAt == null) {
       throw const TransferFailure(TransferFailureType.server);
     }
     return NotificationDto(
-      id: id.toInt(),
+      id: id,
       transferId: (json['id_traspaso'] as num?)?.toInt(),
       type: NotificationType.parse(json['tipo'] as String?),
       message: message,

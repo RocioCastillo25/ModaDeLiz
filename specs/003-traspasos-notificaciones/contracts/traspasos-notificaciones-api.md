@@ -58,3 +58,14 @@ Marca todos los avisos como leídos. Respuesta `200`: `{ "marcadas": <entero> }`
 | ¿El 409 de `POST /traspasos` trae la existencia vigente? | Integrante 1 | La app recarga la ficha para saberla (ya previsto) |
 | ¿Se podrá entregar motivo de rechazo e historial de estados? | Integrante 1 | El detalle solo muestra el estado actual y las fechas |
 | Soporte de push en el servidor (ver propuesta) | Integrante 1 | Sin push; los avisos dentro de la app siguen funcionando |
+
+## Resultado de la prueba real (2026-12-04)
+
+Probado con Keycloak, la API y PostgreSQL de `develop` en Docker, y la app en un teléfono Android (capturas 11 a 14 de `docs/evidencia/sprint-3/`).
+
+- `usuario_solicita` es el mismo número que `id` de `GET /me` (ambos enteros): se puede comparar con el usuario autenticado.
+- `POST /traspasos` responde 201 con el traspaso; con más piezas de las que tiene el origen responde 409 `STOCK_INSUFICIENTE` y el mensaje indica la existencia.
+- El `id` de cada aviso llega como **texto** (`"1"`), no como número. La app lo acepta de las dos formas (corregido en `notificacion_dto.dart`).
+- Al aprobar un traspaso (PATCH `/traspasos/{id}/estado`) la API crea un aviso `TRASPASO_APROBADO`; el resumen pasó de 1 a 0 sin leer al abrir el aviso en la app.
+- `POST /dispositivos` responde 404: el push no existe aún en la API; la app lo trata sin error.
+- Sin motivo de rechazo ni historial de estados en la respuesta (la app solo muestra el estado y quién aprobó o rechazó).

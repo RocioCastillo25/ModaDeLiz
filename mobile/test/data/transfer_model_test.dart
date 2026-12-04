@@ -39,6 +39,7 @@ Map<String, dynamic> _json({String estado = 'SOLICITADO', Object? aprobador}) =>
 };
 
 void main() {
+  realApiContractTests();
   group('TransferStatus', () {
     test('convierte los nombres de la API a los estados de la app', () {
       expect(TransferStatus.tryParse('SOLICITADO'), TransferStatus.requested);
@@ -166,5 +167,35 @@ void main() {
 
   test('una solicitud acepta como máximo 50 líneas', () {
     expect(TransferRequest.maxLines, 50);
+  });
+}
+
+void realApiContractTests() {
+  group('Contrato real de la API (respuestas observadas en Docker, 2026-12-04)', () {
+    test('un aviso con el id como texto se lee bien', () {
+      final dto = NotificationDto.fromJson({
+        'id': '1',
+        'id_traspaso': 1,
+        'tipo': 'TRASPASO_APROBADO',
+        'mensaje': 'Tu solicitud de traspaso #1 fue aprobada',
+        'leida': false,
+        'creada_en': '2026-12-04T04:09:07.296Z',
+      });
+      expect(dto.id, 1);
+      expect(dto.transferId, 1);
+      expect(dto.type, NotificationType.approved);
+      expect(dto.read, isFalse);
+    });
+
+    test('un aviso con un id que no es número falla sin detalles técnicos', () {
+      expect(
+        () => NotificationDto.fromJson({
+          'id': 'abc',
+          'mensaje': 'x',
+          'creada_en': '2026-12-04T04:09:07.296Z',
+        }),
+        throwsA(isA<TransferFailure>()),
+      );
+    });
   });
 }
