@@ -34,8 +34,7 @@ class HomeViewModel extends ChangeNotifier {
   String get roleLabel => _session.session?.user.role.label ?? '';
   String get branchName => _session.session?.user.branch?.name ?? 'Sin sucursal';
 
-  /// Búsqueda y escáner están disponibles desde el Sprint 2; los traspasos
-  /// aparecen como "próximamente" hasta el Sprint 3.
+  /// Búsqueda y escáner (Sprint 2) y "Mis solicitudes" de traspasos (Sprint 3).
   List<HomeSection> get sections => const [
     HomeSection(
       id: HomeSectionId.search,
@@ -49,9 +48,8 @@ class HomeViewModel extends ChangeNotifier {
     ),
     HomeSection(
       id: HomeSectionId.transfers,
-      title: 'Traspasos',
-      enabled: false,
-      hint: 'Próximamente',
+      title: 'Mis solicitudes',
+      enabled: true,
     ),
   ];
 

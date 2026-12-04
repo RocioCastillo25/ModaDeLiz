@@ -11,6 +11,9 @@ import 'features/busqueda/busqueda_view_model.dart';
 import 'features/ficha_prenda/ficha_view_model.dart';
 import 'data/services/barcode_scanner_service.dart';
 import 'features/escaner/escaner_view_model.dart';
+import 'features/traspasos/mis_solicitudes_view_model.dart';
+import 'features/traspasos/solicitud_view_model.dart';
+import 'features/traspasos/traspaso_detalle_view_model.dart';
 import 'features/venta/venta_view_model.dart';
 import 'features/home/home_view_model.dart';
 
@@ -34,6 +37,12 @@ Future<void> main() async {
         createScannerService: () => getIt<BarcodeScannerService>(),
         createScanner: (scanner) =>
             getIt<EscanerViewModel>(param1: scanner),
+        createRequest: (ficha, ownBranchId) =>
+            getIt<SolicitudViewModel>(param1: ficha, param2: ownBranchId),
+        createTransferList: (mode) =>
+            getIt<MisSolicitudesViewModel>(param1: mode),
+        createTransferDetail: (id, initial) =>
+            getIt<TraspasoDetalleViewModel>(param1: id, param2: initial),
       ),
       showDemoHint: AppConfig.useMock,
     ),

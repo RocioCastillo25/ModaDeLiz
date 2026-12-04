@@ -29,8 +29,8 @@
 
 **Propósito**: dejar lista la configuración que no depende de nadie
 
-- [ ] T001 [P] Excluir `google-services.json` y archivos de credenciales de mensajería en `mobile/.gitignore` para que la configuración local de Firebase nunca se suba (`research.md` D1)
-- [ ] T002 [P] Agregar `patch` a `ApiClient` en `mobile/lib/core/network/api_client.dart` (con cuerpo opcional y devolviendo el JSON), necesario para `PATCH /notificaciones/{id}/leida`, y cubrirlo en `mobile/test/core/auth_interceptor_test.dart`
+- [X] T001 [P] Excluir `google-services.json` y archivos de credenciales de mensajería en `mobile/.gitignore` para que la configuración local de Firebase nunca se suba (`research.md` D1)
+- [X] T002 [P] Agregar `patch` a `ApiClient` en `mobile/lib/core/network/api_client.dart` (con cuerpo opcional y devolviendo el JSON), necesario para `PATCH /notificaciones/{id}/leida`, y cubrirlo en `mobile/test/core/auth_interceptor_test.dart`
 
 ---
 
@@ -42,24 +42,24 @@
 
 ### Pruebas de los fundamentos (escribir primero; deben fallar)
 
-- [ ] T003 [P] Prueba de `TransferStatus`, `Transfer` y `TransferLine` en `mobile/test/data/transfer_model_test.dart`: conversión desde y hacia `SOLICITADO`, `APROBADO`, `RECHAZADO`, `EN_CAMINO` y `RECIBIDO`; estado desconocido falla con `TransferFailureType.server`; `totalPieces`; `isMine`; DTO sin motivo ni historial
-- [ ] T004 [P] Prueba de `AppNotification` y su DTO en `mobile/test/data/notification_model_test.dart`: `transferId` opcional, tipo desconocido se conserva con ícono genérico, datos incompletos fallan
-- [ ] T005 [P] Prueba de `TransferService` y `ApiTraspasoRepository` con adaptador HTTP falso en `mobile/test/data/transfer_service_test.dart`: `estado` como parámetro solo si hay filtro, `POST /traspasos` envía `idSucursalOrigen` y `detalle` y nunca el destino, y se traducen 201, 400, 403, 404, 409, sin conexión y 5xx
-- [ ] T006 [P] Prueba de `NotificationService` y `ApiNotificacionRepository` en `mobile/test/data/notification_service_test.dart`: resumen, lista (`soloNoLeidas`, `limite`), marcar una y marcar todas, y errores traducidos
+- [X] T003 [P] Prueba de `TransferStatus`, `Transfer` y `TransferLine` en `mobile/test/data/transfer_model_test.dart`: conversión desde y hacia `SOLICITADO`, `APROBADO`, `RECHAZADO`, `EN_CAMINO` y `RECIBIDO`; estado desconocido falla con `TransferFailureType.server`; `totalPieces`; `isMine`; DTO sin motivo ni historial
+- [X] T004 [P] Prueba de `AppNotification` y su DTO en `mobile/test/data/notification_model_test.dart`: `transferId` opcional, tipo desconocido se conserva con ícono genérico, datos incompletos fallan
+- [X] T005 [P] Prueba de `TransferService` y `ApiTraspasoRepository` con adaptador HTTP falso en `mobile/test/data/transfer_service_test.dart`: `estado` como parámetro solo si hay filtro, `POST /traspasos` envía `idSucursalOrigen` y `detalle` y nunca el destino, y se traducen 201, 400, 403, 404, 409, sin conexión y 5xx
+- [X] T006 [P] Prueba de `NotificationService` y `ApiNotificacionRepository` en `mobile/test/data/notification_service_test.dart`: resumen, lista (`soloNoLeidas`, `limite`), marcar una y marcar todas, y errores traducidos
 
 ### Implementación de los fundamentos
 
-- [ ] T007 [P] Crear `TransferStatus`, `Transfer`, `TransferLine`, `TransferRequest` y `RequestLine` en `mobile/lib/data/models/transfer.dart` según `data-model.md` Estado de un traspaso, Traspaso (`Transfer.status`, `Transfer.requesterId`), Línea de traspaso (`TransferLine.quantity`) y Solicitud de traspaso (`TransferRequest.lines`, `RequestLine.quantity`); sin motivo de rechazo ni historial
-- [ ] T008 [P] Crear `AppNotification` y `NotificationType` en `mobile/lib/data/models/app_notification.dart` según `data-model.md` Notificación (`AppNotification.transferId` opcional, `AppNotification.type`)
-- [ ] T009 [P] Crear los DTO en `mobile/lib/data/dto/traspaso_dto.dart` y `mobile/lib/data/dto/notificacion_dto.dart` (Adapter de `snake_case` a modelo; datos incompletos fallan con `TransferFailureType.server`)
-- [ ] T010 [P] Crear `TransferFailure` y `TransferFailureType` en `mobile/lib/data/repositories/transfer_failure.dart` con los tipos y mensajes de `data-model.md` Errores de traspasos, sin detalles técnicos
-- [ ] T011 [P] Crear `TransferService` en `mobile/lib/data/services/transfer_service.dart` con `GET /traspasos`, `GET /traspasos/{id}` y `POST /traspasos` (nunca envía el destino), según `contracts/traspasos-notificaciones-api.md`
-- [ ] T012 [P] Crear `NotificationService` en `mobile/lib/data/services/notification_service.dart` con `GET /notificaciones/resumen`, `GET /notificaciones`, `PATCH /notificaciones/{id}/leida` y `POST /notificaciones/marcar-leidas`
-- [ ] T013 [P] Crear las interfaces `TraspasoRepository` y `NotificacionRepository` en `mobile/lib/data/repositories/traspaso_repository.dart` y `mobile/lib/data/repositories/notificacion_repository.dart` según `contracts/internal-interfaces.md`
-- [ ] T014 Crear `ApiTraspasoRepository` y `ApiNotificacionRepository` en `mobile/lib/data/repositories/api_transfer_repositories.dart` que traducen `ApiException` a `TransferFailure` (404 a `notFound`, 409 a `insufficientStock`, 403 a `forbidden`, 400 a `invalid`, red a `network`, 5xx a `server`)
-- [ ] T015 [P] Crear los repositorios simulados y su almacén compartido en `mobile/lib/data/repositories/mock_transfer_repositories.dart` con traspasos en los 5 estados, de varios solicitantes (incluido el usuario de ejemplo) y sucursales, una solicitud que se agrega en memoria al enviar, avisos leídos y no leídos, y un método de pruebas que hace "llegar" un aviso nuevo
-- [ ] T016 [P] Crear el widget compartido `TraspasoStatusBadge` en `mobile/lib/shared/traspaso_status_badge.dart`: texto en español e ícono propios por estado, con colores solo desde `core/theme`
-- [ ] T017 Registrar en `mobile/lib/core/di/service_locator.dart` los servicios y los repositorios (real o simulado según `USE_MOCK`) y ampliar `mobile/test/core/service_locator_test.dart`
+- [X] T007 [P] Crear `TransferStatus`, `Transfer`, `TransferLine`, `TransferRequest` y `RequestLine` en `mobile/lib/data/models/transfer.dart` según `data-model.md` Estado de un traspaso, Traspaso (`Transfer.status`, `Transfer.requesterId`), Línea de traspaso (`TransferLine.quantity`) y Solicitud de traspaso (`TransferRequest.lines`, `RequestLine.quantity`); sin motivo de rechazo ni historial
+- [X] T008 [P] Crear `AppNotification` y `NotificationType` en `mobile/lib/data/models/app_notification.dart` según `data-model.md` Notificación (`AppNotification.transferId` opcional, `AppNotification.type`)
+- [X] T009 [P] Crear los DTO en `mobile/lib/data/dto/traspaso_dto.dart` y `mobile/lib/data/dto/notificacion_dto.dart` (Adapter de `snake_case` a modelo; datos incompletos fallan con `TransferFailureType.server`)
+- [X] T010 [P] Crear `TransferFailure` y `TransferFailureType` en `mobile/lib/data/repositories/transfer_failure.dart` con los tipos y mensajes de `data-model.md` Errores de traspasos, sin detalles técnicos
+- [X] T011 [P] Crear `TransferService` en `mobile/lib/data/services/transfer_service.dart` con `GET /traspasos`, `GET /traspasos/{id}` y `POST /traspasos` (nunca envía el destino), según `contracts/traspasos-notificaciones-api.md`
+- [X] T012 [P] Crear `NotificationService` en `mobile/lib/data/services/notification_service.dart` con `GET /notificaciones/resumen`, `GET /notificaciones`, `PATCH /notificaciones/{id}/leida` y `POST /notificaciones/marcar-leidas`
+- [X] T013 [P] Crear las interfaces `TraspasoRepository` y `NotificacionRepository` en `mobile/lib/data/repositories/traspaso_repository.dart` y `mobile/lib/data/repositories/notificacion_repository.dart` según `contracts/internal-interfaces.md`
+- [X] T014 Crear `ApiTraspasoRepository` y `ApiNotificacionRepository` en `mobile/lib/data/repositories/api_transfer_repositories.dart` que traducen `ApiException` a `TransferFailure` (404 a `notFound`, 409 a `insufficientStock`, 403 a `forbidden`, 400 a `invalid`, red a `network`, 5xx a `server`)
+- [X] T015 [P] Crear los repositorios simulados y su almacén compartido en `mobile/lib/data/repositories/mock_transfer_repositories.dart` con traspasos en los 5 estados, de varios solicitantes (incluido el usuario de ejemplo) y sucursales, una solicitud que se agrega en memoria al enviar, avisos leídos y no leídos, y un método de pruebas que hace "llegar" un aviso nuevo
+- [X] T016 [P] Crear el widget compartido `TraspasoStatusBadge` en `mobile/lib/shared/traspaso_status_badge.dart`: texto en español e ícono propios por estado, con colores solo desde `core/theme`
+- [X] T017 Registrar en `mobile/lib/core/di/service_locator.dart` los servicios y los repositorios (real o simulado según `USE_MOCK`) y ampliar `mobile/test/core/service_locator_test.dart`
 
 **Punto de control**: fundamentos listos; las historias pueden empezar.
 
@@ -73,15 +73,15 @@
 
 ### Pruebas de la historia 1 (escribir primero)
 
-- [ ] T018 [P] [US1] Prueba de `SolicitudViewModel` en `mobile/test/features/traspasos/solicitud_view_model_test.dart`: orígenes solo con piezas y nunca la sucursal propia; líneas solo con existencias del origen; sin combinaciones repetidas; cantidad vacía, cero, negativa o decimal no se envía (`RequestLine.quantity`); al menos una y como máximo 50 líneas (`TransferRequest.lines`); cambiar el origen vacía las líneas; aviso sin bloqueo si supera la existencia visible; confirmación; envío correcto; doble envío; sin conexión; 409 con existencia vigente y sin crear nada; 403
+- [X] T018 [P] [US1] Prueba de `SolicitudViewModel` en `mobile/test/features/traspasos/solicitud_view_model_test.dart`: orígenes solo con piezas y nunca la sucursal propia; líneas solo con existencias del origen; sin combinaciones repetidas; cantidad vacía, cero, negativa o decimal no se envía (`RequestLine.quantity`); al menos una y como máximo 50 líneas (`TransferRequest.lines`); cambiar el origen vacía las líneas; aviso sin bloqueo si supera la existencia visible; confirmación; envío correcto; doble envío; sin conexión; 409 con existencia vigente y sin crear nada; 403
 
 ### Implementación de la historia 1
 
-- [ ] T019 [US1] Crear `SolicitudViewModel` en `mobile/lib/features/traspasos/solicitud_view_model.dart` con estados `editing`, `confirming`, `submitting`, `done`, `error` e `insufficient`; arma la lista de líneas (`TransferRequest.lines`, `RequestLine.quantity`: sin repetir talla y color, entre 1 y 50 líneas), toma el destino de la sesión y, ante un 409, consulta la ficha para informar la existencia vigente; sin importar `material.dart`
-- [ ] T020 [US1] Crear la hoja de solicitud en `mobile/lib/features/traspasos/solicitud_sheet.dart`: sucursal de origen, lista de líneas con agregar y quitar, campo de cantidad por línea, avisos, paso de confirmación con todas las líneas, origen y destino, botón deshabilitado en curso y estado final "Solicitado" con acceso a ver el detalle
-- [ ] T021 [US1] Habilitar "Solicitar traspaso" en `mobile/lib/features/ficha_prenda/ficha_view.dart` (sustituye al botón deshabilitado) y agregar a `mobile/lib/features/ficha_prenda/ficha_view_model.dart` las sucursales distintas de la propia con existencia de la prenda; si no hay ninguna, mostrar un mensaje claro
-- [ ] T022 [US1] Conectar la hoja en `mobile/lib/app.dart` (nueva fábrica en `FeatureFactory` y apertura desde la ficha) y registrar `SolicitudViewModel` en `mobile/lib/core/di/service_locator.dart`
-- [ ] T023 [US1] Prueba de recorrido en `mobile/test/app_test.dart`: desde la ficha se solicita un traspaso con dos líneas, se valida una cantidad inválida, se confirma y se ve "Solicitado"
+- [X] T019 [US1] Crear `SolicitudViewModel` en `mobile/lib/features/traspasos/solicitud_view_model.dart` con estados `editing`, `confirming`, `submitting`, `done`, `error` e `insufficient`; arma la lista de líneas (`TransferRequest.lines`, `RequestLine.quantity`: sin repetir talla y color, entre 1 y 50 líneas), toma el destino de la sesión y, ante un 409, consulta la ficha para informar la existencia vigente; sin importar `material.dart`
+- [X] T020 [US1] Crear la hoja de solicitud en `mobile/lib/features/traspasos/solicitud_sheet.dart`: sucursal de origen, lista de líneas con agregar y quitar, campo de cantidad por línea, avisos, paso de confirmación con todas las líneas, origen y destino, botón deshabilitado en curso y estado final "Solicitado" con acceso a ver el detalle
+- [X] T021 [US1] Habilitar "Solicitar traspaso" en `mobile/lib/features/ficha_prenda/ficha_view.dart` (sustituye al botón deshabilitado) y agregar a `mobile/lib/features/ficha_prenda/ficha_view_model.dart` las sucursales distintas de la propia con existencia de la prenda; si no hay ninguna, mostrar un mensaje claro
+- [X] T022 [US1] Conectar la hoja en `mobile/lib/app.dart` (nueva fábrica en `FeatureFactory` y apertura desde la ficha) y registrar `SolicitudViewModel` en `mobile/lib/core/di/service_locator.dart`
+- [X] T023 [US1] Prueba de recorrido en `mobile/test/app_test.dart`: desde la ficha se solicita un traspaso con dos líneas, se valida una cantidad inválida, se confirma y se ve "Solicitado"
 
 **Punto de control**: se puede solicitar un traspaso con datos de ejemplo.
 
@@ -95,17 +95,17 @@
 
 ### Pruebas de la historia 2 (escribir primero)
 
-- [ ] T024 [P] [US2] Prueba de `MisSolicitudesViewModel` en `mobile/test/features/traspasos/mis_solicitudes_view_model_test.dart`: solo las del usuario (`Transfer.requesterId`), más recientes primero, filtro por estado y quitarlo, estado vacío, error con reintento, actualización y modo de sucursal sin filtrar por usuario
-- [ ] T025 [P] [US2] Prueba de `TraspasoDetalleViewModel` en `mobile/test/features/traspasos/traspaso_detalle_view_model_test.dart`: carga, no encontrado, error con reintento, actualización que refleja el estado vigente y `approverName` ausente
+- [X] T024 [P] [US2] Prueba de `MisSolicitudesViewModel` en `mobile/test/features/traspasos/mis_solicitudes_view_model_test.dart`: solo las del usuario (`Transfer.requesterId`), más recientes primero, filtro por estado y quitarlo, estado vacío, error con reintento, actualización y modo de sucursal sin filtrar por usuario
+- [X] T025 [P] [US2] Prueba de `TraspasoDetalleViewModel` en `mobile/test/features/traspasos/traspaso_detalle_view_model_test.dart`: carga, no encontrado, error con reintento, actualización que refleja el estado vigente y `approverName` ausente
 
 ### Implementación de la historia 2
 
-- [ ] T026 [US2] Crear `MisSolicitudesViewModel` en `mobile/lib/features/traspasos/mis_solicitudes_view_model.dart` con estados `loading`, `data`, `empty` y `error`, filtro de estado y dos modos (`mine` y `branch`) según `research.md` D5
-- [ ] T027 [US2] Crear `TraspasoDetalleViewModel` en `mobile/lib/features/traspasos/traspaso_detalle_view_model.dart` con estados `loading`, `data` y `error`
-- [ ] T028 [US2] Crear `MisSolicitudesView` en `mobile/lib/features/traspasos/mis_solicitudes_view.dart`: filtro por estado, lista por bloques con prenda, cantidad, origen, estado (con `TraspasoStatusBadge`) y fecha, jalar para actualizar y estados cargando, vacío y error con reintento
-- [ ] T029 [US2] Crear `TraspasoDetalleView` en `mobile/lib/features/traspasos/traspaso_detalle_view.dart`: líneas (prenda, talla, color y cantidad), origen y destino, solicitante, aprobador si existe, fechas de solicitud y de última actualización y estado con texto e ícono; sin botones de acción
-- [ ] T030 [US2] En `mobile/lib/features/home/home_view_model.dart` y `mobile/lib/features/home/home_view.dart`, reemplazar "Traspasos, próximamente" por "Mis solicitudes" habilitado; agregar rutas y fábricas en `mobile/lib/app.dart` y los registros en `mobile/lib/core/di/service_locator.dart`; conectar "Ver detalle" de la hoja de solicitud (T020) con `TraspasoDetalleView`
-- [ ] T031 [US2] Pruebas de recorrido en `mobile/test/app_test.dart` y `mobile/test/features/home/home_view_model_test.dart`: pantalla principal a "Mis solicitudes", filtro, detalle y vuelta
+- [X] T026 [US2] Crear `MisSolicitudesViewModel` en `mobile/lib/features/traspasos/mis_solicitudes_view_model.dart` con estados `loading`, `data`, `empty` y `error`, filtro de estado y dos modos (`mine` y `branch`) según `research.md` D5
+- [X] T027 [US2] Crear `TraspasoDetalleViewModel` en `mobile/lib/features/traspasos/traspaso_detalle_view_model.dart` con estados `loading`, `data` y `error`
+- [X] T028 [US2] Crear `MisSolicitudesView` en `mobile/lib/features/traspasos/mis_solicitudes_view.dart`: filtro por estado, lista por bloques con prenda, cantidad, origen, estado (con `TraspasoStatusBadge`) y fecha, jalar para actualizar y estados cargando, vacío y error con reintento
+- [X] T029 [US2] Crear `TraspasoDetalleView` en `mobile/lib/features/traspasos/traspaso_detalle_view.dart`: líneas (prenda, talla, color y cantidad), origen y destino, solicitante, aprobador si existe, fechas de solicitud y de última actualización y estado con texto e ícono; sin botones de acción
+- [X] T030 [US2] En `mobile/lib/features/home/home_view_model.dart` y `mobile/lib/features/home/home_view.dart`, reemplazar "Traspasos, próximamente" por "Mis solicitudes" habilitado; agregar rutas y fábricas en `mobile/lib/app.dart` y los registros en `mobile/lib/core/di/service_locator.dart`; conectar "Ver detalle" de la hoja de solicitud (T020) con `TraspasoDetalleView`
+- [X] T031 [US2] Pruebas de recorrido en `mobile/test/app_test.dart` y `mobile/test/features/home/home_view_model_test.dart`: pantalla principal a "Mis solicitudes", filtro, detalle y vuelta
 
 **Punto de control**: se solicita y se consulta el estado con datos de ejemplo (MVP).
 

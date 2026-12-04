@@ -16,6 +16,13 @@ import 'data/models/stock_item.dart';
 import 'data/services/barcode_scanner_service.dart';
 import 'features/escaner/escaner_view.dart';
 import 'features/escaner/escaner_view_model.dart';
+import 'data/models/transfer.dart';
+import 'features/traspasos/mis_solicitudes_view.dart';
+import 'features/traspasos/mis_solicitudes_view_model.dart';
+import 'features/traspasos/solicitud_sheet.dart';
+import 'features/traspasos/solicitud_view_model.dart';
+import 'features/traspasos/traspaso_detalle_view.dart';
+import 'features/traspasos/traspaso_detalle_view_model.dart';
 import 'features/venta/venta_sheet.dart';
 import 'features/venta/venta_view_model.dart';
 import 'features/home/home_view.dart';
@@ -32,7 +39,22 @@ class FeatureFactory {
     required this.createSale,
     required this.createScannerService,
     required this.createScanner,
+    required this.createRequest,
+    required this.createTransferList,
+    required this.createTransferDetail,
   });
+
+  /// Crea el ViewModel de la solicitud de traspaso de la ficha abierta.
+  final SolicitudViewModel Function(PrendaFicha ficha, String? ownBranchId)
+  createRequest;
+
+  /// Crea el ViewModel de la lista de traspasos (propios o de la sucursal).
+  final MisSolicitudesViewModel Function(TransferListMode mode)
+  createTransferList;
+
+  /// Crea el ViewModel del detalle de un traspaso.
+  final TraspasoDetalleViewModel Function(int id, Transfer? initial)
+  createTransferDetail;
 
   final BusquedaViewModel Function() createSearch;
   final FichaViewModel Function() createFicha;
@@ -133,8 +155,71 @@ class _SessionGateState extends State<SessionGate> {
       case HomeSectionId.scanner:
         _openScanner(features);
       case HomeSectionId.transfers:
-        break;
+        _openTransfers(features, TransferListMode.mine);
     }
+  }
+
+  /// Abre la lista de traspasos (propios o de la sucursal).
+  Future<void> _openTransfers(
+    FeatureFactory features,
+    TransferListMode mode,
+  ) async {
+    final list = features.createTransferList(mode);
+    await Navigator.of(context).push<void>(
+      MaterialPageRoute(
+        builder: (context) => MisSolicitudesView(
+          viewModel: list,
+          title: mode == TransferListMode.mine
+              ? 'Mis solicitudes'
+              : 'Traspasos de mi sucursal',
+          onOpenDetail: (transfer) => _openTransferDetail(
+            features,
+            transfer,
+            showWebHint: mode == TransferListMode.branch,
+          ),
+        ),
+      ),
+    );
+    list.dispose();
+  }
+
+  Future<void> _openTransferDetail(
+    FeatureFactory features,
+    Transfer transfer, {
+    bool showWebHint = false,
+  }) async {
+    final detail = features.createTransferDetail(transfer.id, transfer);
+    await Navigator.of(context).push<void>(
+      MaterialPageRoute(
+        builder: (context) =>
+            TraspasoDetalleView(viewModel: detail, showWebHint: showWebHint),
+      ),
+    );
+    detail.dispose();
+  }
+
+  /// Abre la hoja de solicitud de traspaso de la ficha.
+  Future<void> _openRequest(
+    FeatureFactory features,
+    BuildContext sheetContext,
+    FichaViewModel ficha,
+  ) async {
+    final current = ficha.ficha;
+    if (current == null) return;
+    final request = features.createRequest(current, ficha.ownBranchId);
+    await showModalBottomSheet<void>(
+      context: sheetContext,
+      isScrollControlled: true,
+      showDragHandle: true,
+      backgroundColor: AppColors.backgroundEnd,
+      builder: (_) => SolicitudSheet(
+        viewModel: request,
+        onOpenDetail: (transfer) => _openTransferDetail(features, transfer),
+      ),
+    );
+    // Si hubo un rechazo por existencia insuficiente, la ficha se actualiza.
+    if (request.latestFicha != null) await ficha.refresh();
+    request.dispose();
   }
 
   Future<void> _openScanner(FeatureFactory features) async {
@@ -182,6 +267,8 @@ class _SessionGateState extends State<SessionGate> {
           initial: initial,
           onSell: (sheetContext, viewModel) =>
               _openSale(features, sheetContext, viewModel),
+          onRequestTransfer: (sheetContext, viewModel) =>
+              _openRequest(features, sheetContext, viewModel),
         ),
       ),
     );

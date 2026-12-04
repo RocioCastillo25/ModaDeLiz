@@ -6,7 +6,11 @@ import 'package:checklizz/data/repositories/branch_repository.dart';
 import 'package:checklizz/data/repositories/inventario_repository.dart';
 import 'package:checklizz/data/repositories/mock_auth_repository.dart';
 import 'package:checklizz/data/repositories/mock_catalog_repositories.dart';
+import 'package:checklizz/data/repositories/api_transfer_repositories.dart';
+import 'package:checklizz/data/repositories/mock_transfer_repositories.dart';
+import 'package:checklizz/data/repositories/notificacion_repository.dart';
 import 'package:checklizz/data/repositories/prenda_repository.dart';
+import 'package:checklizz/data/repositories/traspaso_repository.dart';
 import 'package:checklizz/features/auth/session_view_model.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
@@ -63,4 +67,15 @@ void main() {
     registerDependencies(getIt, useMock: true, apiBaseUrl: 'https://api.prueba');
     expect(identical(getIt<SessionViewModel>(), getIt<SessionViewModel>()), isTrue);
   });
-}
+
+  test('los traspasos y los avisos usan datos de ejemplo con USE_MOCK y la API real sin él', () {
+    final mock = GetIt.asNewInstance();
+    registerDependencies(mock, useMock: true, apiBaseUrl: 'https://api.prueba');
+    expect(mock<TraspasoRepository>(), isA<MockTraspasoRepository>());
+    expect(mock<NotificacionRepository>(), isA<MockNotificacionRepository>());
+
+    final real = GetIt.asNewInstance();
+    registerDependencies(real, useMock: false, apiBaseUrl: 'https://api.prueba');
+    expect(real<TraspasoRepository>(), isA<ApiTraspasoRepository>());
+    expect(real<NotificacionRepository>(), isA<ApiNotificacionRepository>());
+  });}
