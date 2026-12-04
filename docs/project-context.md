@@ -26,7 +26,7 @@ El producto completo se organiza en cuatro sprints:
 1. **Sprint 1, Fundamentos e inventario base (16 al 21 de nov):** Docker Compose, esquema relacional, usuarios y roles, carga inicial del inventario.
 2. **Sprint 2, Movilidad y ventas (23 al 28 de nov):** app Flutter con login, búsqueda y consulta de stock, escáner de códigos y descuento por venta.
 3. **Sprint 3, Logística de traspasos (30 de nov al 5 de dic):** solicitud, aprobación, cambio de estados y notificaciones.
-4. **Sprint 4, Reportes, auditoría y entrega (7 al 10 de dic):** alertas de stock bajo, reportes, Cloudflare Tunnel, respaldos, pruebas de extremo a extremo y entrega a la dueña.
+4. **Sprint 4, Reportes, auditoría y entrega (7 al 10 de dic):** alertas de stock bajo, reportes, respaldos, pruebas de extremo a extremo y entrega a la dueña. La entrega es **local**: el sistema corre con Docker Compose en una computadora de la tienda, sin dominio público ni Cloudflare Tunnel.
 
 ### Alcance de este repositorio de trabajo
 
@@ -78,7 +78,7 @@ Los permisos se verifican siempre en la API. Ocultar un botón en la app no prot
 | API | Node.js con Express, arquitectura en capas | Integrante 1 |
 | Base de datos | PostgreSQL 15 o superior | Integrante 1 |
 | Identidad y roles | Keycloak, tokens JWT | Integrante 2 |
-| Infraestructura | Docker Compose, Cloudflare Tunnel | Integrante 2 |
+| Infraestructura | Docker Compose (instalación local) | Integrante 2 |
 | Página web | React con Vite | Por asignar |
 | Repositorio y documentación | GitHub, Gitflow, bitácora | Integrante 4 |
 
@@ -120,7 +120,7 @@ checklizz/
 - El token se guarda en almacenamiento seguro del dispositivo, nunca en texto plano ni en preferencias comunes.
 - Cada petición a la API lleva el token mediante un interceptor.
 - Cuando el token expira, la app renueva la sesión o pide iniciar sesión de nuevo.
-- La comunicación con la API es cifrada (HTTPS).
+- En la entrega local la API y Keycloak se usan por HTTP dentro de la red de la tienda. Para publicarlo en internet haría falta HTTPS (fuera del alcance de esta entrega).
 - No se guardan contraseñas en el dispositivo.
 - No se suben contraseñas ni archivos `.env` al repositorio; la dirección de la API se configura por entorno.
 - Los mensajes de error no revelan información interna del sistema.

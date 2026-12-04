@@ -62,8 +62,8 @@ flowchart LR
     M -- "1. usuario y contraseña" --> K
     W -- "1. login con PKCE" --> K
     K -- "2. token JWT" --> M & W
-    M -- "3. HTTPS + Bearer JWT" --> A
-    W -- "3. HTTPS + Bearer JWT" --> A
+    M -- "3. HTTP en la red local + Bearer JWT" --> A
+    W -- "3. HTTP en la red local + Bearer JWT" --> A
     A -- "valida firma (JWKS)" --> K
     A -- "SQL con transacciones" --> P
 ```
@@ -233,6 +233,7 @@ La sucursal de cada operación se toma del **usuario autenticado**, nunca de un 
 - Los mensajes de error no revelan detalles internos; los errores inesperados responden un genérico `ERROR_INTERNO`.
 - Los secretos viven en `.env`, que está en `.gitignore`; al repositorio solo sube `.env.example`.
 - El contenedor de la API corre con el usuario sin privilegios `node`.
+- **Entrega local:** el sistema corre en una computadora de la tienda y se usa por HTTP dentro de su red. No se publica en internet, así que no hay dominio, certificado ni Cloudflare Tunnel. Si algún día se publica, debe ir detrás de HTTPS.
 
 ---
 
@@ -485,15 +486,16 @@ cd mobile && flutter run                 # emulador o teléfono
 | Tema | Decisión o limitación | Siguiente paso propuesto |
 |---|---|---|
 | Datos simulados | App y web tienen un repositorio simulado para avanzar y hacer demostraciones sin la API | Se mantiene para pruebas y presentaciones |
-| Suma en la carga inicial | La API solo ofrece `PUT /inventario`, que **fija** la cantidad. Para sumar, la web lee la existencia y envía el total; no es atómico y una venta simultánea podría perderse | Agregar `POST /inventario/entradas` que sume con `FOR UPDATE`, como `/ventas` |
+| Suma en la carga inicial | La API solo ofrece `PUT /inventario`, que **fija** la cantidad. Para sumar, la web lee la existencia y envía el total; no es atómico y una venta simultánea podría perderse | `POST /inventario/entradas`, que suma con la fila bloqueada: PR #71 en revisión |
 | Foto de prenda | La edición usa `COALESCE`, así que una foto guardada se puede reemplazar pero no borrar | Permitir `null` explícito en `PUT /prendas/{id}` |
 | Búsqueda | `GET /prendas` devuelve como máximo 100 resultados, sin paginación | Agregar `limit` y `offset` |
 | Web en Docker | El servicio `web` corre el servidor de desarrollo de Vite, cómodo para la demostración pero no pensado para uso diario | Compilar con `npm run build` y servir `web/dist` con `nginx` |
-| Avisos en tiempo real | La API no empuja avisos a la web: la campana consulta el contador cada minuto | Avisos push al teléfono en revisión (PR #67); para la web, *Server-Sent Events* |
-| Historial por sucursal | `GET /inventario/{id}/historial` no revisa la sucursal del gerente; la web solo muestra el enlace en su sucursal | Agregar la revisión en el servicio de la API |
-| Alerta de stock bajo | La alerta de la barra superior cuenta las agotadas dentro de «stock bajo», distinto del inicio y del reporte | Usar la misma regla que `pages/existencias.js` |
+| Avisos en tiempo real | La API no empuja avisos a la web: la campana consulta el contador cada minuto | Push al teléfono con Firebase Cloud Messaging (PR #67, en revisión; opcional, se activa con `FIREBASE_SERVICE_ACCOUNT` y necesita internet). Para la web, *Server-Sent Events* |
+| Historial por sucursal | `GET /inventario/{id}/historial` no revisa la sucursal del gerente; la web solo muestra el enlace en su sucursal | Corregido en el PR #70 (en revisión): el gerente recibe 403 fuera de su sucursal |
+| Alerta de stock bajo | La alerta de la barra superior cuenta las agotadas dentro de «stock bajo», distinto del inicio y del reporte | Corregido en el PR #70 (en revisión) |
 | Traspasos en la app | La app móvil todavía no solicita traspasos ni muestra avisos | PR #66 en revisión |
 | Login móvil | Usa *password grant*, más simple pero menos recomendado que PKCE | Migrar a `flutter_appauth` con PKCE |
+| Entrega local por HTTP | El sistema se usa dentro de la red de la tienda, sin dominio ni HTTPS. La versión *release* de la app Android solo permite HTTP si se habilita (`usesCleartextTraffic` solo está en el manifiesto de depuración) | Para la entrega, instalar la app de depuración o habilitar HTTP hacia la IP de la tienda; si se publica en internet, poner HTTPS |
 
 ---
 

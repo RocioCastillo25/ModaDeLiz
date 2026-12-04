@@ -111,7 +111,7 @@ Registro del avance por sprint: qué se hizo, quién lo hizo, en qué Pull Reque
 - Al fusionar #59 quedaron marcas de conflicto en el código y la web dejó de compilar; se corrigió en #65. Acuerdo: correr `npm run build` antes de aprobar un PR que resolvió conflictos.
 - El contador de traspasos del menú no bajaba al actuar desde el detalle; se corrigió en #57.
 
-**Pendiente del sprint:** revisar y fusionar #66 y #67, y probar el flujo de traspasos con la API real.
+**Pendiente del sprint:** revisar y fusionar #66 y #67. El flujo de traspasos con la API real ya se probó el 4 de diciembre (P-04).
 
 ## Sprint 4 · Reportes, auditoría y entrega (7 al 10 de diciembre)
 
@@ -126,13 +126,20 @@ Las funciones de la web de este sprint se adelantaron y ya están en `develop`.
 | 3 dic | **Web:** historial de movimientos de cada existencia (auditoría) | RocioCastillo25 | #61 |
 | 3 dic | **Web:** página de inicio y README de la web | RocioCastillo25 | #62 |
 | 3 dic | Bitácoras y capturas de la web de los sprints 3 y 4 | RocioCastillo25 | #63 |
-| 4 dic | Pruebas de aceptación, esta bitácora, documento técnico y manual de uso actualizados para la `v1.0.0` | RocioCastillo25 | este PR |
+| 3 dic | Pruebas de integración con Docker: automáticas, carga, permisos y respaldo restaurado | kar5788-S | #69 |
+| 4 dic | Pruebas de aceptación, esta bitácora, documento técnico y manual de uso actualizados para la `v1.0.0` | RocioCastillo25 | #68 |
+| 4 dic | Pruebas con el sistema completo: venta simultánea, traspaso con avisos, reportes, alta con foto y CSV, y gerente creado en la web | RocioCastillo25 | #68 |
+| 4 dic | **Web:** barra de la carga inicial más compacta | RocioCastillo25 | #68 |
+| 4 dic | **API:** historial limitado a la sucursal del gerente y alerta de stock bajo corregida (en revisión) | kar5788-S | #70 |
+| 4 dic | **API:** `POST /inventario/entradas` para sumar sin perder ventas simultáneas (en revisión) | kar5788-S | #71 |
+| 4 dic | Decisión del equipo: la entrega es **local** (Docker Compose en la computadora de la tienda); se quitan dominio y Cloudflare Tunnel de los pendientes | Equipo | #68 |
 
-**Pruebas al 4 de diciembre:** web 112 de 112 y compila; API 53 pasan y 67 esperan la base de datos; app 249 de 249 (cobertura 86,4 %). Detalle en `docs/pruebas-aceptacion.md`.
+**Pruebas al 4 de diciembre:** web 112 de 112 y compila; API 120 de 120 con base de datos; app 253 de 253. Sistema completo: P-01 a P-06 y P-08 cumplen; P-00 y P-07 parciales. Detalle en `docs/pruebas-aceptacion.md`.
 
 **Por hacer:**
 
-- Pruebas con el sistema completo (P-00 a P-08) y prueba en Chrome, Edge y Firefox (`docs/pruebas-aceptacion.md`, secciones 6 y 7).
-- Corregir el texto de la alerta de stock bajo y la revisión de sucursal del historial en la API.
+- Prueba en Chrome, Edge y Firefox con cada rol (`docs/pruebas-aceptacion.md`, sección 6); P-00 desde cero y P-07 en un teléfono.
+- Revisar y fusionar #66, #67, #70 y #71.
+- App en la tienda: la versión *release* de Android no permite HTTP; instalar la de depuración o habilitar HTTP hacia la IP local.
 - Presentación final y demostración con firma de la dueña.
 - Versión `v1.0.0`: PR `develop` → `main`, CHANGELOG, etiqueta y APK; cerrar el issue #20.

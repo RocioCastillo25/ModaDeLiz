@@ -147,7 +147,7 @@ Se ejecutan con Docker, idealmente antes o durante la demostración con la dueñ
 | La alerta de la barra superior dice «5 con stock bajo, 1 agotada(s)» mientras el inicio dice 4 y 1: cuenta las agotadas dentro de stock bajo | kar5788-S | PR #56 (alerta de stock bajo) |
 | `GET /inventario/{id}/historial` no revisa la sucursal del gerente | kar5788-S | API |
 | Traspasos y avisos en la app móvil, y avisos push | MonicaItzel25, kar5788-S | PR #66, #67 |
-| Pruebas con el sistema completo (sección 7): falta P-00 desde cero (sin volúmenes) y ver en un teléfono lo de P-07. Tampoco se ha probado HTTPS | Equipo | PR #69, `sistema-completo-4-dic/` |
+| Pruebas con el sistema completo (sección 7): falta P-00 desde cero (sin volúmenes) y ver en un teléfono lo de P-07. HTTPS no aplica: la entrega es local | Equipo | PR #69, `sistema-completo-4-dic/` |
 
 ## Aceptación de la dueña (Product Owner)
 
