@@ -1,0 +1,1 @@
+Cobertura de líneas (flutter test --coverage): 3103/3515 = 88.3 %

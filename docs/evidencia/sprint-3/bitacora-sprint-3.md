@@ -3,7 +3,7 @@
 **Integrante:** 3 — Frontend móvil y escaneo (Flutter)
 **Sprint:** 3, "Logística de traspasos" (30 de noviembre al 5 de diciembre de 2026)
 **Fecha de esta entrada:** 3 de diciembre de 2026 (avance de la parte principal)
-**Rama:** `feature/mobile-traspasos-notificaciones` ([PR #66](https://github.com/RocioCastillo25/ModaDeLiz/pull/66), en borrador)
+**Rama:** `feature/mobile-traspasos-notificaciones` ([PR #66](https://github.com/RocioCastillo25/ModaDeLiz/pull/66), **listo para revisión** desde el 3 de diciembre, a la espera de la aprobación de otra persona)
 **Evidencia en el repositorio:** `docs/evidencia/sprint-3/` (esta bitácora y las capturas)
 
 ## Resumen
@@ -57,7 +57,7 @@ Las capturas se recortaron para no mostrar la barra de estado del teléfono.
 
 ## 5. Pruebas
 
-- **372 pruebas automáticas en verde** y `flutter analyze` sin avisos.
+- **372 pruebas automáticas en verde**, `flutter analyze` sin avisos y **88,3 % de cobertura de líneas** (resultados en `pruebas-flutter.txt`, `analisis-flutter.txt` y `cobertura-resumen.txt`).
 - Pruebas de los ViewModels sin interfaz y con repositorios simulados (solicitud, lista, detalle y avisos, incluido el temporizador de 30 segundos con tiempo simulado).
 - Pruebas de recorrido: solicitar con dos líneas, ver el detalle, filtrar mis solicitudes, centro de avisos, vista del gerente y que el empleado no vea el acceso del gerente.
 - Revisión de reglas: las pantallas del sprint no importan `dio` ni servicios, no usan colores sueltos, no muestran precios ni mensajes técnicos, y no se agregaron animaciones.
@@ -75,5 +75,5 @@ Las capturas se recortaron para no mostrar la barra de estado del teléfono.
 | Push: soporte del servidor (`POST /dispositivos`, `DELETE /dispositivos/{token}` y envío) | Integrante 1 | Propuesta en `specs/003-traspasos-notificaciones/contracts/push-dispositivos-propuesta.md` |
 | Push: proyecto de mensajería y archivo `google-services.json` (no se sube al repositorio) | Integrante 2 | Sin esto, la app sigue con los avisos dentro de ella |
 | APK para la dueña | Integrante 3 | Generado y probado en el teléfono con datos de ejemplo (anterior a la corrección de "Rechazó"); falta el APK contra la API real |
-| Pull Request listo para revisión y etiqueta `v0.3.0` | Integrantes 3 y 4 | El PR #66 está en borrador |
+| Aprobación del PR #66 y etiqueta `v0.3.0` | Integrante 4 u otra persona del equipo | El PR ya está listo para revisión; falta que alguien lo apruebe y lo fusione |
 | Etiqueta `v0.2.0` del Sprint 2 | Integrante 4 | Sigue pendiente |
