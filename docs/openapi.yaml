@@ -23,6 +23,7 @@ tags:
   - name: Ventas
   - name: Traspasos
   - name: Reportes
+  - name: Dispositivos
 
 paths:
   /me:
@@ -357,6 +358,44 @@ paths:
       x-estado: implementado
       responses:
         '200': { description: Resultado, content: { application/json: { schema: { type: object, properties: { marcadas: { type: integer } } } } } }
+        '401': { $ref: '#/components/responses/NoAutenticado' }
+
+  /dispositivos:
+    post:
+      tags: [Dispositivos]
+      summary: Registra el teléfono para recibir notificaciones push (RF-07)
+      description: |
+        La app lo llama al iniciar sesión, con el token de Firebase Cloud Messaging. Si el token ya estaba
+        a nombre de otro usuario (otra cuenta en el mismo teléfono), pasa al usuario autenticado.
+        Con el teléfono registrado, cada aviso de traspaso se envía además como push, con
+        `notification` (título y texto) y `data`: `idTraspaso` e `idNotificacion` (FCM los entrega como texto).
+      x-estado: implementado
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [token, plataforma]
+              properties:
+                token: { type: string, minLength: 1, maxLength: 512 }
+                plataforma: { type: string, enum: [android] }
+      responses:
+        '204': { description: Registrado }
+        '400': { $ref: '#/components/responses/DatosInvalidos' }
+        '401': { $ref: '#/components/responses/NoAutenticado' }
+
+  /dispositivos/{token}:
+    parameters:
+      - { name: token, in: path, required: true, schema: { type: string, maxLength: 512 }, description: Codificado para URL }
+    delete:
+      tags: [Dispositivos]
+      summary: Da de baja el teléfono (al cerrar sesión)
+      description: Idempotente. Solo borra un teléfono del usuario autenticado; con uno ajeno o desconocido responde igual y no cambia nada.
+      x-estado: implementado
+      responses:
+        '204': { description: Sin teléfono registrado con ese token para este usuario }
+        '400': { $ref: '#/components/responses/DatosInvalidos' }
         '401': { $ref: '#/components/responses/NoAutenticado' }
 
   /reportes/existencias:

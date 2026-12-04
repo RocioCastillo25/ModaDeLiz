@@ -9,6 +9,7 @@ const prendas = require('../services/prendasService');
 const inventario = require('../services/inventarioService');
 const traspasos = require('../services/traspasosService');
 const notificaciones = require('../services/notificacionesService');
+const dispositivos = require('../services/dispositivosService');
 const reportes = require('../services/reportesService');
 const fotos = require('../services/fotosService');
 const { subirFoto } = require('../middlewares/subirFoto');
@@ -160,6 +161,18 @@ router.post('/notificaciones/marcar-leidas', wrap(async (req, res) =>
   res.json(await notificaciones.marcarTodasLeidas(req.user))));
 router.patch('/notificaciones/:id/leida', wrap(async (req, res) =>
   res.json(await notificaciones.marcarLeida(req.user, id.parse(req.params.id)))));
+
+// ---------- Dispositivos (telefonos que reciben las notificaciones push) ----------
+const tokenDispositivo = z.string().min(1).max(512);
+router.post('/dispositivos', wrap(async (req, res) => {
+  const datos = z.object({ token: tokenDispositivo, plataforma: z.enum(['android']) }).parse(req.body);
+  await dispositivos.registrar(req.user, datos);
+  res.status(204).end();
+}));
+router.delete('/dispositivos/:token', wrap(async (req, res) => {
+  await dispositivos.darDeBaja(req.user, tokenDispositivo.parse(req.params.token));
+  res.status(204).end();
+}));
 
 // ---------- Reportes (JSON, PDF o Excel segun ?formato=) ----------
 const formato = z.enum(FORMATOS).default('json');
