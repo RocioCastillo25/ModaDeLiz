@@ -1,0 +1,921 @@
+ Container checklizz-api-run-daee93ebe57a Creating 
+ Container checklizz-api-run-daee93ebe57a Created 
+TAP version 13
+# Subtest: tipoImagen (por contenido, no por nombre)
+    # Subtest: reconoce JPG, PNG y WebP
+    ok 1 - reconoce JPG, PNG y WebP
+      ---
+      duration_ms: 49.740351
+      type: 'test'
+      ...
+    # Subtest: rechaza otros formatos aunque el cliente diga que es una imagen
+    ok 2 - rechaza otros formatos aunque el cliente diga que es una imagen
+      ---
+      duration_ms: 6.537033
+      type: 'test'
+      ...
+    # Subtest: RIFF que no es WebP (por ejemplo un WAV) se rechaza
+    ok 3 - RIFF que no es WebP (por ejemplo un WAV) se rechaza
+      ---
+      duration_ms: 9.929419
+      type: 'test'
+      ...
+    # Subtest: archivos vacios, cortos o que no son Buffer
+    ok 4 - archivos vacios, cortos o que no son Buffer
+      ---
+      duration_ms: 4.245073
+      type: 'test'
+      ...
+    # Subtest: el limite es de 5 MB
+    ok 5 - el limite es de 5 MB
+      ---
+      duration_ms: 54.776042
+      type: 'test'
+      ...
+    1..5
+ok 1 - tipoImagen (por contenido, no por nombre)
+  ---
+  duration_ms: 165.988628
+  type: 'suite'
+  ...
+# Subtest: nombreDeFotoPropia
+    # Subtest: devuelve el nombre del archivo de una foto subida
+    ok 1 - devuelve el nombre del archivo de una foto subida
+      ---
+      duration_ms: 9.28892
+      type: 'test'
+      ...
+    # Subtest: ignora enlaces externos y rutas que no son nuestras
+    ok 2 - ignora enlaces externos y rutas que no son nuestras
+      ---
+      duration_ms: 2.509643
+      type: 'test'
+      ...
+    # Subtest: no permite salirse de la carpeta (path traversal)
+    ok 3 - no permite salirse de la carpeta (path traversal)
+      ---
+      duration_ms: 11.925625
+      type: 'test'
+      ...
+    1..3
+ok 2 - nombreDeFotoPropia
+  ---
+  duration_ms: 34.619687
+  type: 'suite'
+  ...
+# Subtest: esFotoUrl
+    # Subtest: acepta URL http/https completas y la ruta de una foto subida
+    ok 1 - acepta URL http/https completas y la ruta de una foto subida
+      ---
+      duration_ms: 11.978978
+      type: 'test'
+      ...
+    # Subtest: rechaza lo demas, incluidos esquemas peligrosos
+    ok 2 - rechaza lo demas, incluidos esquemas peligrosos
+      ---
+      duration_ms: 10.31212
+      type: 'test'
+      ...
+    1..2
+ok 3 - esFotoUrl
+  ---
+  duration_ms: 25.604094
+  type: 'suite'
+  ...
+# Subtest: guardar foto de una prenda
+    # Subtest: guarda el archivo y deja la ruta publica en foto_url
+    ok 1 - guarda el archivo y deja la ruta publica en foto_url
+      ---
+      duration_ms: 351.330618
+      type: 'test'
+      ...
+    # Subtest: al subir otra, reemplaza la anterior y borra el archivo viejo
+    ok 2 - al subir otra, reemplaza la anterior y borra el archivo viejo
+      ---
+      duration_ms: 140.547941
+      type: 'test'
+      ...
+    # Subtest: un archivo que no es imagen se rechaza y no cambia nada
+    ok 3 - un archivo que no es imagen se rechaza y no cambia nada
+      ---
+      duration_ms: 34.532536
+      type: 'test'
+      ...
+    # Subtest: una prenda que no existe da 404 y no escribe nada
+    ok 4 - una prenda que no existe da 404 y no escribe nada
+      ---
+      duration_ms: 16.906729
+      type: 'test'
+      ...
+    # Subtest: si la foto anterior era un enlace externo, no intenta borrar nada y la reemplaza
+    ok 5 - si la foto anterior era un enlace externo, no intenta borrar nada y la reemplaza
+      ---
+      duration_ms: 98.19462
+      type: 'test'
+      ...
+    # Subtest: una ruta manipulada en foto_url no borra archivos fuera de la carpeta
+    ok 6 - una ruta manipulada en foto_url no borra archivos fuera de la carpeta
+      ---
+      duration_ms: 93.685482
+      type: 'test'
+      ...
+    1..6
+ok 4 - guardar foto de una prenda
+  ---
+  duration_ms: 1364.369812
+  type: 'suite'
+  ...
+# Subtest: notificaciones del usuario
+    # Subtest: sin avisos: lista vacia y cero no leidas
+    ok 1 - sin avisos: lista vacia y cero no leidas
+      ---
+      duration_ms: 59.768086
+      type: 'test'
+      ...
+    # Subtest: lista solo los avisos propios, los mas recientes primero
+    ok 2 - lista solo los avisos propios, los mas recientes primero
+      ---
+      duration_ms: 115.272828
+      type: 'test'
+      ...
+    # Subtest: respeta el limite
+    ok 3 - respeta el limite
+      ---
+      duration_ms: 5.773067
+      type: 'test'
+      ...
+    # Subtest: el resumen cuenta las no leidas
+    ok 4 - el resumen cuenta las no leidas
+      ---
+      duration_ms: 16.829714
+      type: 'test'
+      ...
+    # Subtest: marcar leida un aviso propio
+    ok 5 - marcar leida un aviso propio
+      ---
+      duration_ms: 36.155338
+      type: 'test'
+      ...
+    # Subtest: un aviso ajeno o inexistente da 404 y no se toca
+    ok 6 - un aviso ajeno o inexistente da 404 y no se toca
+      ---
+      duration_ms: 31.89323
+      type: 'test'
+      ...
+    # Subtest: marcar todas solo afecta al usuario y devuelve cuantas marco
+    ok 7 - marcar todas solo afecta al usuario y devuelve cuantas marco
+      ---
+      duration_ms: 29.01293
+      type: 'test'
+      ...
+    1..7
+ok 5 - notificaciones del usuario
+  ---
+  duration_ms: 584.353692
+  type: 'suite'
+  ...
+# Subtest: busqueda por talla
+    # Subtest: encuentra la talla escrita igual que en el inventario
+    ok 1 - encuentra la talla escrita igual que en el inventario
+      ---
+      duration_ms: 105.608786
+      type: 'test'
+      ...
+    # Subtest: ignora mayusculas: "m" encuentra "M"
+    ok 2 - ignora mayusculas: "m" encuentra "M"
+      ---
+      duration_ms: 17.470189
+      type: 'test'
+      ...
+    # Subtest: ignora mayusculas tambien si el inventario quedo en minusculas
+    ok 3 - ignora mayusculas tambien si el inventario quedo en minusculas
+      ---
+      duration_ms: 29.448997
+      type: 'test'
+      ...
+    # Subtest: compara la talla completa, no una parte
+    ok 4 - compara la talla completa, no una parte
+      ---
+      duration_ms: 58.056695
+      type: 'test'
+      ...
+    # Subtest: la talla y la sucursal deben cumplirse en el mismo registro
+    ok 5 - la talla y la sucursal deben cumplirse en el mismo registro
+      ---
+      duration_ms: 68.605811
+      type: 'test'
+      ...
+    1..5
+ok 6 - busqueda por talla
+  ---
+  duration_ms: 750.483598
+  type: 'suite'
+  ...
+# Subtest: fechas y nombres
+    # Subtest: esFechaIso acepta solo dias reales con formato AAAA-MM-DD
+    ok 1 - esFechaIso acepta solo dias reales con formato AAAA-MM-DD
+      ---
+      duration_ms: 397.262262
+      type: 'test'
+      ...
+    # Subtest: rangoValido: desde no puede ser posterior a hasta; cada extremo es opcional
+    ok 2 - rangoValido: desde no puede ser posterior a hasta; cada extremo es opcional
+      ---
+      duration_ms: 14.726619
+      type: 'test'
+      ...
+    # Subtest: nombreArchivo usa la fecha de generacion
+    ok 3 - nombreArchivo usa la fecha de generacion
+      ---
+      duration_ms: 1.517144
+      type: 'test'
+      ...
+    # Subtest: hay un tipo de contenido por cada formato
+    ok 4 - hay un tipo de contenido por cada formato
+      ---
+      duration_ms: 13.826865
+      type: 'test'
+      ...
+    1..4
+ok 7 - fechas y nombres
+  ---
+  duration_ms: 446.34162
+  type: 'suite'
+  ...
+# Subtest: agruparExistencias
+    # Subtest: cuenta productos distintos (no renglones) y piezas por sucursal
+    ok 1 - cuenta productos distintos (no renglones) y piezas por sucursal
+      ---
+      duration_ms: 1.183474
+      type: 'test'
+      ...
+    # Subtest: una sucursal sin piezas aparece en cero
+    ok 2 - una sucursal sin piezas aparece en cero
+      ---
+      duration_ms: 29.906015
+      type: 'test'
+      ...
+    # Subtest: el detalle solo lleva los campos del contrato
+    ok 3 - el detalle solo lleva los campos del contrato
+      ---
+      duration_ms: 39.138884
+      type: 'test'
+      ...
+    1..3
+ok 8 - agruparExistencias
+  ---
+  duration_ms: 77.903496
+  type: 'suite'
+  ...
+# Subtest: reporteExistencias
+    # Subtest: datos siguen el contrato y el documento trae resumen + una seccion por sucursal
+    ok 1 - datos siguen el contrato y el documento trae resumen + una seccion por sucursal
+      ---
+      duration_ms: 2.178397
+      type: 'test'
+      ...
+    # Subtest: con una sola sucursal el subtitulo la nombra
+    ok 2 - con una sola sucursal el subtitulo la nombra
+      ---
+      duration_ms: 28.963449
+      type: 'test'
+      ...
+    1..2
+ok 9 - reporteExistencias
+  ---
+  duration_ms: 32.880227
+  type: 'suite'
+  ...
+# Subtest: reporteMasVendidos
+    # Subtest: datos: periodo y items tal cual; sin periodo van en null
+    ok 1 - datos: periodo y items tal cual; sin periodo van en null
+      ---
+      duration_ms: 13.247205
+      type: 'test'
+      ...
+    # Subtest: el ranking se numera y, sin sucursal, muestra la columna Sucursal como "Todas"
+    ok 2 - el ranking se numera y, sin sucursal, muestra la columna Sucursal como "Todas"
+      ---
+      duration_ms: 1.693524
+      type: 'test'
+      ...
+    # Subtest: con sucursal se omite la columna y el subtitulo la nombra con el periodo
+    ok 3 - con sucursal se omite la columna y el subtitulo la nombra con el periodo
+      ---
+      duration_ms: 1.53874
+      type: 'test'
+      ...
+    # Subtest: periodos abiertos se describen
+    ok 4 - periodos abiertos se describen
+      ---
+      duration_ms: 11.64264
+      type: 'test'
+      ...
+    1..4
+ok 10 - reporteMasVendidos
+  ---
+  duration_ms: 29.271515
+  type: 'suite'
+  ...
+# Subtest: reporteStockBajo
+    # Subtest: datos con generado_en e items; el subtitulo cuenta los registros
+    ok 1 - datos con generado_en e items; el subtitulo cuenta los registros
+      ---
+      duration_ms: 2.319936
+      type: 'test'
+      ...
+    1..1
+ok 11 - reporteStockBajo
+  ---
+  duration_ms: 2.844153
+  type: 'suite'
+  ...
+# Subtest: exportadores
+    # Subtest: PDF: es un PDF valido y se reparte en varias paginas con muchas filas
+    ok 1 - PDF: es un PDF valido y se reparte en varias paginas con muchas filas
+      ---
+      duration_ms: 4605.117895
+      type: 'test'
+      ...
+    # Subtest: PDF: un reporte vacio tambien se genera
+    ok 2 - PDF: un reporte vacio tambien se genera
+      ---
+      duration_ms: 102.827009
+      type: 'test'
+      ...
+    # Subtest: Excel: una hoja por seccion, numeros como numeros y encabezado antes de los datos
+    ok 3 - Excel: una hoja por seccion, numeros como numeros y encabezado antes de los datos
+      ---
+      duration_ms: 2021.799568
+      type: 'test'
+      ...
+    # Subtest: Excel: un reporte sin filas deja solo el encabezado
+    ok 4 - Excel: un reporte sin filas deja solo el encabezado
+      ---
+      duration_ms: 208.535628
+      type: 'test'
+      ...
+    # Subtest: nombreHoja: quita caracteres invalidos, corta a 31 y evita repetidos
+    ok 5 - nombreHoja: quita caracteres invalidos, corta a 31 y evita repetidos
+      ---
+      duration_ms: 1.189027
+      type: 'test'
+      ...
+    1..5
+ok 12 - exportadores
+  ---
+  duration_ms: 6941.094733
+  type: 'suite'
+  ...
+# Subtest: reporte de existencias
+    # Subtest: el administrador ve todas las sucursales con productos distintos y piezas
+    ok 1 - el administrador ve todas las sucursales con productos distintos y piezas
+      ---
+      duration_ms: 126.08675
+      type: 'test'
+      ...
+    # Subtest: no incluye prendas inactivas
+    ok 2 - no incluye prendas inactivas
+      ---
+      duration_ms: 55.483973
+      type: 'test'
+      ...
+    # Subtest: el administrador puede filtrar una sucursal
+    ok 3 - el administrador puede filtrar una sucursal
+      ---
+      duration_ms: 25.695933
+      type: 'test'
+      ...
+    # Subtest: los totales coinciden con el detalle
+    ok 4 - los totales coinciden con el detalle
+      ---
+      duration_ms: 9.923437
+      type: 'test'
+      ...
+    # Subtest: el gerente solo ve su sucursal, aunque no mande filtro
+    ok 5 - el gerente solo ve su sucursal, aunque no mande filtro
+      ---
+      duration_ms: 19.610029
+      type: 'test'
+      ...
+    # Subtest: el gerente no puede pedir otra sucursal y el empleado no puede pedir nada
+    ok 6 - el gerente no puede pedir otra sucursal y el empleado no puede pedir nada
+      ---
+      duration_ms: 22.2462
+      type: 'test'
+      ...
+    # Subtest: una sucursal que no existe da 404
+    ok 7 - una sucursal que no existe da 404
+      ---
+      duration_ms: 6.018146
+      type: 'test'
+      ...
+    1..7
+ok 13 - reporte de existencias
+  ---
+  duration_ms: 1446.778076
+  type: 'suite'
+  ...
+# Subtest: reporte de lo mas vendido
+    # Subtest: solo el administrador
+    ok 1 - solo el administrador
+      ---
+      duration_ms: 2.691072
+      type: 'test'
+      ...
+    # Subtest: suma toda la cadena y ordena de mayor a menor; sin sucursal los campos van en null
+    ok 2 - suma toda la cadena y ordena de mayor a menor; sin sucursal los campos van en null
+      ---
+      duration_ms: 1262.968138
+      type: 'test'
+      ...
+    # Subtest: con sucursal reporta solo esa y trae su nombre
+    ok 3 - con sucursal reporta solo esa y trae su nombre
+      ---
+      duration_ms: 26.612027
+      type: 'test'
+      ...
+    # Subtest: "hasta" incluye ese dia completo en hora local (la venta de las 23:30 cuenta)
+    ok 4 - "hasta" incluye ese dia completo en hora local (la venta de las 23:30 cuenta)
+      ---
+      duration_ms: 12.770763
+      type: 'test'
+      ...
+    # Subtest: "desde" excluye lo anterior: la venta del dia 10 a las 23:30 no entra al dia 11
+    ok 5 - "desde" excluye lo anterior: la venta del dia 10 a las 23:30 no entra al dia 11
+      ---
+      duration_ms: 27.421542
+      type: 'test'
+      ...
+    # Subtest: sin periodo ni sucursal tambien funciona (todo el historial)
+    ok 6 - sin periodo ni sucursal tambien funciona (todo el historial)
+      ---
+      duration_ms: 51.011503
+      type: 'test'
+      ...
+    # Subtest: respeta el limite
+    ok 7 - respeta el limite
+      ---
+      duration_ms: 11.379917
+      type: 'test'
+      ...
+    # Subtest: un periodo al reves da 400 y una sucursal inexistente 404
+    ok 8 - un periodo al reves da 400 y una sucursal inexistente 404
+      ---
+      duration_ms: 16.719991
+      type: 'test'
+      ...
+    # Subtest: un periodo sin ventas devuelve lista vacia
+    ok 9 - un periodo sin ventas devuelve lista vacia
+      ---
+      duration_ms: 18.801543
+      type: 'test'
+      ...
+    1..9
+ok 14 - reporte de lo mas vendido
+  ---
+  duration_ms: 1434.015288
+  type: 'suite'
+  ...
+# Subtest: reporte de stock bajo
+    # Subtest: el administrador ve lo que esta en o bajo el umbral, con los campos del contrato
+    ok 1 - el administrador ve lo que esta en o bajo el umbral, con los campos del contrato
+      ---
+      duration_ms: 19.663259
+      type: 'test'
+      ...
+    # Subtest: el gerente solo ve su sucursal
+    ok 2 - el gerente solo ve su sucursal
+      ---
+      duration_ms: 36.889259
+      type: 'test'
+      ...
+    # Subtest: el administrador puede filtrar una sucursal y una inexistente da 404
+    ok 3 - el administrador puede filtrar una sucursal y una inexistente da 404
+      ---
+      duration_ms: 51.003168
+      type: 'test'
+      ...
+    1..3
+ok 15 - reporte de stock bajo
+  ---
+  duration_ms: 109.14097
+  type: 'suite'
+  ...
+# Subtest: exportar
+    # Subtest: PDF y Excel salen con tipo, nombre con fecha y contenido valido
+    ok 1 - PDF y Excel salen con tipo, nombre con fecha y contenido valido
+      ---
+      duration_ms: 1542.215432
+      type: 'test'
+      ...
+    1..1
+ok 16 - exportar
+  ---
+  duration_ms: 1543.241582
+  type: 'suite'
+  ...
+# Subtest: subirFoto
+    # Subtest: acepta una foto en el campo "foto" y la deja en memoria
+    ok 1 - acepta una foto en el campo "foto" y la deja en memoria
+      ---
+      duration_ms: 1196.308916
+      type: 'test'
+      ...
+    # Subtest: acepta una foto de exactamente 5 MB
+    ok 2 - acepta una foto de exactamente 5 MB
+      ---
+      duration_ms: 1384.531298
+      type: 'test'
+      ...
+    # Subtest: rechaza mas de 5 MB con 400
+    ok 3 - rechaza mas de 5 MB con 400
+      ---
+      duration_ms: 369.233851
+      type: 'test'
+      ...
+    # Subtest: rechaza si falta el archivo
+    ok 4 - rechaza si falta el archivo
+      ---
+      duration_ms: 49.6399
+      type: 'test'
+      ...
+    # Subtest: rechaza un archivo en un campo con otro nombre
+    ok 5 - rechaza un archivo en un campo con otro nombre
+      ---
+      duration_ms: 84.094758
+      type: 'test'
+      ...
+    # Subtest: rechaza campos de texto extra
+    ok 6 - rechaza campos de texto extra
+      ---
+      duration_ms: 68.698506
+      type: 'test'
+      ...
+    # Subtest: rechaza una peticion que no es multipart
+    ok 7 - rechaza una peticion que no es multipart
+      ---
+      duration_ms: 66.068439
+      type: 'test'
+      ...
+    1..7
+ok 17 - subirFoto
+  ---
+  duration_ms: 3235.173672
+  type: 'suite'
+  ...
+# Subtest: estados de traspaso
+    # Subtest: son los 5 definidos con los clientes
+    ok 1 - son los 5 definidos con los clientes
+      ---
+      duration_ms: 17.855261
+      type: 'test'
+      ...
+    1..1
+ok 18 - estados de traspaso
+  ---
+  duration_ms: 35.496803
+  type: 'suite'
+  ...
+# Subtest: detalleDuplicado
+    # Subtest: detecta la misma prenda, talla y color aunque cambien mayusculas y espacios
+    ok 1 - detecta la misma prenda, talla y color aunque cambien mayusculas y espacios
+      ---
+      duration_ms: 29.474658
+      type: 'test'
+      ...
+    # Subtest: misma prenda en otra talla o color no es duplicado
+    ok 2 - misma prenda en otra talla o color no es duplicado
+      ---
+      duration_ms: 1.470763
+      type: 'test'
+      ...
+    1..2
+ok 19 - detalleDuplicado
+  ---
+  duration_ms: 32.031324
+  type: 'suite'
+  ...
+# Subtest: puedeVer
+    # Subtest: el administrador ve todos
+    ok 1 - el administrador ve todos
+      ---
+      duration_ms: 1.868105
+      type: 'test'
+      ...
+    # Subtest: el gerente ve los de su sucursal como origen o como destino
+    ok 2 - el gerente ve los de su sucursal como origen o como destino
+      ---
+      duration_ms: 0.896951
+      type: 'test'
+      ...
+    # Subtest: el gerente no ve los de otras sucursales
+    ok 3 - el gerente no ve los de otras sucursales
+      ---
+      duration_ms: 10.330872
+      type: 'test'
+      ...
+    # Subtest: el empleado solo ve las solicitudes que creo
+    ok 4 - el empleado solo ve las solicitudes que creo
+      ---
+      duration_ms: 1.530238
+      type: 'test'
+      ...
+    1..4
+ok 20 - puedeVer
+  ---
+  duration_ms: 16.049904
+  type: 'suite'
+  ...
+# Subtest: transicionValida
+    # Subtest: acepta solo el flujo SOLICITADO -> APROBADO/RECHAZADO -> EN_CAMINO -> RECIBIDO
+    ok 1 - acepta solo el flujo SOLICITADO -> APROBADO/RECHAZADO -> EN_CAMINO -> RECIBIDO
+      ---
+      duration_ms: 11.407804
+      type: 'test'
+      ...
+    # Subtest: rechaza saltos, retrocesos y repetir el mismo estado
+    ok 2 - rechaza saltos, retrocesos y repetir el mismo estado
+      ---
+      duration_ms: 1.269514
+      type: 'test'
+      ...
+    # Subtest: RECHAZADO y RECIBIDO son finales
+    ok 3 - RECHAZADO y RECIBIDO son finales
+      ---
+      duration_ms: 1.25327
+      type: 'test'
+      ...
+    1..3
+ok 21 - transicionValida
+  ---
+  duration_ms: 16.011039
+  type: 'suite'
+  ...
+# Subtest: puedeCambiarEstado
+    # Subtest: aprobar y rechazar: gerente de origen o destino y administrador
+    ok 1 - aprobar y rechazar: gerente de origen o destino y administrador
+      ---
+      duration_ms: 1.688338
+      type: 'test'
+      ...
+    # Subtest: el solicitante nunca aprueba ni rechaza lo suyo, ni siquiera siendo gerente o administrador
+    ok 2 - el solicitante nunca aprueba ni rechaza lo suyo, ni siquiera siendo gerente o administrador
+      ---
+      duration_ms: 11.154973
+      type: 'test'
+      ...
+    # Subtest: marcar en camino: solo el gerente de origen o el administrador
+    ok 3 - marcar en camino: solo el gerente de origen o el administrador
+      ---
+      duration_ms: 0.451344
+      type: 'test'
+      ...
+    # Subtest: marcar recibido: solo el gerente de destino o el administrador
+    ok 4 - marcar recibido: solo el gerente de destino o el administrador
+      ---
+      duration_ms: 0.446543
+      type: 'test'
+      ...
+    # Subtest: el empleado no cambia estados
+    ok 5 - el empleado no cambia estados
+      ---
+      duration_ms: 0.483853
+      type: 'test'
+      ...
+    1..5
+ok 22 - puedeCambiarEstado
+  ---
+  duration_ms: 15.171976
+  type: 'suite'
+  ...
+# Subtest: avisos de cambio de estado
+    # Subtest: hay un tipo de aviso por cada estado salvo SOLICITADO
+    ok 1 - hay un tipo de aviso por cada estado salvo SOLICITADO
+      ---
+      duration_ms: 0.618284
+      type: 'test'
+      ...
+    # Subtest: el mensaje menciona el numero del traspaso
+    ok 2 - el mensaje menciona el numero del traspaso
+      ---
+      duration_ms: 1.211535
+      type: 'test'
+      ...
+    1..2
+ok 23 - avisos de cambio de estado
+  ---
+  duration_ms: 2.285231
+  type: 'suite'
+  ...
+# Subtest: flujo completo de un traspaso
+    # Subtest: el empleado no puede cambiar estados
+    ok 1 - el empleado no puede cambiar estados
+      ---
+      duration_ms: 771.904436
+      type: 'test'
+      ...
+    # Subtest: un gerente de otra sucursal ni siquiera lo ve
+    ok 2 - un gerente de otra sucursal ni siquiera lo ve
+      ---
+      duration_ms: 20.032914
+      type: 'test'
+      ...
+    # Subtest: un traspaso que no existe da 404
+    ok 3 - un traspaso que no existe da 404
+      ---
+      duration_ms: 29.413353
+      type: 'test'
+      ...
+    # Subtest: el gerente de origen aprueba, queda registrado quien aprobo y se avisa al solicitante
+    ok 4 - el gerente de origen aprueba, queda registrado quien aprobo y se avisa al solicitante
+      ---
+      duration_ms: 90.640514
+      type: 'test'
+      ...
+    # Subtest: no se puede saltar a RECIBIDO desde APROBADO
+    ok 5 - no se puede saltar a RECIBIDO desde APROBADO
+      ---
+      duration_ms: 47.271668
+      type: 'test'
+      ...
+    # Subtest: solo el origen marca EN_CAMINO (el destino no)
+    ok 6 - solo el origen marca EN_CAMINO (el destino no)
+      ---
+      duration_ms: 97.473912
+      type: 'test'
+      ...
+    # Subtest: solo el destino marca RECIBIDO (el origen no)
+    ok 7 - solo el destino marca RECIBIDO (el origen no)
+      ---
+      duration_ms: 20.8012
+      type: 'test'
+      ...
+    # Subtest: al recibir resta en el origen, suma en el destino (creando la fila) y audita
+    ok 8 - al recibir resta en el origen, suma en el destino (creando la fila) y audita
+      ---
+      duration_ms: 170.08489
+      type: 'test'
+      ...
+    # Subtest: avisa al solicitante en cada paso
+    ok 9 - avisa al solicitante en cada paso
+      ---
+      duration_ms: 33.41239
+      type: 'test'
+      ...
+    # Subtest: un traspaso recibido ya no cambia
+    ok 10 - un traspaso recibido ya no cambia
+      ---
+      duration_ms: 102.241757
+      type: 'test'
+      ...
+    # Subtest: una segunda recepcion suma a la fila existente del destino
+    ok 11 - una segunda recepcion suma a la fila existente del destino
+      ---
+      duration_ms: 250.532541
+      type: 'test'
+      ...
+    1..11
+ok 24 - flujo completo de un traspaso
+  ---
+  duration_ms: 1992.38066
+  type: 'suite'
+  ...
+# Subtest: rechazo y casos limite
+    # Subtest: rechazar no mueve stock, guarda quien rechazo y avisa
+    ok 1 - rechazar no mueve stock, guarda quien rechazo y avisa
+      ---
+      duration_ms: 179.196341
+      type: 'test'
+      ...
+    # Subtest: el solicitante gerente no aprueba su propia solicitud
+    ok 2 - el solicitante gerente no aprueba su propia solicitud
+      ---
+      duration_ms: 155.453102
+      type: 'test'
+      ...
+    # Subtest: si el origen se quedo sin piezas, recibir falla completo y no cambia nada
+    ok 3 - si el origen se quedo sin piezas, recibir falla completo y no cambia nada
+      ---
+      duration_ms: 210.534165
+      type: 'test'
+      ...
+    # Subtest: dos recepciones simultaneas solo mueven el stock una vez
+    ok 4 - dos recepciones simultaneas solo mueven el stock una vez
+      ---
+      duration_ms: 272.255844
+      type: 'test'
+      ...
+    1..4
+ok 25 - rechazo y casos limite
+  ---
+  duration_ms: 819.439344
+  type: 'suite'
+  ...
+# Subtest: crear traspaso
+    # Subtest: el empleado solicita y nace SOLICITADO hacia su propia sucursal
+    ok 1 - el empleado solicita y nace SOLICITADO hacia su propia sucursal
+      ---
+      duration_ms: 499.057674
+      type: 'test'
+      ...
+    # Subtest: no mueve el stock al solicitar
+    ok 2 - no mueve el stock al solicitar
+      ---
+      duration_ms: 29.820372
+      type: 'test'
+      ...
+    # Subtest: avisa a los gerentes de la sucursal de origen
+    ok 3 - avisa a los gerentes de la sucursal de origen
+      ---
+      duration_ms: 29.584547
+      type: 'test'
+      ...
+    # Subtest: rechaza pedir a la misma sucursal
+    ok 4 - rechaza pedir a la misma sucursal
+      ---
+      duration_ms: 5.728725
+      type: 'test'
+      ...
+    # Subtest: rechaza si el origen no tiene piezas suficientes y no crea nada
+    ok 5 - rechaza si el origen no tiene piezas suficientes y no crea nada
+      ---
+      duration_ms: 57.30427
+      type: 'test'
+      ...
+    # Subtest: rechaza un detalle con renglones repetidos
+    ok 6 - rechaza un detalle con renglones repetidos
+      ---
+      duration_ms: 1.622495
+      type: 'test'
+      ...
+    # Subtest: rechaza una prenda que no existe
+    ok 7 - rechaza una prenda que no existe
+      ---
+      duration_ms: 45.125772
+      type: 'test'
+      ...
+    # Subtest: el empleado no puede pedir para otra sucursal
+    ok 8 - el empleado no puede pedir para otra sucursal
+      ---
+      duration_ms: 13.436874
+      type: 'test'
+      ...
+    # Subtest: el administrador debe indicar la sucursal destino
+    ok 9 - el administrador debe indicar la sucursal destino
+      ---
+      duration_ms: 91.572026
+      type: 'test'
+      ...
+    1..9
+ok 26 - crear traspaso
+  ---
+  duration_ms: 1085.768356
+  type: 'suite'
+  ...
+# Subtest: listar y consultar traspasos
+    # Subtest: el empleado ve solo lo que solicito
+    ok 1 - el empleado ve solo lo que solicito
+      ---
+      duration_ms: 40.777047
+      type: 'test'
+      ...
+    # Subtest: el gerente ve los de su sucursal (origen o destino) y no los ajenos
+    ok 2 - el gerente ve los de su sucursal (origen o destino) y no los ajenos
+      ---
+      duration_ms: 52.019692
+      type: 'test'
+      ...
+    # Subtest: el administrador ve todos
+    ok 3 - el administrador ve todos
+      ---
+      duration_ms: 10.147815
+      type: 'test'
+      ...
+    # Subtest: filtra por estado
+    ok 4 - filtra por estado
+      ---
+      duration_ms: 45.366917
+      type: 'test'
+      ...
+    # Subtest: obtener respeta la visibilidad
+    ok 5 - obtener respeta la visibilidad
+      ---
+      duration_ms: 54.15254
+      type: 'test'
+      ...
+    1..5
+ok 27 - listar y consultar traspasos
+  ---
+  duration_ms: 204.413973
+  type: 'suite'
+  ...
+1..27
+# tests 120
+# suites 27
+# pass 120
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 65952.85523

@@ -1,0 +1,287 @@
+Resolving dependencies...
+Downloading packages...
+  code_assets 1.2.1 (2.2.0 available)
+  cupertino_icons 1.0.9 (2.0.0 available)
+  hooks 2.0.2 (2.2.0 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  meta 1.18.3 (1.19.0 available)
+  objective_c 9.5.0 (9.6.4 available)
+  petitparser 7.0.2 (7.2.0 available)
+  record_use 0.6.0 (1.1.1 available)
+  test_api 0.7.12 (0.7.15 available)
+  vector_math 2.4.0 (2.4.4 available)
+  xml 7.0.1 (7.1.0 available)
+Got dependencies!
+11 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+00:00 +0: loading C:/ModaDeLiz/.worktrees/verificar/mobile/test/app_test.dart
+00:00 +0: C:/ModaDeLiz/.worktrees/verificar/mobile/test/app_test.dart: muestra el inicio de sesión con el nombre CheckLizz
+00:12 +1: C:/ModaDeLiz/.worktrees/verificar/mobile/test/app_test.dart: con campos vacíos indica qué falta y no entra
+00:14 +2: C:/ModaDeLiz/.worktrees/verificar/mobile/test/app_test.dart: con credenciales válidas llega a la pantalla principal
+00:16 +3: C:/ModaDeLiz/.worktrees/verificar/mobile/test/app_test.dart: desde la pantalla principal se busca y se abre la ficha
+00:20 +4: C:/ModaDeLiz/.worktrees/verificar/mobile/test/app_test.dart: vende piezas de la sucursal propia y la ficha muestra la existencia nueva
+00:24 +5: C:/ModaDeLiz/.worktrees/verificar/mobile/test/app_test.dart: pedir más piezas de las que hay muestra la existencia actual
+00:26 +6: C:/ModaDeLiz/.worktrees/verificar/mobile/test/app_test.dart: sin escribir una cantidad no se puede continuar
+00:28 +7: C:/ModaDeLiz/.worktrees/verificar/mobile/test/app_test.dart: Escáner antes de pedir la cámara explica para qué se usa
+00:29 +8: C:/ModaDeLiz/.worktrees/verificar/mobile/test/app_test.dart: Escáner al leer una etiqueta registrada abre la ficha y al volver sigue escaneando
+00:30 +9: C:/ModaDeLiz/.worktrees/verificar/mobile/test/app_test.dart: Escáner un código desconocido avisa y permite escanear otra vez
+00:32 +10: C:/ModaDeLiz/.worktrees/verificar/mobile/test/app_test.dart: Escáner con el permiso negado ofrece buscar el código a mano
+00:33 +11: C:/ModaDeLiz/.worktrees/verificar/mobile/test/app_test.dart: Escáner la búsqueda manual con el código vacío pide escribirlo
+00:34 +12: C:/ModaDeLiz/.worktrees/verificar/mobile/test/app_test.dart: una búsqueda sin resultados muestra un mensaje claro
+00:35 +13: C:/ModaDeLiz/.worktrees/verificar/mobile/test/app_test.dart: un 403 en una pantalla del catálogo avisa sin cerrar la sesión
+00:36 +14: C:/ModaDeLiz/.worktrees/verificar/mobile/test/app_test.dart: al cerrar sesión se cierran las pantallas abiertas
+00:38 +15: C:/ModaDeLiz/.worktrees/verificar/mobile/test/app_test.dart: con contraseña incorrecta muestra el mensaje genérico
+00:41 +16: loading C:/ModaDeLiz/.worktrees/verificar/mobile/test/core/auth_interceptor_test.dart
+00:48 +16: C:/ModaDeLiz/.worktrees/verificar/mobile/test/core/auth_interceptor_test.dart: agrega el encabezado Authorization cuando hay token
+00:48 +17: C:/ModaDeLiz/.worktrees/verificar/mobile/test/core/auth_interceptor_test.dart: no agrega encabezado cuando no hay token
+00:49 +18: C:/ModaDeLiz/.worktrees/verificar/mobile/test/core/auth_interceptor_test.dart: notifica el 401 de una petición autenticada
+00:49 +19: C:/ModaDeLiz/.worktrees/verificar/mobile/test/core/auth_interceptor_test.dart: no trata como sesión vencida el 401 del inicio de sesión sin token
+00:49 +20: C:/ModaDeLiz/.worktrees/verificar/mobile/test/core/auth_interceptor_test.dart: notifica el 403 sin tratarlo como sesión vencida
+00:49 +21: C:/ModaDeLiz/.worktrees/verificar/mobile/test/core/auth_interceptor_test.dart: no sobrescribe un encabezado Authorization que la petición ya trae
+00:49 +22: C:/ModaDeLiz/.worktrees/verificar/mobile/test/core/auth_interceptor_test.dart: postForm envía los datos como formulario
+00:49 +23: C:/ModaDeLiz/.worktrees/verificar/mobile/test/core/auth_interceptor_test.dart: getList devuelve una lista
+00:49 +24: C:/ModaDeLiz/.worktrees/verificar/mobile/test/core/auth_interceptor_test.dart: conserva el código y la descripción del error del cuerpo
+00:50 +25: C:/ModaDeLiz/.worktrees/verificar/mobile/test/core/auth_interceptor_test.dart: traduce un 500 a error de servidor
+00:50 +26: C:/ModaDeLiz/.worktrees/verificar/mobile/test/core/auth_interceptor_test.dart: Renovación de la sesión ante un 401 renueva y repite la petición una sola vez
+00:50 +27: C:/ModaDeLiz/.worktrees/verificar/mobile/test/core/auth_interceptor_test.dart: Renovación de la sesión ante un 401 varias peticiones a la vez comparten una sola renovación
+00:50 +28: C:/ModaDeLiz/.worktrees/verificar/mobile/test/core/auth_interceptor_test.dart: Renovación de la sesión ante un 401 un descuento de venta interrumpido se envía una sola vez con éxito
+00:50 +29: C:/ModaDeLiz/.worktrees/verificar/mobile/test/core/auth_interceptor_test.dart: Renovación de la sesión ante un 401 si no se puede renovar, avisa que la sesión no es válida
+00:51 +30: C:/ModaDeLiz/.worktrees/verificar/mobile/test/core/auth_interceptor_test.dart: Renovación de la sesión ante un 401 si la repetición vuelve a recibir 401, no renueva otra vez
+00:51 +31: C:/ModaDeLiz/.worktrees/verificar/mobile/test/core/auth_interceptor_test.dart: Renovación de la sesión ante un 401 un fallo de conexión al renovar no cierra la sesión
+00:51 +32: C:/ModaDeLiz/.worktrees/verificar/mobile/test/core/auth_interceptor_test.dart: Renovación de la sesión ante un 401 tras renovar, las peticiones siguientes salen con el token nuevo sin renovar
+00:51 +33: C:/ModaDeLiz/.worktrees/verificar/mobile/test/core/auth_interceptor_test.dart: Renovación de la sesión ante un 401 no renueva cuando la petición lleva su propio token (inicio de sesión)
+00:51 +34: C:/ModaDeLiz/.worktrees/verificar/mobile/test/core/auth_interceptor_test.dart: Renovación de la sesión ante un 401 el 403 no renueva ni cierra la sesión
+00:51 +35: loading C:/ModaDeLiz/.worktrees/verificar/mobile/test/core/service_locator_test.dart
+00:55 +35: C:/ModaDeLiz/.worktrees/verificar/mobile/test/core/service_locator_test.dart: con USE_MOCK activo usa el repositorio simulado
+00:56 +36: C:/ModaDeLiz/.worktrees/verificar/mobile/test/core/service_locator_test.dart: con USE_MOCK desactivado usa el repositorio real
+00:56 +37: C:/ModaDeLiz/.worktrees/verificar/mobile/test/core/service_locator_test.dart: el ViewModel de sesión funciona igual con cualquiera de los dos
+00:56 +38: C:/ModaDeLiz/.worktrees/verificar/mobile/test/core/service_locator_test.dart: con USE_MOCK activo, el catálogo, las ventas y las sucursales son simulados
+00:56 +39: C:/ModaDeLiz/.worktrees/verificar/mobile/test/core/service_locator_test.dart: con USE_MOCK desactivado, el catálogo, las ventas y las sucursales son reales
+00:56 +40: C:/ModaDeLiz/.worktrees/verificar/mobile/test/core/service_locator_test.dart: una venta simulada se ve después en la ficha
+00:57 +41: C:/ModaDeLiz/.worktrees/verificar/mobile/test/core/service_locator_test.dart: el ViewModel de sesión es único: siempre la misma instancia
+00:58 +42: loading C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/api_auth_repository_test.dart
+01:01 +42: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/api_auth_repository_test.dart: Inicio de sesión con Keycloak y la API un empleado entra con su nombre, rol y el nombre de su sucursal
+01:02 +43: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/api_auth_repository_test.dart: Inicio de sesión con Keycloak y la API guarda la sesión de un empleado
+01:02 +44: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/api_auth_repository_test.dart: Inicio de sesión con Keycloak y la API usa el token recién emitido para pedir el perfil y las sucursales
+01:02 +45: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/api_auth_repository_test.dart: Inicio de sesión con Keycloak y la API un gerente entra con "Gerente de tienda" y su sucursal
+01:02 +46: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/api_auth_repository_test.dart: Inicio de sesión con Keycloak y la API un administrador no necesita sucursal ni se guarda su sesión
+01:02 +47: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/api_auth_repository_test.dart: Inicio de sesión con Keycloak y la API rechaza a un empleado cuya sucursal no aparece en la lista
+01:02 +48: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/api_auth_repository_test.dart: Inicio de sesión con Keycloak y la API rechaza a un empleado sin sucursal asignada
+01:02 +49: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/api_auth_repository_test.dart: Inicio de sesión con Keycloak y la API rechaza un rol desconocido
+01:02 +50: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/api_auth_repository_test.dart: Errores al pedir el token un 401 de Keycloak se muestra como credenciales incorrectas
+01:02 +51: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/api_auth_repository_test.dart: Errores al pedir el token "Account disabled" de Keycloak se muestra como cuenta desactivada
+01:02 +52: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/api_auth_repository_test.dart: Errores al pedir el token otro rechazo con 400 no revela detalles: credenciales incorrectas
+01:02 +53: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/api_auth_repository_test.dart: Errores al pedir el token un fallo de conexión se convierte en error de red
+01:02 +54: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/api_auth_repository_test.dart: Errores al pedir el token un error 5xx se convierte en error del servicio
+01:02 +55: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/api_auth_repository_test.dart: Errores al pedir el perfil y las sucursales un 401 de la API con un token recién emitido es un fallo del servicio
+01:02 +56: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/api_auth_repository_test.dart: Errores al pedir el perfil y las sucursales un 403 de la API significa que la cuenta no puede usar la app
+01:02 +57: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/api_auth_repository_test.dart: Errores al pedir el perfil y las sucursales un usuario inactivo en la API se muestra como cuenta desactivada
+01:02 +58: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/api_auth_repository_test.dart: Errores al pedir el perfil y las sucursales un fallo de conexión al pedir las sucursales es error de red
+01:02 +59: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/api_auth_repository_test.dart: Renovación de la sesión el inicio de sesión guarda el token de renovación y su vigencia
+01:02 +60: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/api_auth_repository_test.dart: Renovación de la sesión renueva y guarda la sesión nueva conservando al usuario
+01:02 +61: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/api_auth_repository_test.dart: Renovación de la sesión conserva el token de renovación anterior si Keycloak no envía uno nuevo
+01:02 +62: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/api_auth_repository_test.dart: Renovación de la sesión devuelve null si no hay sesión guardada
+01:02 +63: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/api_auth_repository_test.dart: Renovación de la sesión devuelve null si Keycloak no entregó token de renovación
+01:02 +64: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/api_auth_repository_test.dart: Renovación de la sesión devuelve null si el token de renovación ya venció
+01:02 +65: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/api_auth_repository_test.dart: Renovación de la sesión devuelve null si Keycloak rechaza la renovación (invalid_grant)
+01:02 +66: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/api_auth_repository_test.dart: Renovación de la sesión un fallo de conexión no descarta la sesión guardada
+01:02 +67: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/api_auth_repository_test.dart: Renovación de la sesión un administrador no conserva sesión, así que no hay nada que renovar
+01:02 +68: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/api_auth_repository_test.dart: DTOs del contrato el token de Keycloak exige access_token y expires_in
+01:03 +69: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/api_auth_repository_test.dart: DTOs del contrato el perfil de /me exige id, nombre y rol
+01:03 +70: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/api_auth_repository_test.dart: DTOs del contrato la sucursal usa los campos id y nombre
+01:03 +71: loading C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/catalog_service_test.dart
+01:05 +71: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/catalog_service_test.dart: CatalogService la búsqueda envía solo los filtros con valor
+01:06 +72: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/catalog_service_test.dart: CatalogService una búsqueda sin filtros no envía parámetros
+01:06 +73: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/catalog_service_test.dart: CatalogService la búsqueda ignora elementos que no son prendas
+01:06 +74: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/catalog_service_test.dart: CatalogService la ficha por identificador usa GET /prendas/{id}
+01:06 +75: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/catalog_service_test.dart: CatalogService el código de barras se codifica en la ruta
+01:06 +76: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/catalog_service_test.dart: CatalogService la venta envía solo el inventario y la cantidad, nunca la sucursal
+01:06 +77: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/catalog_service_test.dart: CatalogService las peticiones llevan el token del usuario
+01:06 +78: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/catalog_service_test.dart: ApiPrendaRepository: errores 404 es "prenda no encontrada"
+01:06 +79: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/catalog_service_test.dart: ApiPrendaRepository: errores sin conexión es error de red
+01:06 +80: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/catalog_service_test.dart: ApiPrendaRepository: errores un 500 es error del servicio y no revela detalles
+01:06 +81: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/catalog_service_test.dart: ApiPrendaRepository: errores una ficha mal formada es error del servicio
+01:06 +82: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/catalog_service_test.dart: ApiPrendaRepository: errores la búsqueda devuelve modelos con el umbral por defecto
+01:06 +83: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/catalog_service_test.dart: ApiPrendaRepository: fotos la búsqueda pide la foto subida al servidor de la API
+01:06 +84: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/catalog_service_test.dart: ApiPrendaRepository: fotos la ficha, por identificador y por código, también la completa
+01:06 +85: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/catalog_service_test.dart: ApiPrendaRepository: fotos un enlace externo se usa tal cual
+01:06 +86: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/catalog_service_test.dart: ApiPrendaRepository: fotos sin foto no se inventa una dirección
+01:06 +87: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/catalog_service_test.dart: ApiInventarioRepository: ventas 201 devuelve la existencia que informa la API
+01:06 +88: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/catalog_service_test.dart: ApiInventarioRepository: ventas 409 STOCK_INSUFICIENTE es existencia insuficiente
+01:06 +89: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/catalog_service_test.dart: ApiInventarioRepository: ventas 403 PROHIBIDO es falta de permiso
+01:06 +90: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/catalog_service_test.dart: ApiInventarioRepository: ventas 400 DATOS_INVALIDOS es dato inválido
+01:06 +91: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/catalog_service_test.dart: ApiInventarioRepository: ventas sin conexión la venta falla como error de red
+01:06 +92: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/catalog_service_test.dart: ApiBranchRepository convierte las sucursales del contrato
+01:06 +93: loading C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/mock_auth_repository_test.dart
+01:09 +93: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/mock_auth_repository_test.dart: inicia sesión como empleado con su sucursal
+01:09 +94: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/mock_auth_repository_test.dart: inicia sesión como gerente con su sucursal
+01:09 +95: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/mock_auth_repository_test.dart: no guarda la sesión de un administrador
+01:09 +96: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/mock_auth_repository_test.dart: rechaza una contraseña incorrecta con error genérico
+01:09 +97: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/mock_auth_repository_test.dart: rechaza un usuario inexistente igual que una contraseña incorrecta
+01:09 +98: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/mock_auth_repository_test.dart: rechaza una cuenta desactivada
+01:09 +99: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/mock_auth_repository_test.dart: restaura la sesión guardada mientras siga vigente
+01:09 +100: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/mock_auth_repository_test.dart: descarta la sesión guardada cuando venció
+01:09 +101: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/mock_auth_repository_test.dart: cerrar sesión borra el token guardado
+01:09 +102: loading C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/session_test.dart
+01:11 +102: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/session_test.dart: AppRole reconoce los tres códigos de rol de la API
+01:11 +103: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/session_test.dart: AppRole reconoce los nombres de rol de la API
+01:11 +104: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/session_test.dart: AppRole rechaza un rol desconocido
+01:11 +105: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/session_test.dart: AppRole solo el administrador no requiere sucursal
+01:11 +106: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/session_test.dart: AppRole muestra las etiquetas en español
+01:11 +107: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/session_test.dart: User crea un usuario válido desde JSON
+01:11 +108: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/session_test.dart: User exige sucursal para empleados y gerentes
+01:11 +109: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/session_test.dart: User permite al administrador no tener sucursal
+01:11 +110: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/session_test.dart: User rechaza un rol desconocido
+01:11 +111: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/session_test.dart: Session es válida mientras no llegue la expiración
+01:11 +112: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/session_test.dart: Session deja de ser válida al llegar la expiración
+01:11 +113: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/session_test.dart: Session se guarda y se recupera sin perder datos
+01:11 +114: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/session_test.dart: Session rechaza datos guardados dañados
+01:11 +115: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/session_test.dart: Session guarda y recupera el token de renovación y su vigencia
+01:11 +116: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/session_test.dart: Session lee una sesión guardada por el Sprint 1, sin token de renovación
+01:11 +117: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/session_test.dart: Session se puede renovar mientras el token de renovación esté vigente
+01:11 +118: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/session_test.dart: Session sin fecha de vigencia del token de renovación se asume vigente
+01:11 +119: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/session_test.dart: Session no se puede renovar sin token de renovación o con uno vacío
+01:11 +120: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/session_test.dart: Session withTokens conserva al usuario y el token de renovación anterior
+01:11 +121: loading C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/stock_item_test.dart
+01:13 +121: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/stock_item_test.dart: StockLevel cantidad cero es agotado
+01:13 +122: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/stock_item_test.dart: StockLevel hasta el umbral es existencia baja
+01:13 +123: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/stock_item_test.dart: StockLevel por encima del umbral hay existencia disponible
+01:13 +124: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/stock_item_test.dart: StockLevel respeta el umbral propio de cada prenda
+01:13 +125: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/stock_item_test.dart: StockLevel identifica si pertenece a la sucursal del usuario
+01:13 +126: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/stock_item_test.dart: SearchFilters recorta los espacios del texto, la talla y el color
+01:13 +127: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/stock_item_test.dart: SearchFilters un campo en blanco se considera vacío y no se envía
+01:13 +128: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/stock_item_test.dart: SearchFilters dos filtros iguales son iguales
+01:13 +129: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/stock_item_test.dart: SearchFilters limpiar los filtros conserva el texto
+01:13 +130: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/stock_item_test.dart: DTO de existencias y fichas convierte una existencia y usa el id de sucursal como texto
+01:13 +131: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/stock_item_test.dart: DTO de existencias y fichas una cantidad negativa nunca se muestra
+01:13 +132: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/stock_item_test.dart: DTO de existencias y fichas falla si falta un dato de la existencia
+01:13 +133: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/stock_item_test.dart: DTO de existencias y fichas la ficha suma las existencias y usa el umbral de la prenda
+01:13 +134: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/stock_item_test.dart: DTO de existencias y fichas sin umbral en la API se usa 2
+01:13 +135: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/stock_item_test.dart: DTO de existencias y fichas reemplaza una existencia tras una venta
+01:13 +136: C:/ModaDeLiz/.worktrees/verificar/mobile/test/data/stock_item_test.dart: DTO de existencias y fichas falla si la prenda no trae descripción
+01:13 +137: loading C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/auth/admin_notice_test.dart
+01:16 +137: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/auth/admin_notice_test.dart: Administrador ve el aviso hacia la web y no entra a la pantalla principal
+01:16 +138: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/auth/admin_notice_test.dart: Administrador no conserva sesión en el dispositivo
+01:16 +139: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/auth/admin_notice_test.dart: Administrador puede cerrar el aviso y volver al formulario
+01:16 +140: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/auth/admin_notice_test.dart: Administrador el botón vuelve a quedar habilitado tras el aviso
+01:16 +141: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/auth/admin_notice_test.dart: Empleado y gerente demo.vendedor no ve el aviso del administrador
+01:16 +142: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/auth/admin_notice_test.dart: Empleado y gerente demo.encargado no ve el aviso del administrador
+01:16 +143: loading C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/auth/login_view_model_test.dart
+01:18 +143: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/auth/login_view_model_test.dart: LoginViewModel inicia sesión con credenciales válidas y pasa a autenticado
+01:18 +144: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/auth/login_view_model_test.dart: LoginViewModel con credenciales incorrectas muestra el error genérico y no entra
+01:18 +145: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/auth/login_view_model_test.dart: LoginViewModel con usuario inexistente muestra el mismo error que con contraseña incorrecta
+01:18 +146: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/auth/login_view_model_test.dart: LoginViewModel con una cuenta desactivada muestra un mensaje propio y no entra
+01:18 +147: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/auth/login_view_model_test.dart: LoginViewModel con campos vacíos no llama al repositorio
+01:18 +148: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/auth/login_view_model_test.dart: LoginViewModel indica solo el campo que falta
+01:18 +149: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/auth/login_view_model_test.dart: LoginViewModel trata solo espacios como campo vacío
+01:18 +150: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/auth/login_view_model_test.dart: LoginViewModel ignora un segundo envío mientras el primero está en curso
+01:18 +151: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/auth/login_view_model_test.dart: LoginViewModel sin conexión avisa y no intenta el acceso
+01:18 +152: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/auth/login_view_model_test.dart: LoginViewModel un fallo de red durante el acceso muestra el aviso de conexión
+01:18 +153: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/auth/login_view_model_test.dart: LoginViewModel un servicio caído muestra un mensaje claro y permite reintentar
+01:18 +154: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/auth/login_view_model_test.dart: LoginViewModel una respuesta sin rol o sucursal no permite entrar
+01:18 +155: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/auth/login_view_model_test.dart: LoginViewModel limpia el error al volver a intentar con datos válidos
+01:18 +156: loading C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/auth/session_restore_test.dart
+01:20 +156: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/auth/session_restore_test.dart: Sesión persistente con sesión vigente entra directo sin pedir credenciales
+01:20 +157: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/auth/session_restore_test.dart: Sesión persistente sin sesión guardada pide iniciar sesión
+01:20 +158: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/auth/session_restore_test.dart: Sesión persistente con sesión vencida pide iniciar sesión y borra el token
+01:20 +159: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/auth/session_restore_test.dart: Respuestas 401 y 403 un 401 vuelve al inicio de sesión con aviso de sesión vencida
+01:20 +160: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/auth/session_restore_test.dart: Respuestas 401 y 403 el aviso de sesión vencida se quita al iniciar sesión de nuevo
+01:20 +161: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/auth/session_restore_test.dart: Respuestas 401 y 403 un 401 sin sesión abierta no muestra aviso
+01:20 +162: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/auth/session_restore_test.dart: Respuestas 401 y 403 un 403 avisa la falta de permisos sin cerrar la sesión
+01:20 +163: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/auth/session_restore_test.dart: Respuestas 401 y 403 los eventos de red se conectan con el estado de sesión
+01:20 +164: loading C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/auth/session_view_model_test.dart
+01:22 +164: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/auth/session_view_model_test.dart: Cierre de sesión borra el token guardado y pasa a no autenticado
+01:22 +165: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/auth/session_view_model_test.dart: Cierre de sesión limpia el estado del inicio de sesión
+01:22 +166: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/auth/session_view_model_test.dart: Cierre de sesión no deja datos del usuario en la pantalla principal
+01:22 +167: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/auth/session_view_model_test.dart: Cierre de sesión al reabrir la app tras cerrar sesión se pide iniciar sesión
+01:22 +168: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/auth/session_view_model_test.dart: Cierre de sesión no muestra aviso de sesión vencida al cerrar sesión por decisión propia
+01:22 +169: loading C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/busqueda/busqueda_view_model_test.dart
+01:24 +169: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/busqueda/busqueda_view_model_test.dart: Búsqueda al abrir muestra las prendas y carga las sucursales
+01:25 +170: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/busqueda/busqueda_view_model_test.dart: Búsqueda muestra "cargando" mientras espera la respuesta
+01:25 +171: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/busqueda/busqueda_view_model_test.dart: Búsqueda busca por parte del nombre, sin importar mayúsculas ni espacios
+01:25 +172: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/busqueda/busqueda_view_model_test.dart: Búsqueda combina los filtros de talla, color y sucursal
+01:25 +173: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/busqueda/busqueda_view_model_test.dart: Búsqueda con filtro de sucursal muestra la existencia de esa sucursal
+01:25 +174: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/busqueda/busqueda_view_model_test.dart: Búsqueda sin coincidencias muestra el estado vacío
+01:25 +175: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/busqueda/busqueda_view_model_test.dart: Búsqueda un fallo de red muestra un mensaje claro y permite reintentar
+01:25 +176: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/busqueda/busqueda_view_model_test.dart: Búsqueda un error del servicio no muestra detalles técnicos
+01:25 +177: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/busqueda/busqueda_view_model_test.dart: Búsqueda limpiar los filtros conserva el texto y vuelve a buscar
+01:25 +178: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/busqueda/busqueda_view_model_test.dart: Búsqueda una búsqueda lenta no pisa a una más reciente
+01:25 +179: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/busqueda/busqueda_view_model_test.dart: Búsqueda si falla la lista de sucursales, la búsqueda sigue funcionando
+01:25 +180: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/busqueda/busqueda_view_model_test.dart: Carga por bloques muestra 20 resultados y carga más al llegar al final
+01:25 +181: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/busqueda/busqueda_view_model_test.dart: Carga por bloques una búsqueda nueva vuelve al primer bloque
+01:25 +182: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/busqueda/busqueda_view_model_test.dart: Escritura con espera varias letras seguidas disparan una sola búsqueda
+01:25 +183: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/busqueda/busqueda_view_model_test.dart: al cerrar sesión se limpia el estado
+01:25 +184: loading C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/escaner/escaner_view_model_test.dart
+01:29 +184: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/escaner/escaner_view_model_test.dart: Permiso de cámara al abrir solo explica; no pide la cámara todavía
+01:30 +185: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/escaner/escaner_view_model_test.dart: Permiso de cámara al aceptar la explicación inicia la cámara
+01:30 +186: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/escaner/escaner_view_model_test.dart: Permiso de cámara si se niega el permiso ofrece la búsqueda manual
+01:30 +187: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/escaner/escaner_view_model_test.dart: Permiso de cámara si la cámara no está disponible también ofrece la búsqueda manual
+01:31 +188: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/escaner/escaner_view_model_test.dart: Permiso de cámara tras negar el permiso se puede intentar de nuevo
+01:31 +189: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/escaner/escaner_view_model_test.dart: Lectura de códigos un código registrado abre la ficha de esa prenda
+01:31 +190: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/escaner/escaner_view_model_test.dart: Lectura de códigos muestra "resolviendo" mientras consulta
+01:31 +191: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/escaner/escaner_view_model_test.dart: Lectura de códigos el mismo código mantenido frente a la cámara abre una sola ficha
+01:31 +192: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/escaner/escaner_view_model_test.dart: Lectura de códigos espacios alrededor del código no cambian el resultado
+01:31 +193: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/escaner/escaner_view_model_test.dart: Lectura de códigos un código vacío se ignora
+01:31 +194: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/escaner/escaner_view_model_test.dart: Lectura de códigos después de ver la ficha se puede escanear otra prenda
+01:31 +195: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/escaner/escaner_view_model_test.dart: Lectura de códigos el mismo código recién abierto no reabre la ficha al volver
+01:31 +196: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/escaner/escaner_view_model_test.dart: Código desconocido y errores un código desconocido avisa "prenda no encontrada"
+01:32 +197: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/escaner/escaner_view_model_test.dart: Código desconocido y errores tras el aviso se puede escanear otra vez sin salir del escáner
+01:32 +198: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/escaner/escaner_view_model_test.dart: Código desconocido y errores mientras muestra el aviso ignora nuevas lecturas
+01:32 +199: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/escaner/escaner_view_model_test.dart: Código desconocido y errores un fallo de red muestra un mensaje claro y permite reintentar
+01:32 +200: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/escaner/escaner_view_model_test.dart: Código desconocido y errores un error del servicio no muestra detalles técnicos
+01:32 +201: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/escaner/escaner_view_model_test.dart: Búsqueda manual por código encuentra una prenda aunque no haya cámara
+01:32 +202: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/escaner/escaner_view_model_test.dart: Búsqueda manual por código un código vacío pide escribirlo y no consulta
+01:32 +203: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/escaner/escaner_view_model_test.dart: Búsqueda manual por código un código desconocido avisa "prenda no encontrada"
+01:32 +204: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/escaner/escaner_view_model_test.dart: Linterna y cierre enciende y apaga la linterna
+01:32 +205: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/escaner/escaner_view_model_test.dart: Linterna y cierre al cerrar libera la cámara y deja de escuchar
+01:33 +206: loading C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/ficha_prenda/ficha_view_model_test.dart
+01:36 +206: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/ficha_prenda/ficha_view_model_test.dart: carga la ficha por identificador
+01:36 +207: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/ficha_prenda/ficha_view_model_test.dart: carga la ficha por código de barras
+01:36 +208: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/ficha_prenda/ficha_view_model_test.dart: un código desconocido deja el estado de error "no encontrada"
+01:36 +209: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/ficha_prenda/ficha_view_model_test.dart: un fallo de red muestra un mensaje claro y reintentar vuelve a cargar
+01:36 +210: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/ficha_prenda/ficha_view_model_test.dart: actualizar vuelve a pedir los datos de la misma prenda
+01:36 +211: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/ficha_prenda/ficha_view_model_test.dart: si falla al actualizar, conserva los datos que ya tenía y avisa
+01:36 +212: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/ficha_prenda/ficha_view_model_test.dart: Sucursal del usuario identifica las existencias de la sucursal del empleado
+01:36 +213: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/ficha_prenda/ficha_view_model_test.dart: Sucursal del usuario un gerente ve las de su propia sucursal
+01:36 +214: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/ficha_prenda/ficha_view_model_test.dart: Sucursal del usuario las existencias de otras sucursales no son vendibles
+01:36 +215: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/ficha_prenda/ficha_view_model_test.dart: Estado de la existencia distingue agotado, bajo y disponible con el umbral de la prenda
+01:36 +216: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/ficha_prenda/ficha_view_model_test.dart: Tras una venta reemplaza la existencia con el dato que devuelve la API
+01:36 +217: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/ficha_prenda/ficha_view_model_test.dart: al cerrar sesión se limpia el estado
+01:36 +218: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/ficha_prenda/ficha_view_model_test.dart: una respuesta lenta de otra ficha no pisa la actual
+01:36 +219: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/ficha_prenda/ficha_view_model_test.dart: sin sucursal asignada no hay existencias propias
+01:36 +220: loading C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/home/home_view_model_test.dart
+01:39 +220: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/home/home_view_model_test.dart: muestra nombre, rol y sucursal de un empleado
+01:39 +221: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/home/home_view_model_test.dart: muestra el rol y la sucursal de un gerente
+01:39 +222: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/home/home_view_model_test.dart: ofrece buscar, escanear y traspasos
+01:39 +223: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/home/home_view_model_test.dart: la búsqueda y el escáner están disponibles
+01:39 +224: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/home/home_view_model_test.dart: los traspasos aparecen como "próximamente" hasta el Sprint 3
+01:39 +225: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/home/home_view_model_test.dart: avisa a la vista cuando cambia la sesión
+01:39 +226: loading C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/venta/venta_view_model_test.dart
+01:41 +226: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/venta/venta_view_model_test.dart: Elección y validación de la cantidad empieza con la primera existencia que tiene piezas
+01:41 +227: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/venta/venta_view_model_test.dart: Elección y validación de la cantidad una existencia agotada no se puede elegir
+01:41 +228: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/venta/venta_view_model_test.dart: Elección y validación de la cantidad sin ninguna existencia con piezas no hay nada que vender
+01:41 +229: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/venta/venta_view_model_test.dart: Elección y validación de la cantidad la cantidad "" no se puede enviar
+01:41 +230: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/venta/venta_view_model_test.dart: Elección y validación de la cantidad la cantidad "   " no se puede enviar
+01:41 +231: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/venta/venta_view_model_test.dart: Elección y validación de la cantidad la cantidad "0" no se puede enviar
+01:41 +232: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/venta/venta_view_model_test.dart: Elección y validación de la cantidad la cantidad "-3" no se puede enviar
+01:41 +233: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/venta/venta_view_model_test.dart: Elección y validación de la cantidad la cantidad "1.5" no se puede enviar
+01:41 +234: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/venta/venta_view_model_test.dart: Elección y validación de la cantidad la cantidad "2,5" no se puede enviar
+01:41 +235: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/venta/venta_view_model_test.dart: Elección y validación de la cantidad la cantidad "abc" no se puede enviar
+01:41 +236: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/venta/venta_view_model_test.dart: Elección y validación de la cantidad un entero positivo es válido
+01:41 +237: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/venta/venta_view_model_test.dart: Elección y validación de la cantidad pedir más de lo que se ve avisa, pero la decisión es de la API
+01:41 +238: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/venta/venta_view_model_test.dart: Elección y validación de la cantidad cambiar de existencia revalida la cantidad
+01:41 +239: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/venta/venta_view_model_test.dart: Elección y validación de la cantidad solo se pueden elegir las existencias que se ofrecieron
+01:41 +240: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/venta/venta_view_model_test.dart: Confirmación y envío pide confirmar mostrando prenda, talla, color y cantidad
+01:41 +241: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/venta/venta_view_model_test.dart: Confirmación y envío se puede volver a editar desde la confirmación
+01:41 +242: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/venta/venta_view_model_test.dart: Confirmación y envío una venta aceptada muestra la existencia que devolvió la API
+01:41 +243: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/venta/venta_view_model_test.dart: Confirmación y envío envía solo el inventario y la cantidad, nunca la sucursal
+01:41 +244: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/venta/venta_view_model_test.dart: Confirmación y envío un doble toque genera una sola venta
+01:41 +245: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/venta/venta_view_model_test.dart: Confirmación y envío sin conexión avisa y no intenta la venta
+01:41 +246: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/venta/venta_view_model_test.dart: Confirmación y envío un error del servicio no muestra detalles técnicos y permite reintentar
+01:41 +247: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/venta/venta_view_model_test.dart: Confirmación y envío un 403 avisa que no tiene permiso
+01:41 +248: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/venta/venta_view_model_test.dart: Existencia insuficiente (409) muestra la existencia actual y no modifica nada
+01:41 +249: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/venta/venta_view_model_test.dart: Existencia insuficiente (409) si otra persona vendió mientras tanto, informa la existencia vigente
+01:41 +250: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/venta/venta_view_model_test.dart: Existencia insuficiente (409) si ya no quedan piezas lo dice con claridad
+01:41 +251: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/venta/venta_view_model_test.dart: Existencia insuficiente (409) tras el aviso se puede corregir la cantidad y vender
+01:41 +252: C:/ModaDeLiz/.worktrees/verificar/mobile/test/features/venta/venta_view_model_test.dart: al cerrar sesión se limpia el estado
+01:42 +253: All tests passed!

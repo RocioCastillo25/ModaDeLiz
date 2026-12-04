@@ -1,0 +1,83 @@
+Salidas del 3 de diciembre de 2026 sobre develop 24ad637 (API y web reconstruidas con Docker).
+Transcritas de la consola de la ejecución de ese día.
+
+=== carga.js, corrida 1
+permiso: empleado.huauchinango POST /prendas -> 403
+permiso: empleado.huauchinango PUT /inventario -> 403
+permiso: empleado.huauchinango POST /usuarios -> 403
+permiso: gerente.huauchinango POST /usuarios -> 403
+usuarios=30 peticiones=600 duracion=9.1s por_segundo=66
+ms p50=323 p95=952 p99=2899 max=3317
+errores: {}
+
+=== carga.js, corrida 2
+permiso: empleado.huauchinango POST /prendas -> 403
+permiso: empleado.huauchinango PUT /inventario -> 403
+permiso: empleado.huauchinango POST /usuarios -> 403
+permiso: gerente.huauchinango POST /usuarios -> 403
+usuarios=30 peticiones=600 duracion=7.4s por_segundo=81
+ms p50=316 p95=589 p99=1245 max=1575
+errores: {}
+
+=== humo.js
+200 /health -> status,db,time
+sin token: 401 /api/v1/prendas -> TOKEN_REQUERIDO
+
+== admin.lizz
+200 /api/v1/me -> id,nombre,rol,sucursalId,keycloakId
+200 /api/v1/sucursales -> 5 elementos
+200 /api/v1/usuarios -> 3 elementos
+200 /api/v1/prendas -> 4 elementos
+200 /api/v1/prendas?talla=m -> 3 elementos
+200 /api/v1/prendas?talla=M -> 3 elementos
+200 /api/v1/inventario -> 12 elementos
+200 /api/v1/traspasos -> 2 elementos
+200 /api/v1/notificaciones -> 0 elementos
+200 /api/v1/notificaciones/resumen -> no_leidas
+200 /api/v1/reportes/existencias -> 5 elementos
+200 /api/v1/reportes/existencias?formato=pdf -> 3032 bytes application/pdf inicia="%PDF"
+200 /api/v1/reportes/existencias?formato=xlsx -> 12117 bytes application/vnd.openxmlformats-officedocument.spreadsheetml.sheet inicia="PK"
+200 /api/v1/reportes/stock-bajo -> 6 elementos
+200 /api/v1/reportes/mas-vendidos -> 0 elementos
+
+== gerente.huauchinango
+200 /api/v1/me -> id,nombre,rol,sucursalId,keycloakId
+200 /api/v1/sucursales -> 5 elementos
+403 /api/v1/usuarios -> PROHIBIDO
+200 /api/v1/prendas -> 4 elementos
+200 /api/v1/prendas?talla=m -> 3 elementos
+200 /api/v1/prendas?talla=M -> 3 elementos
+200 /api/v1/inventario -> 5 elementos
+200 /api/v1/traspasos -> 2 elementos
+200 /api/v1/notificaciones -> 0 elementos
+200 /api/v1/notificaciones/resumen -> no_leidas
+200 /api/v1/reportes/existencias -> 1 elementos
+200 /api/v1/reportes/existencias?formato=pdf -> 2468 bytes application/pdf inicia="%PDF"
+200 /api/v1/reportes/existencias?formato=xlsx -> 8139 bytes application/vnd.openxmlformats-officedocument.spreadsheetml.sheet inicia="PK"
+200 /api/v1/reportes/stock-bajo -> 3 elementos
+403 /api/v1/reportes/mas-vendidos -> PROHIBIDO
+
+== empleado.huauchinango
+200 /api/v1/me -> id,nombre,rol,sucursalId,keycloakId
+200 /api/v1/sucursales -> 5 elementos
+403 /api/v1/usuarios -> PROHIBIDO
+200 /api/v1/prendas -> 4 elementos
+200 /api/v1/prendas?talla=m -> 3 elementos
+200 /api/v1/prendas?talla=M -> 3 elementos
+200 /api/v1/inventario -> 12 elementos
+200 /api/v1/traspasos -> 2 elementos
+200 /api/v1/notificaciones -> 5 elementos
+200 /api/v1/notificaciones/resumen -> no_leidas
+403 /api/v1/reportes/existencias -> PROHIBIDO
+403 /api/v1/reportes/existencias?formato=pdf -> PROHIBIDO
+403 /api/v1/reportes/existencias?formato=xlsx -> PROHIBIDO
+403 /api/v1/reportes/stock-bajo -> PROHIBIDO
+403 /api/v1/reportes/mas-vendidos -> PROHIBIDO
+
+web: 200
+
+=== respaldo (RNF-08)
+Archivo automático: /backups/checklizz-2026-12-02_22-00-01.sql.gz
+Restaurado en una base temporal. Filas de prendas | inventario_sucursal | traspasos | usuarios:
+checklizz:          4|12|2|3
+checklizz_restaura: 4|12|2|3

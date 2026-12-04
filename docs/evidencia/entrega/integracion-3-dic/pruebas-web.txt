@@ -1,0 +1,731 @@
+TAP version 13
+# Subtest: WEB-01 · Lista de prendas y existencias por sucursal
+    # Subtest: el catálogo muestra solo prendas activas con su existencia total
+    ok 1 - el catálogo muestra solo prendas activas con su existencia total
+      ---
+      duration_ms: 377.7206
+      ...
+    # Subtest: la búsqueda filtra por texto, talla y sucursal
+    ok 2 - la búsqueda filtra por texto, talla y sucursal
+      ---
+      duration_ms: 530.6769
+      ...
+    # Subtest: la ficha de una prenda trae la existencia de cada sucursal
+    ok 3 - la ficha de una prenda trae la existencia de cada sucursal
+      ---
+      duration_ms: 265.0921
+      ...
+    # Subtest: la administradora ve las 5 sucursales; el gerente solo la suya
+    ok 4 - la administradora ve las 5 sucursales; el gerente solo la suya
+      ---
+      duration_ms: 536.9222
+      ...
+    # Subtest: el filtro de stock bajo devuelve solo existencias en o por debajo del umbral
+    ok 5 - el filtro de stock bajo devuelve solo existencias en o por debajo del umbral
+      ---
+      duration_ms: 279.5452
+      ...
+    1..5
+ok 1 - WEB-01 · Lista de prendas y existencias por sucursal
+  ---
+  duration_ms: 1997.8139
+  type: 'suite'
+  ...
+# Subtest: Alta y edición de prendas (formulario web)
+    # Subtest: rechaza datos incompletos antes de llamar a la API
+    ok 1 - rechaza datos incompletos antes de llamar a la API
+      ---
+      duration_ms: 3.4924
+      ...
+    # Subtest: una prenda válida se da de alta y no se permite repetir el código de barras
+    ok 2 - una prenda válida se da de alta y no se permite repetir el código de barras
+      ---
+      duration_ms: 270.6065
+      ...
+    # Subtest: editar cambia los datos sin tocar el código de barras
+    ok 3 - editar cambia los datos sin tocar el código de barras
+      ---
+      duration_ms: 288.0815
+      ...
+    1..3
+ok 2 - Alta y edición de prendas (formulario web)
+  ---
+  duration_ms: 564.5562
+  type: 'suite'
+  ...
+# Subtest: WEB-02 · Carga inicial de inventario por filas
+    # Subtest: en modo sumar, la cantidad cargada se suma a la existencia actual
+    ok 1 - en modo sumar, la cantidad cargada se suma a la existencia actual
+      ---
+      duration_ms: 1375.2002
+      ...
+    # Subtest: en modo reemplazar, la cantidad queda fija (se admite 0)
+    ok 2 - en modo reemplazar, la cantidad queda fija (se admite 0)
+      ---
+      duration_ms: 869.6382
+      ...
+    # Subtest: valida cada fila y explica el problema
+    ok 3 - valida cada fila y explica el problema
+      ---
+      duration_ms: 9.8442
+      ...
+    # Subtest: el gerente solo puede cargar a su sucursal (en la página y en la API)
+    ok 4 - el gerente solo puede cargar a su sucursal (en la página y en la API)
+      ---
+      duration_ms: 1.5146
+      ...
+    # Subtest: una fila con un código inexistente se reporta y no detiene las demás
+    ok 5 - una fila con un código inexistente se reporta y no detiene las demás
+      ---
+      duration_ms: 965.8617
+      ...
+    1..5
+ok 3 - WEB-02 · Carga inicial de inventario por filas
+  ---
+  duration_ms: 3224.5965
+  type: 'suite'
+  ...
+# Subtest: WEB-02 · Carga inicial de inventario por CSV
+    # Subtest: lee un CSV con encabezado, sucursal por nombre y acentos
+    ok 1 - lee un CSV con encabezado, sucursal por nombre y acentos
+      ---
+      duration_ms: 5.9916
+      ...
+    # Subtest: acepta lo pegado desde Excel (tabuladores) y el punto y coma
+    ok 2 - acepta lo pegado desde Excel (tabuladores) y el punto y coma
+      ---
+      duration_ms: 2.2466
+      ...
+    # Subtest: respeta comillas y usa la sucursal por defecto si el archivo no la trae
+    ok 3 - respeta comillas y usa la sucursal por defecto si el archivo no la trae
+      ---
+      duration_ms: 0.9786
+      ...
+    # Subtest: una sucursal desconocida queda vacía y la validación la señala
+    ok 4 - una sucursal desconocida queda vacía y la validación la señala
+      ---
+      duration_ms: 0.9818
+      ...
+    # Subtest: la plantilla descargable se puede volver a leer sin errores
+    ok 5 - la plantilla descargable se puede volver a leer sin errores
+      ---
+      duration_ms: 1.571
+      ...
+    # Subtest: un CSV completo se guarda de principio a fin
+    ok 6 - un CSV completo se guarda de principio a fin
+      ---
+      duration_ms: 7342.8807
+      ...
+    1..6
+ok 4 - WEB-02 · Carga inicial de inventario por CSV
+  ---
+  duration_ms: 7359.6569
+  type: 'suite'
+  ...
+# Subtest: la búsqueda por talla ignora mayúsculas, igual que la API
+ok 5 - la búsqueda por talla ignora mayúsculas, igual que la API
+  ---
+  duration_ms: 1295.1168
+  ...
+# Subtest: Existencias · stock bajo y agotadas son filtros distintos
+    # Subtest: el resumen cuenta por separado las bajas (1 a umbral) y las agotadas (0)
+    ok 1 - el resumen cuenta por separado las bajas (1 a umbral) y las agotadas (0)
+      ---
+      duration_ms: 23.7215
+      ...
+    # Subtest: cada filtro muestra solo lo suyo
+    ok 2 - cada filtro muestra solo lo suyo
+      ---
+      duration_ms: 1.173
+      ...
+    # Subtest: la búsqueda revisa código, prenda, talla y color, y se combina con el estado
+    ok 3 - la búsqueda revisa código, prenda, talla y color, y se combina con el estado
+      ---
+      duration_ms: 1.487
+      ...
+    # Subtest: tocar una tarjeta pone su filtro; tocarla otra vez lo quita; tocar la otra cambia de filtro
+    ok 4 - tocar una tarjeta pone su filtro; tocarla otra vez lo quita; tocar la otra cambia de filtro
+      ---
+      duration_ms: 1.1137
+      ...
+    # Subtest: con los datos del modo demo, las cifras cuadran con los filtros
+    ok 5 - con los datos del modo demo, las cifras cuadran con los filtros
+      ---
+      duration_ms: 345.1332
+      ...
+    1..5
+ok 6 - Existencias · stock bajo y agotadas son filtros distintos
+  ---
+  duration_ms: 379.9556
+  type: 'suite'
+  ...
+# Subtest: Temporadas · acentos en pantalla
+    # Subtest: se muestran con acentos y se guardan como en la base
+    ok 1 - se muestran con acentos y se guardan como en la base
+      ---
+      duration_ms: 0.9821
+      ...
+    # Subtest: un valor desconocido se muestra tal cual y uno vacío como guion
+    ok 2 - un valor desconocido se muestra tal cual y uno vacío como guion
+      ---
+      duration_ms: 0.3777
+      ...
+    1..2
+ok 7 - Temporadas · acentos en pantalla
+  ---
+  duration_ms: 2.4629
+  type: 'suite'
+  ...
+# Subtest: Historial · cómo se muestra
+    # Subtest: el cambio lleva signo y el tipo un nombre legible
+    ok 1 - el cambio lleva signo y el tipo un nombre legible
+      ---
+      duration_ms: 21.8209
+      ...
+    # Subtest: el resumen separa entradas, salidas y piezas vendidas
+    ok 2 - el resumen separa entradas, salidas y piezas vendidas
+      ---
+      duration_ms: 3.1613
+      ...
+    1..2
+ok 8 - Historial · cómo se muestra
+  ---
+  duration_ms: 30.2254
+  type: 'suite'
+  ...
+# Subtest: Historial · repositorio simulado
+    # Subtest: el movimiento más reciente termina en la cantidad actual de cada existencia
+    ok 1 - el movimiento más reciente termina en la cantidad actual de cada existencia
+      ---
+      duration_ms: 3646.7162
+      ...
+    # Subtest: viene del más reciente al más antiguo y sin datos internos
+    ok 2 - viene del más reciente al más antiguo y sin datos internos
+      ---
+      duration_ms: 290.1006
+      ...
+    # Subtest: un ajuste de la carga de inventario queda registrado con quién lo hizo
+    ok 3 - un ajuste de la carga de inventario queda registrado con quién lo hizo
+      ---
+      duration_ms: 911.2419
+      ...
+    # Subtest: un empleado no puede ver el historial
+    ok 4 - un empleado no puede ver el historial
+      ---
+      duration_ms: 6.0529
+      ...
+    1..4
+ok 9 - Historial · repositorio simulado
+  ---
+  duration_ms: 4855.2401
+  type: 'suite'
+  ...
+# Subtest: Inicio · saludo
+    # Subtest: cambia según la hora
+    ok 1 - cambia según la hora
+      ---
+      duration_ms: 4.6288
+      ...
+    # Subtest: usa el primer nombre
+    ok 2 - usa el primer nombre
+      ---
+      duration_ms: 0.8619
+      ...
+    1..2
+ok 10 - Inicio · saludo
+  ---
+  duration_ms: 10.2246
+  type: 'suite'
+  ...
+# Subtest: Inicio · resumen
+    # Subtest: los traspasos por atender van del más antiguo al más nuevo; los cerrados no cuentan
+    ok 1 - los traspasos por atender van del más antiguo al más nuevo; los cerrados no cuentan
+      ---
+      duration_ms: 55.2002
+      ...
+    # Subtest: dice qué acción espera cada traspaso
+    ok 2 - dice qué acción espera cada traspaso
+      ---
+      duration_ms: 3.2776
+      ...
+    # Subtest: las agotadas van primero en la lista corta
+    ok 3 - las agotadas van primero en la lista corta
+      ---
+      duration_ms: 1.1246
+      ...
+    # Subtest: con el modo demo, el gerente solo ve lo de su sucursal
+    ok 4 - con el modo demo, el gerente solo ve lo de su sucursal
+      ---
+      duration_ms: 631.5768
+      ...
+    1..4
+ok 11 - Inicio · resumen
+  ---
+  duration_ms: 692.8062
+  type: 'suite'
+  ...
+# Subtest: la administradora ve inicio, inventario, traspasos, reportes y usuarios
+ok 12 - la administradora ve inicio, inventario, traspasos, reportes y usuarios
+  ---
+  duration_ms: 7.1588
+  ...
+# Subtest: el gerente ve inicio, inventario, traspasos y reportes, pero no usuarios
+ok 13 - el gerente ve inicio, inventario, traspasos y reportes, pero no usuarios
+  ---
+  duration_ms: 0.6248
+  ...
+# Subtest: el menú se agrupa por secciones en orden
+ok 14 - el menú se agrupa por secciones en orden
+  ---
+  duration_ms: 3.9099
+  ...
+# Subtest: un empleado no ve ningún enlace de la web
+ok 15 - un empleado no ve ningún enlace de la web
+  ---
+  duration_ms: 1.3402
+  ...
+# Subtest: un rol desconocido no ve ningún enlace
+ok 16 - un rol desconocido no ve ningún enlace
+  ---
+  duration_ms: 0.7965
+  ...
+# Subtest: Avisos · cómo se muestran
+    # Subtest: cada tipo tiene etiqueta y tono; uno desconocido no rompe la lista
+    ok 1 - cada tipo tiene etiqueta y tono; uno desconocido no rompe la lista
+      ---
+      duration_ms: 6.7701
+      ...
+    # Subtest: el aviso lleva a su traspaso; sin traspaso no lleva a ningún lado
+    ok 2 - el aviso lleva a su traspaso; sin traspaso no lleva a ningún lado
+      ---
+      duration_ms: 0.6823
+      ...
+    # Subtest: la hora se muestra relativa y, pasada una semana, como fecha
+    ok 3 - la hora se muestra relativa y, pasada una semana, como fecha
+      ---
+      duration_ms: 4.3488
+      ...
+    # Subtest: el contador se corta en 99+
+    ok 4 - el contador se corta en 99+
+      ---
+      duration_ms: 1.0192
+      ...
+    1..4
+ok 17 - Avisos · cómo se muestran
+  ---
+  duration_ms: 18.8703
+  type: 'suite'
+  ...
+# Subtest: Avisos · repositorio simulado
+    # Subtest: cada persona ve solo sus avisos, del más reciente al más antiguo
+    ok 1 - cada persona ve solo sus avisos, del más reciente al más antiguo
+      ---
+      duration_ms: 542.7521
+      ...
+    # Subtest: el filtro "solo sin leer" y el límite funcionan
+    ok 2 - el filtro "solo sin leer" y el límite funcionan
+      ---
+      duration_ms: 532.9677
+      ...
+    # Subtest: marcar uno baja el contador; un aviso ajeno responde 404
+    ok 3 - marcar uno baja el contador; un aviso ajeno responde 404
+      ---
+      duration_ms: 1492.2579
+      ...
+    # Subtest: marcar todas deja el contador en cero y solo toca los avisos propios
+    ok 4 - marcar todas deja el contador en cero y solo toca los avisos propios
+      ---
+      duration_ms: 1071.6601
+      ...
+    1..4
+ok 18 - Avisos · repositorio simulado
+  ---
+  duration_ms: 3642.1783
+  type: 'suite'
+  ...
+# Subtest: Qué reportes ve cada rol
+    # Subtest: la administradora ve los tres, incluido lo más vendido
+    ok 1 - la administradora ve los tres, incluido lo más vendido
+      ---
+      duration_ms: 10.7708
+      ...
+    # Subtest: el gerente no ve lo más vendido: es información de toda la cadena
+    ok 2 - el gerente no ve lo más vendido: es información de toda la cadena
+      ---
+      duration_ms: 0.7853
+      ...
+    # Subtest: el empleado y un rol desconocido no ven reportes
+    ok 3 - el empleado y un rol desconocido no ven reportes
+      ---
+      duration_ms: 0.5996
+      ...
+    1..3
+ok 19 - Qué reportes ve cada rol
+  ---
+  duration_ms: 17.5362
+  type: 'suite'
+  ...
+# Subtest: Periodo del reporte de más vendidos
+    # Subtest: acepta el periodo vacío, solo desde, solo hasta o un solo día
+    ok 1 - acepta el periodo vacío, solo desde, solo hasta o un solo día
+      ---
+      duration_ms: 1.6507
+      ...
+    # Subtest: rechaza un "desde" posterior al "hasta"
+    ok 2 - rechaza un "desde" posterior al "hasta"
+      ---
+      duration_ms: 3.6841
+      ...
+    # Subtest: rechaza una fecha que no existe en el calendario
+    ok 3 - rechaza una fecha que no existe en el calendario
+      ---
+      duration_ms: 2.0351
+      ...
+    # Subtest: describe el periodo con palabras
+    ok 4 - describe el periodo con palabras
+      ---
+      duration_ms: 0.8762
+      ...
+    1..4
+ok 20 - Periodo del reporte de más vendidos
+  ---
+  duration_ms: 10.4579
+  type: 'suite'
+  ...
+# Subtest: Resumen de stock bajo
+    # Subtest: separa las agotadas de las que solo están bajas
+    ok 1 - separa las agotadas de las que solo están bajas
+      ---
+      duration_ms: 1.3447
+      ...
+    # Subtest: sin registros todo es cero
+    ok 2 - sin registros todo es cero
+      ---
+      duration_ms: 1.1087
+      ...
+    1..2
+ok 21 - Resumen de stock bajo
+  ---
+  duration_ms: 3.7539
+  type: 'suite'
+  ...
+# Subtest: Reportes en los datos simulados (modo demo)
+    # Subtest: existencias: la administradora ve las 5 sucursales y solo piezas con existencia
+    ok 1 - existencias: la administradora ve las 5 sucursales y solo piezas con existencia
+      ---
+      duration_ms: 375.5596
+      ...
+    # Subtest: existencias: una sucursal sin piezas aparece en cero, no desaparece
+    ok 2 - existencias: una sucursal sin piezas aparece en cero, no desaparece
+      ---
+      duration_ms: 319.9049
+      ...
+    # Subtest: existencias: el gerente solo obtiene su sucursal y no puede pedir otra
+    ok 3 - existencias: el gerente solo obtiene su sucursal y no puede pedir otra
+      ---
+      duration_ms: 581.5332
+      ...
+    # Subtest: el empleado no consulta ningún reporte
+    ok 4 - el empleado no consulta ningún reporte
+      ---
+      duration_ms: 2.0671
+      ...
+    # Subtest: stock bajo: incluye lo agotado y nada por encima del umbral
+    ok 5 - stock bajo: incluye lo agotado y nada por encima del umbral
+      ---
+      duration_ms: 279.2737
+      ...
+    # Subtest: stock bajo: el gerente solo ve su sucursal
+    ok 6 - stock bajo: el gerente solo ve su sucursal
+      ---
+      duration_ms: 276.5301
+      ...
+    # Subtest: más vendidos: solo la administradora
+    ok 7 - más vendidos: solo la administradora
+      ---
+      duration_ms: 4.0135
+      ...
+    # Subtest: más vendidos: ordena de mayor a menor y por defecto trae 10 como máximo
+    ok 8 - más vendidos: ordena de mayor a menor y por defecto trae 10 como máximo
+      ---
+      duration_ms: 271.1083
+      ...
+    # Subtest: más vendidos: respeta el límite y el filtro de sucursal
+    ok 9 - más vendidos: respeta el límite y el filtro de sucursal
+      ---
+      duration_ms: 551.0343
+      ...
+    # Subtest: más vendidos: el periodo recorta las ventas y uno vacío da una lista vacía
+    ok 10 - más vendidos: el periodo recorta las ventas y uno vacío da una lista vacía
+      ---
+      duration_ms: 788.2178
+      ...
+    # Subtest: más vendidos: un periodo al revés responde 400 con el motivo
+    ok 11 - más vendidos: un periodo al revés responde 400 con el motivo
+      ---
+      duration_ms: 1.8123
+      ...
+    # Subtest: un cambio de existencia se refleja en existencias y en stock bajo
+    ok 12 - un cambio de existencia se refleja en existencias y en stock bajo
+      ---
+      duration_ms: 804.2038
+      ...
+    # Subtest: descargar: entrega un archivo con nombre y contenido, y respeta los permisos
+    ok 13 - descargar: entrega un archivo con nombre y contenido, y respeta los permisos
+      ---
+      duration_ms: 6.9823
+      ...
+    1..13
+ok 22 - Reportes en los datos simulados (modo demo)
+  ---
+  duration_ms: 4267.2943
+  type: 'suite'
+  ...
+# Subtest: Cliente HTTP: descarga de archivos
+    # Subtest: pide el archivo con el token y devuelve el nombre que manda la API
+    ok 1 - pide el archivo con el token y devuelve el nombre que manda la API
+      ---
+      duration_ms: 3.5679
+      ...
+    # Subtest: si la API no manda nombre usa el último tramo de la ruta
+    ok 2 - si la API no manda nombre usa el último tramo de la ruta
+      ---
+      duration_ms: 5.2223
+      ...
+    # Subtest: un error de la API se convierte en ApiError con su estado
+    ok 3 - un error de la API se convierte en ApiError con su estado
+      ---
+      duration_ms: 2.0061
+      ...
+    1..3
+ok 23 - Cliente HTTP: descarga de archivos
+  ---
+  duration_ms: 11.8087
+  type: 'suite'
+  ...
+# Subtest: Acciones disponibles según el rol y la sucursal
+    # Subtest: el gerente de la sucursal de origen aprueba o rechaza una solicitud
+    ok 1 - el gerente de la sucursal de origen aprueba o rechaza una solicitud
+      ---
+      duration_ms: 26.642
+      ...
+    # Subtest: el gerente de la sucursal de destino también puede decidir
+    ok 2 - el gerente de la sucursal de destino también puede decidir
+      ---
+      duration_ms: 0.656
+      ...
+    # Subtest: un gerente ajeno al traspaso no ve ninguna acción
+    ok 3 - un gerente ajeno al traspaso no ve ninguna acción
+      ---
+      duration_ms: 1.052
+      ...
+    # Subtest: nadie aprueba ni rechaza su propia solicitud, ni siquiera la administradora
+    ok 4 - nadie aprueba ni rechaza su propia solicitud, ni siquiera la administradora
+      ---
+      duration_ms: 1.6523
+      ...
+    # Subtest: la administradora decide cualquier solicitud ajena
+    ok 5 - la administradora decide cualquier solicitud ajena
+      ---
+      duration_ms: 1.1559
+      ...
+    # Subtest: un traspaso aprobado lo envía la sucursal de origen, no la de destino
+    ok 6 - un traspaso aprobado lo envía la sucursal de origen, no la de destino
+      ---
+      duration_ms: 0.8036
+      ...
+    # Subtest: un traspaso en camino lo recibe la sucursal de destino, no la de origen
+    ok 7 - un traspaso en camino lo recibe la sucursal de destino, no la de origen
+      ---
+      duration_ms: 0.8574
+      ...
+    # Subtest: rechazado y recibido son finales: ya no hay acciones
+    ok 8 - rechazado y recibido son finales: ya no hay acciones
+      ---
+      duration_ms: 1.7117
+      ...
+    # Subtest: el empleado nunca cambia el estado
+    ok 9 - el empleado nunca cambia el estado
+      ---
+      duration_ms: 2.2066
+      ...
+    # Subtest: rechazar y recibir piden confirmación; aprobar y enviar no
+    ok 10 - rechazar y recibir piden confirmación; aprobar y enviar no
+      ---
+      duration_ms: 1.3734
+      ...
+    # Subtest: cada acción trae su texto en español
+    ok 11 - cada acción trae su texto en español
+      ---
+      duration_ms: 1.4395
+      ...
+    1..11
+ok 24 - Acciones disponibles según el rol y la sucursal
+  ---
+  duration_ms: 49.7023
+  type: 'suite'
+  ...
+# Subtest: Resumen del traspaso
+    # Subtest: suma las piezas de todas las prendas
+    ok 1 - suma las piezas de todas las prendas
+      ---
+      duration_ms: 0.7477
+      ...
+    # Subtest: dice quién sigue en cada etapa
+    ok 2 - dice quién sigue en cada etapa
+      ---
+      duration_ms: 2.2747
+      ...
+    # Subtest: todos los estados tienen texto
+    ok 3 - todos los estados tienen texto
+      ---
+      duration_ms: 1.558
+      ...
+    1..3
+ok 25 - Resumen del traspaso
+  ---
+  duration_ms: 5.2947
+  type: 'suite'
+  ...
+# Subtest: Traspasos en los datos simulados (modo demo)
+    # Subtest: la administradora ve todos y hay uno de cada estado para probar
+    ok 1 - la administradora ve todos y hay uno de cada estado para probar
+      ---
+      duration_ms: 333.1779
+      ...
+    # Subtest: el gerente solo ve los de su sucursal, como origen o como destino
+    ok 2 - el gerente solo ve los de su sucursal, como origen o como destino
+      ---
+      duration_ms: 526.4202
+      ...
+    # Subtest: se filtra por estado y salen primero los más recientes
+    ok 3 - se filtra por estado y salen primero los más recientes
+      ---
+      duration_ms: 523.3357
+      ...
+    # Subtest: un gerente no consulta el detalle de un traspaso ajeno
+    ok 4 - un gerente no consulta el detalle de un traspaso ajeno
+      ---
+      duration_ms: 271.4356
+      ...
+    # Subtest: el flujo completo aprueba, envía y recibe, y solo al recibir se mueve el stock
+    ok 5 - el flujo completo aprueba, envía y recibe, y solo al recibir se mueve el stock
+      ---
+      duration_ms: 2385.0327
+      ...
+    # Subtest: no se salta etapas ni cambia de estado sin permiso
+    ok 6 - no se salta etapas ni cambia de estado sin permiso
+      ---
+      duration_ms: 277.1894
+      ...
+    # Subtest: al recibir, si el origen ya no tiene las piezas, avisa y no cambia el estado
+    ok 7 - al recibir, si el origen ya no tiene las piezas, avisa y no cambia el estado
+      ---
+      duration_ms: 801.7069
+      ...
+    1..7
+ok 26 - Traspasos en los datos simulados (modo demo)
+  ---
+  duration_ms: 5120.8793
+  type: 'suite'
+  ...
+# Subtest: Cliente HTTP: cambio de estado con PATCH
+    # Subtest: envía PATCH con el cuerpo en JSON y el token
+    ok 1 - envía PATCH con el cuerpo en JSON y el token
+      ---
+      duration_ms: 205.1113
+      ...
+    1..1
+ok 27 - Cliente HTTP: cambio de estado con PATCH
+  ---
+  duration_ms: 205.7174
+  type: 'suite'
+  ...
+# Subtest: WEB-04 · Validación del formulario de usuarios
+    # Subtest: un alta completa no tiene errores
+    ok 1 - un alta completa no tiene errores
+      ---
+      duration_ms: 9.7628
+      ...
+    # Subtest: explica cada campo inválido
+    ok 2 - explica cada campo inválido
+      ---
+      duration_ms: 1.7828
+      ...
+    # Subtest: la administradora no necesita sucursal; gerente y empleado sí
+    ok 3 - la administradora no necesita sucursal; gerente y empleado sí
+      ---
+      duration_ms: 19.2093
+      ...
+    # Subtest: al editar no se piden usuario ni contraseña
+    ok 4 - al editar no se piden usuario ni contraseña
+      ---
+      duration_ms: 0.8188
+      ...
+    # Subtest: el cuerpo va limpio: correo en minúsculas y sucursal como número
+    ok 5 - el cuerpo va limpio: correo en minúsculas y sucursal como número
+      ---
+      duration_ms: 3.8182
+      ...
+    # Subtest: sugiere el usuario a partir del nombre, sin acentos ni espacios
+    ok 6 - sugiere el usuario a partir del nombre, sin acentos ni espacios
+      ---
+      duration_ms: 5.0709
+      ...
+    # Subtest: traduce los errores de la API a campos del formulario
+    ok 7 - traduce los errores de la API a campos del formulario
+      ---
+      duration_ms: 1.1141
+      ...
+    1..7
+ok 28 - WEB-04 · Validación del formulario de usuarios
+  ---
+  duration_ms: 46.9898
+  type: 'suite'
+  ...
+# Subtest: WEB-04 · Usuarios en el repositorio simulado
+    # Subtest: solo la administradora puede listar usuarios
+    ok 1 - solo la administradora puede listar usuarios
+      ---
+      duration_ms: 261.3193
+      ...
+    # Subtest: la lista no expone el usuario de Keycloak y se filtra por texto, rol, sucursal y estado
+    ok 2 - la lista no expone el usuario de Keycloak y se filtra por texto, rol, sucursal y estado
+      ---
+      duration_ms: 320.8272
+      ...
+    # Subtest: alta: crea la cuenta activa y no repite usuario ni correo
+    ok 3 - alta: crea la cuenta activa y no repite usuario ni correo
+      ---
+      duration_ms: 278.0926
+      ...
+    # Subtest: un gerente o empleado sin sucursal se rechaza
+    ok 4 - un gerente o empleado sin sucursal se rechaza
+      ---
+      duration_ms: 4.7112
+      ...
+    # Subtest: editar cambia rol y sucursal y conserva lo que no se envía
+    ok 5 - editar cambia rol y sucursal y conserva lo que no se envía
+      ---
+      duration_ms: 566.1693
+      ...
+    # Subtest: desactivar y volver a activar; nadie se desactiva a sí mismo
+    ok 6 - desactivar y volver a activar; nadie se desactiva a sí mismo
+      ---
+      duration_ms: 554.7335
+      ...
+    1..6
+ok 29 - WEB-04 · Usuarios en el repositorio simulado
+  ---
+  duration_ms: 1989.6558
+  type: 'suite'
+  ...
+1..29
+# tests 112
+# suites 23
+# pass 112
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 54158.87
