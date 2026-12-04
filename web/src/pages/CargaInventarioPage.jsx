@@ -125,35 +125,29 @@ export default function CargaInventarioPage() {
     <section>
       <div className="encabezado"><h1>Carga inicial de inventario</h1></div>
 
-      <div className="tarjeta instrucciones">
-        <p>Captura una fila por cada combinación de <strong>prenda, sucursal, talla y color</strong>.</p>
-        <fieldset className="modo" disabled={guardando}>
-          <legend>¿Qué hacer con la cantidad?</legend>
-          <label className="check">
-            <input type="radio" name="modo" checked={modo === MODOS.sumar} onChange={() => setModo(MODOS.sumar)} />
-            <span><strong>Sumar</strong> a lo que ya hay <span className="texto-secundario">(si había 6 y capturas 10, quedan 16)</span></span>
-          </label>
-          <label className="check">
-            <input type="radio" name="modo" checked={modo === MODOS.reemplazar} onChange={() => setModo(MODOS.reemplazar)} />
-            <span><strong>Reemplazar</strong> lo que hay <span className="texto-secundario">(para corregir un conteo: si había 6 y capturas 10, quedan 10)</span></span>
-          </label>
-        </fieldset>
-        <div className="opciones-carga">
-          <div>
-            <strong>¿Lo tienes en Excel?</strong>
-            <p className="texto-secundario">
-              Sube un CSV con las columnas <em>codigo, sucursal, talla, color, cantidad</em>, o copia esas columnas y pégalas en la primera celda de código.
-              {!esAdmin && ' Como gerente, solo puedes cargar a tu sucursal (si quitas la columna sucursal, se usa la tuya).'}
-            </p>
+      <div className="tarjeta barra-carga">
+        <div className="modo-carga">
+          <span className="etiqueta-barra">Cantidad</span>
+          <div className="segmentado" role="group" aria-label="Qué hacer con la cantidad">
+            <button type="button" aria-pressed={modo === MODOS.sumar} onClick={() => setModo(MODOS.sumar)} disabled={guardando}>Sumar</button>
+            <button type="button" aria-pressed={modo === MODOS.reemplazar} onClick={() => setModo(MODOS.reemplazar)} disabled={guardando}>Reemplazar</button>
           </div>
-          <div className="acciones">
-            <label className={`btn ${guardando || sucursales.cargando ? 'deshabilitado' : ''}`}>
-              Subir CSV
-              <input type="file" accept=".csv,.txt,text/csv" onChange={subirCsv} disabled={guardando || sucursales.cargando} hidden />
-            </label>
-            <button className="btn secundario" onClick={descargarPlantilla} disabled={sucursales.cargando}>Descargar plantilla</button>
-          </div>
+          <span className="texto-secundario ejemplo-modo">
+            {modo === MODOS.sumar ? 'Había 6 + capturas 10 = 16' : 'Había 6, capturas 10 → quedan 10'}
+          </span>
         </div>
+        <div className="acciones">
+          <label className={`btn ${guardando || sucursales.cargando ? 'deshabilitado' : ''}`}
+            title="Columnas: codigo, sucursal, talla, color, cantidad. También puedes pegarlas desde Excel en la primera celda de código.">
+            Subir CSV
+            <input type="file" accept=".csv,.txt,text/csv" onChange={subirCsv} disabled={guardando || sucursales.cargando} hidden />
+          </label>
+          <button className="btn secundario" onClick={descargarPlantilla} disabled={sucursales.cargando}>Plantilla</button>
+        </div>
+        <p className="texto-secundario nota-carga">
+          Una fila por prenda, talla y color. Desde Excel: copia las columnas y pégalas en <em>Código</em>.
+          {!esAdmin && ' Solo tu sucursal.'}
+        </p>
       </div>
 
       {resumen && <p className={`mensaje ${resumen.tipo}`} role="status">{resumen.texto}</p>}
