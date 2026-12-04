@@ -155,11 +155,11 @@
 
 - [X] T043 [P] Ejecutar `flutter analyze` y `flutter test`; corregir avisos y fallas
 - [X] T044 [P] Revisar que ninguna pantalla importe `dio` ni un Service, que no haya colores sueltos, que no aparezcan precios ni mensajes técnicos (SC-008) y que las animaciones nuevas respeten `MediaQuery.disableAnimations`
-- [ ] T045 Probar en el teléfono con datos de ejemplo los escenarios de `quickstart.md` secciones 2 y 4
+- [X] T045 Probar en el teléfono con datos de ejemplo los escenarios de `quickstart.md` secciones 2 y 4
 - [ ] T046 Probar contra Keycloak y la API reales según `quickstart.md` sección 3 y confirmar con el Integrante 1 los puntos abiertos de `contracts/traspasos-notificaciones-api.md` (`usuario_solicita`, 409, motivo e historial)
 - [ ] T047 [P] Actualizar `specs/003-traspasos-notificaciones/contracts/traspasos-notificaciones-api.md` y `research.md` con lo que resulte de la prueba real
-- [ ] T048 [P] Tomar las capturas (solicitud, lista, detalle, avisos y gerente), sin datos personales en la barra de estado ni en el panel de notificaciones, y crear la bitácora del Sprint 3 en `docs/evidencia/sprint-3/`
-- [ ] T049 Generar el APK de prueba para la dueña y probarlo en un teléfono físico
+- [X] T048 [P] Tomar las capturas (solicitud, lista, detalle, avisos y gerente), sin datos personales en la barra de estado ni en el panel de notificaciones, y crear la bitácora del Sprint 3 en `docs/evidencia/sprint-3/`
+- [X] T049 Generar el APK de prueba para la dueña y probarlo en un teléfono físico
 - [ ] T050 Abrir el Pull Request a `develop` desde `feature/mobile-traspasos-notificaciones` y coordinar la etiqueta `v0.3.0` con el Integrante 4
 
 ---

@@ -327,6 +327,17 @@ void main() {
       expect(find.text('Huauchinango'), findsWidgets);
     });
 
+    testWidgets('un traspaso rechazado indica quién lo rechazó, no "Aprobó"', (tester) async {
+      _phoneSize(tester);
+      await _signIn(tester);
+      await tester.tap(find.text('Mis solicitudes'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.textContaining('Falda plisada rosa'));
+      await tester.pumpAndSettle();
+      expect(find.text('Rechazó'), findsOneWidget);
+      expect(find.text('Aprobó'), findsNothing);
+    });
+
     testWidgets('no se puede continuar sin elegir un origen ni líneas', (tester) async {
       await openRequestSheet(tester);
       await tester.tap(inSheet(find.text('Continuar')));

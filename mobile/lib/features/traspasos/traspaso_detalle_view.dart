@@ -142,7 +142,12 @@ class _TraspasoDetalleViewState extends State<TraspasoDetalleView> {
                 _row('Para', transfer.destinationBranchName),
                 _row('Solicitó', transfer.requesterName),
                 if (transfer.approverName != null)
-                  _row('Aprobó', transfer.approverName!),
+                  _row(
+                    transfer.status == TransferStatus.rejected
+                        ? 'Rechazó'
+                        : 'Aprobó',
+                    transfer.approverName!,
+                  ),
                 _row('Solicitado', formatDateTime(transfer.requestedAt)),
                 _row('Actualizado', formatDateTime(transfer.updatedAt)),
               ],
