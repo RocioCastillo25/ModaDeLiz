@@ -54,6 +54,16 @@ describe('Historial · repositorio simulado', () => {
     assert.equal(ultimo.usuario, 'Gerente Huauchinango');
   });
 
+  test('el gerente no ve el historial de otra sucursal, igual que en la API', async () => {
+    const ajena = (await createMockRepository(admin).listInventario({})).find((f) => f.id_sucursal !== 1);
+    await assert.rejects(createMockRepository(gerente).historialInventario(ajena.id), { status: 403 });
+    assert.ok((await createMockRepository(admin).historialInventario(ajena.id)).length > 0);
+  });
+
+  test('una existencia que no existe responde 404', async () => {
+    await assert.rejects(createMockRepository(admin).historialInventario(999999), { status: 404 });
+  });
+
   test('un empleado no puede ver el historial', async () => {
     await assert.rejects(createMockRepository(empleado).historialInventario(1), { status: 403 });
   });

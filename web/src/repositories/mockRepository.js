@@ -418,10 +418,16 @@ export function createMockRepository(usuario) {
       return delay(sinUsername(u));
     },
 
-    // Igual que GET /inventario/{id}/historial: solo administradora y gerentes, más reciente primero, máximo 100
+    // Igual que GET /inventario/{id}/historial: solo administradora y gerentes (el gerente, solo su sucursal),
+    // más reciente primero, máximo 100
     async historialInventario(id) {
       if (usuario.rol !== 'administrador' && usuario.rol !== 'gerente') {
         throw new ApiError(403, 'PROHIBIDO', 'No tienes permiso para esta acción.');
+      }
+      const existencia = inventario.find((i) => i.id === Number(id));
+      if (!existencia) throw new ApiError(404, 'NO_ENCONTRADO', 'No se encontró lo que buscabas.');
+      if (usuario.rol === 'gerente' && existencia.id_sucursal !== usuario.sucursalId) {
+        throw new ApiError(403, 'PROHIBIDO', 'Solo puedes consultar tu propia sucursal.');
       }
       const res = movimientos
         .filter((m) => m.id_inventario === Number(id))

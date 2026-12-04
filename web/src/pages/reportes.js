@@ -43,6 +43,14 @@ export function resumenStockBajo(items = []) {
   return { total: items.length, agotadas, bajas: items.length - agotadas };
 }
 
+/** Texto del aviso de la barra. «Stock bajo» no incluye las agotadas, igual que en el inicio y en existencias. */
+export function textoAlertaStock({ bajas, agotadas }) {
+  return [
+    bajas > 0 && `${bajas} con stock bajo`,
+    agotadas > 0 && `${agotadas} agotada(s)`,
+  ].filter(Boolean).join(', ');
+}
+
 /** Baja un archivo que ya está en memoria (el navegador no permite pedirlo con un enlace: la API exige el token). */
 export function guardarArchivo({ blob, nombre }) {
   const url = URL.createObjectURL(blob);
