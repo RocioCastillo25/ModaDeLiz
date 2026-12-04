@@ -3,9 +3,9 @@
 | | |
 |---|---|
 | Versión del sistema | `v1.0.0` (candidata, `develop` al 4 de diciembre de 2026) |
-| Fecha de ejecución | 4 de diciembre de 2026 (la primera corrida fue el 27 de noviembre, con `v0.1.0`) |
+| Fecha de ejecución | 4 de diciembre de 2026 (la primera corrida fue el 27 de noviembre, con `v0.1.0`). Pruebas de integración con Docker: 3 de diciembre, sobre `develop` `24ad637` (PR #69) |
 | Responsable | Integrante 4 (RocioCastillo25) · proceso y documentación |
-| Evidencia | `docs/evidencia/entrega/` (salidas de pruebas) · `sprint-1/` y `sprint-2/` (app) · `sprint-3/web/` y `sprint-4/web/` (web) |
+| Evidencia | `docs/evidencia/entrega/` (salidas de pruebas) · `entrega/integracion-3-dic/` (sistema completo) · `sprint-1/` y `sprint-2/` (app) · `sprint-3/web/` y `sprint-4/web/` (web) |
 
 ## Cómo leer este documento
 
@@ -26,14 +26,14 @@ Las pruebas de la web usan el **repositorio simulado** (`mockRepository.js`), qu
 
 | Componente | Comando | Pruebas | Resultado | Evidencia |
 |---|---|---|---|---|
-| Página web | `cd web && npm test` | 112 (23 grupos) | **112 pasan**, 0 fallan | `evidencia/entrega/pruebas-web.txt` |
+| Página web | `cd web && npm test` | 112 (23 grupos) | **112 pasan**, 0 fallan | `evidencia/entrega/pruebas-web.txt`, `evidencia/entrega/integracion-3-dic/pruebas-web.txt` |
 | Página web (compilación) | `cd web && npm run build` | — | Compila sin errores | `evidencia/entrega/build-web.txt` |
-| API | `cd api && npm test` | 120 | **53 pasan**, 0 fallan, **67 omitidas** | `evidencia/entrega/pruebas-api.txt` |
-| App móvil | `cd mobile && flutter test` | 249 | **249 pasan** (cobertura 86,4 %) | `evidencia/sprint-2/pruebas-flutter.txt` |
+| API | `cd api && npm test` con PostgreSQL | 120 | **120 pasan**, 0 fallan, 0 omitidas | `evidencia/entrega/integracion-3-dic/pruebas-api.txt` |
+| App móvil | `cd mobile && flutter test` | 253 | **253 pasan** | `evidencia/entrega/integracion-3-dic/pruebas-app.txt` |
 
-> Las 67 pruebas omitidas de la API son las de servicios (traspasos, notificaciones, reportes, fotos, historial) que necesitan PostgreSQL. Se omiten solas cuando no hay base de datos. **Para aceptarlas hay que correrlas con `docker compose up -d` y registrar el resultado en P-03.**
+> Las pruebas de servicios de la API (traspasos, notificaciones, reportes, fotos, historial) necesitan PostgreSQL y se omiten solas sin base de datos. El 3 de diciembre se corrieron dentro de la imagen de la API con una base temporal creada con `infra/postgres/init`: pasaron las 120, ninguna omitida (P-03). Estas cifras no incluyen los PR #66 y #67.
 >
-> Avance desde el 27 de noviembre: la web pasó de 19 a 112 pruebas y la app de 191 a 249.
+> Avance desde el 27 de noviembre: la web pasó de 19 a 112 pruebas y la app de 191 a 253.
 
 ---
 
@@ -48,7 +48,7 @@ Las pruebas de la web usan el **repositorio simulado** (`mockRepository.js`), qu
 | US-S1-04 | Sesión persistente y expiración | Al reabrir la app sigue la sesión; al vencer el token se renueva sola o pide entrar de nuevo | Automática (Flutter): renovación con una sola petición para varias llamadas | ✅ Aceptada | `sprint-2/pruebas-flutter.txt`, PR #46 |
 | US-S1-05 | Pantalla principal por rol | Empleado y gerente ven su nombre, rol y sucursal; la administradora recibe el aviso de usar la web | Automática + manual | ✅ Aceptada | `sprint-1/04-*.png`, `05-aviso-administrador.png` |
 | — | Menú de la web según el rol | La administradora ve la sección *Administración*; el gerente no; un empleado que entra a la web recibe el aviso de usar la app | Manual (modo demo) | ✅ Aceptada | `sprint-4/web/01`, `02-inicio-*.jpg`, PR #52, #57 |
-| — | Permisos verificados en la API | Una petición sin token responde 401; con un rol sin permiso, 403, aunque el botón esté oculto en la interfaz | Revisión de código (`middlewares/auth.js`, `requireRole`) | 🟡 Parcial | Falta la prueba con el sistema completo (P-01) |
+| — | Permisos verificados en la API | Una petición sin token responde 401; con un rol sin permiso, 403, aunque el botón esté oculto en la interfaz | Revisión de código + sistema completo | ✅ Aceptada | P-01: sin token, 401; empleado y gerente reciben 403 en usuarios, alta de prendas, carga y reportes no permitidos · `evidencia/entrega/integracion-3-dic/carga-y-sistema.txt` |
 
 ## 2. App móvil
 
@@ -85,11 +85,11 @@ Las pruebas de la web usan el **repositorio simulado** (`mockRepository.js`), qu
 
 | ID | Requerimiento | Criterio de aceptación | Tipo de prueba | Resultado | Evidencia |
 |---|---|---|---|---|---|
-| RF-06 | Solicitud de traspasos | No se piden más piezas de las que tiene el origen; los estados siguen `SOLICITADO → APROBADO/RECHAZADO → EN_CAMINO → RECIBIDO`; al recibir se mueve el stock | Automática: reglas de dominio ✔; servicio con BD omitido | 🟡 Parcial | `pruebas-api.txt` (`traspasos.dominio`); P-03, P-04 |
-| RF-07 | Notificaciones | Quien solicitó recibe aviso en cada cambio de estado; cada usuario solo ve y marca los suyos | Automática con BD (omitida) | 🟡 Parcial | P-04 |
-| RF-13 | Stock bajo | El reporte lista las prendas en o por debajo del umbral | Automática: dominio ✔; servicio omitido | 🟡 Parcial | `pruebas-api.txt` (`reportes.dominio`); P-05 |
-| RF-14 | Más vendidos | Solo la administradora consulta las prendas más vendidas por sucursal y periodo | Automática: dominio ✔; permisos con BD omitidos | 🟡 Parcial | P-05 |
-| RF-15 | Reporte de existencias | Se descarga en PDF y Excel; el gerente solo obtiene su sucursal | Automática: exportadores ✔; servicio omitido | 🟡 Parcial | P-05 |
+| RF-06 | Solicitud de traspasos | No se piden más piezas de las que tiene el origen; los estados siguen `SOLICITADO → APROBADO/RECHAZADO → EN_CAMINO → RECIBIDO`; al recibir se mueve el stock | Automática: dominio ✔; servicio con BD ✔ (P-03) | 🟡 Parcial | `evidencia/entrega/integracion-3-dic/pruebas-api.txt`; falta el flujo en el sistema completo (P-04) |
+| RF-07 | Notificaciones | Quien solicitó recibe aviso en cada cambio de estado; cada usuario solo ve y marca los suyos | Automática con BD ✔ (P-03) | 🟡 Parcial | `evidencia/entrega/integracion-3-dic/pruebas-api.txt`; falta P-04 |
+| RF-13 | Stock bajo | El reporte lista las prendas en o por debajo del umbral | Automática: dominio y servicio con BD ✔ + sistema completo | ✅ Aceptada | `evidencia/entrega/integracion-3-dic/pruebas-api.txt`; en el sistema completo la administradora obtiene 6 renglones y el gerente 3 (solo su sucursal) · `carga-y-sistema.txt` |
+| RF-14 | Más vendidos | Solo la administradora consulta las prendas más vendidas por sucursal y periodo | Automática con BD ✔ + sistema completo | ✅ Aceptada | La administradora recibe 200; gerente y empleado, 403 · `evidencia/entrega/integracion-3-dic/carga-y-sistema.txt` |
+| RF-15 | Reporte de existencias | Se descarga en PDF y Excel; el gerente solo obtiene su sucursal | Automática con BD ✔ + sistema completo | ✅ Aceptada | PDF y Excel válidos para administradora y gerente; el gerente recibe solo su sucursal · `evidencia/entrega/integracion-3-dic/carga-y-sistema.txt`. Abrir los archivos queda en P-05 |
 | — | Foto de prenda | Solo JPG, PNG o WebP de hasta 5 MB, reconocidos por su contenido; no se puede salir de la carpeta de fotos | Automática (dominio y middleware) | ✅ Aceptada | `pruebas-api.txt` (`fotos.dominio`, `subirFoto.middleware`) |
 | — | Historial por sucursal | Un gerente solo consulta el historial de existencias de su sucursal | Revisión de código | ⏳ Pendiente | `GET /inventario/{id}/historial` no revisa la sucursal (Integrante 1) |
 
@@ -97,9 +97,10 @@ Las pruebas de la web usan el **repositorio simulado** (`mockRepository.js`), qu
 
 | ID | Requerimiento | Criterio de aceptación | Tipo de prueba | Resultado | Evidencia |
 |---|---|---|---|---|---|
-| RNF-08 | Respaldo diario | `pg_dump` comprimido todos los días a las 10:00 p. m. en `./backups` | Revisión de configuración | 🟡 Parcial | `infra/backup/`, `docker-compose.yml`; P-06 |
+| RNF-08 | Respaldo diario | `pg_dump` comprimido todos los días a las 10:00 p. m. en `./backups` | Configuración + restauración | ✅ Aceptada | P-06: el respaldo automático del 2 de diciembre (10:00 p. m.) se restauró en una base temporal con las mismas filas · `evidencia/entrega/integracion-3-dic/carga-y-sistema.txt` |
 | — | Existencia nunca negativa | Dos ventas simultáneas de la última pieza: una se rechaza | Diseño (`FOR UPDATE` + `CHECK`) | 🟡 Parcial | P-02 |
-| — | Despliegue con Docker | `docker compose up -d --build` levanta PostgreSQL, Keycloak, API y web; `/health` responde `ok` | Manual | 🟡 Parcial | `docker-compose.yml` (servicio `web`, PR #50); P-00 |
+| — | Despliegue con Docker | `docker compose up -d --build` levanta PostgreSQL, Keycloak, API y web; `/health` responde `ok` | Manual | 🟡 Parcial | `/health` responde 200 tras reconstruir API y web (P-00); falta levantar desde cero, sin volúmenes previos |
+| RNF-03 | Carga concurrente | 30 usuarios consultan al mismo tiempo sin errores | Automática (`carga.js`, 2 corridas de 600 consultas) | ✅ Aceptada | 0 errores; p95 de 952 ms y 589 ms · `evidencia/entrega/integracion-3-dic/README.md` |
 | — | Secretos fuera del repositorio | Solo se versiona `.env.example`; `.env` está en `.gitignore` | Revisión | ✅ Aceptada | `.gitignore` |
 | — | Proceso GitFlow | Todo cambio entra a `develop` por Pull Request revisado por otra persona; las versiones se publican en `main` con etiqueta | Revisión del historial | ✅ Aceptada | PR #1 a #65; etiqueta `v0.1.0` |
 
@@ -129,13 +130,13 @@ Se ejecutan con Docker, idealmente antes o durante la demostración con la dueñ
 
 | ID | Pasos | Resultado esperado | Resultado | Fecha / quién |
 |---|---|---|---|---|
-| P-00 | `cp .env.example .env`, `docker compose up -d --build`, `curl http://localhost:3000/health` y abrir http://localhost:5173 | `{"status":"ok","db":"ok"}` y la web pide iniciar sesión en Keycloak | | |
-| P-01 | Llamar `GET /api/v1/usuarios` sin token y luego con el token de un empleado | 401 y luego 403 | | |
+| P-00 | `cp .env.example .env`, `docker compose up -d --build`, `curl http://localhost:3000/health` y abrir http://localhost:5173 | `{"status":"ok","db":"ok"}` y la web pide iniciar sesión en Keycloak | 🟡 Parcial: `/health` 200 y la web responde 200 tras reconstruir; falta levantar desde cero sin volúmenes | 3 dic · kar5788-S (PR #69) |
+| P-01 | Llamar `GET /api/v1/usuarios` sin token y luego con el token de un empleado | ✅ Sin token, 401; empleado en `GET /usuarios`, 403 | 3 dic · kar5788-S (PR #69) |
 | P-02 | Con dos sesiones de empleado de la misma sucursal, vender al mismo tiempo la última pieza | Una venta da 201 y la otra 409; la existencia queda en 0 | | |
-| P-03 | `cd api && npm test` con la base levantada | Las 120 pruebas pasan, 0 omitidas | | |
+| P-03 | `cd api && npm test` con la base levantada | ✅ 120 pasan, 0 omitidas | 3 dic · kar5788-S (PR #69) |
 | P-04 | Solicitar un traspaso, aprobarlo como gerente del origen, enviarlo y recibirlo en el destino | El inventario se mueve; quien solicitó ve el aviso en la campana; otro usuario no lo ve | | |
-| P-05 | Como administradora descargar existencias, más vendidos y stock bajo en PDF y Excel; repetir como gerente | Los archivos abren; el gerente no puede pedir *más vendidos* (403) | | |
-| P-06 | `docker compose exec backup sh /scripts/backup.sh` (o esperar a las 10:00 p. m.) | Aparece un `.sql.gz` en `./backups` que se puede restaurar | | |
+| P-05 | Como administradora descargar existencias, más vendidos y stock bajo en PDF y Excel; repetir como gerente | Los archivos abren; el gerente no puede pedir *más vendidos* (403) | 🟡 Parcial: existencias en PDF y Excel como administradora y gerente; gerente en *más vendidos*, 403. Faltan stock bajo y más vendidos en archivo, y abrir los archivos | 3 dic · kar5788-S (PR #69) |
+| P-06 | `docker compose exec backup sh /scripts/backup.sh` (o esperar a las 10:00 p. m.) | Aparece un `.sql.gz` en `./backups` que se puede restaurar | ✅ Se restauró el respaldo del 2 dic; coinciden prendas, inventario, traspasos y usuarios | 3 dic · kar5788-S (PR #69) |
 | P-07 | Web con la API real: dar de alta una prenda con foto y cargar un CSV | La prenda, la foto y las existencias aparecen en la app móvil | | |
 | P-08 | Web: crear un usuario gerente y entrar con él | Puede iniciar sesión en Keycloak y solo ve su sucursal | | |
 
@@ -146,7 +147,7 @@ Se ejecutan con Docker, idealmente antes o durante la demostración con la dueñ
 | La alerta de la barra superior dice «5 con stock bajo, 1 agotada(s)» mientras el inicio dice 4 y 1: cuenta las agotadas dentro de stock bajo | kar5788-S | PR #56 (alerta de stock bajo) |
 | `GET /inventario/{id}/historial` no revisa la sucursal del gerente | kar5788-S | API |
 | Traspasos y avisos en la app móvil, y avisos push | MonicaItzel25, kar5788-S | PR #66, #67 |
-| Pruebas con el sistema completo (sección 7): no hay Docker en la computadora de documentación | Equipo | — |
+| Pruebas con el sistema completo (sección 7): faltan P-02, P-04, P-07 y P-08, y completar P-00 y P-05. Tampoco se ha probado HTTPS ni la app en un teléfono contra la API real | Equipo | PR #69 |
 
 ## Aceptación de la dueña (Product Owner)
 
