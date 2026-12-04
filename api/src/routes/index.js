@@ -106,7 +106,7 @@ router.get('/inventario', wrap(async (req, res) => {
   res.json(await inventario.list(q));
 }));
 router.get('/inventario/:id/historial', requireRole('administrador', 'gerente'), wrap(async (req, res) =>
-  res.json(await inventario.historial(id.parse(req.params.id)))));
+  res.json(await inventario.historial(req.user, id.parse(req.params.id)))));
 
 const existencia = z.object({
   idPrenda: id, idSucursal: id,

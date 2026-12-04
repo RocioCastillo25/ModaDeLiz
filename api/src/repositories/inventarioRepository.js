@@ -30,6 +30,10 @@ module.exports = {
     );
     return rows;
   },
+  async findById(id, db = pool) {
+    const { rows } = await db.query('SELECT * FROM inventario_sucursal WHERE id = $1', [id]);
+    return rows[0];
+  },
   /** Bloquea la fila (FOR UPDATE) para que dos ventas simultaneas no se pisen. */
   async lockById(id, db) {
     const { rows } = await db.query('SELECT * FROM inventario_sucursal WHERE id = $1 FOR UPDATE', [id]);

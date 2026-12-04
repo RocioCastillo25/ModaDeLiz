@@ -200,9 +200,12 @@ paths:
     get:
       tags: [Inventario]
       summary: Historial de auditoría de un registro de inventario
+      description: Administrador y gerente. El gerente solo consulta las existencias de su sucursal.
       x-estado: implementado
       responses:
         '200': { description: Movimientos }
+        '403': { description: La existencia es de otra sucursal o el rol no tiene permiso }
+        '404': { description: El registro de inventario no existe }
 
   /ventas:
     post:

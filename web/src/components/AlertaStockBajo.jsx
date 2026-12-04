@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../auth/AuthProvider';
 import { useCarga } from './useCarga';
-import { resumenStockBajo } from '../pages/reportes';
+import { resumenStockBajo, textoAlertaStock } from '../pages/reportes';
 
 const CADA_MS = 60_000;
 
@@ -19,13 +19,13 @@ export default function AlertaStockBajo() {
   }, [recargar]);
 
   if (!reporte.datos) return null;
-  const { total, agotadas } = resumenStockBajo(reporte.datos.items);
-  if (total === 0) return null;
+  const resumen = resumenStockBajo(reporte.datos.items);
+  if (resumen.total === 0) return null;
 
-  const detalle = agotadas > 0 ? `${total} con stock bajo, ${agotadas} agotada(s)` : `${total} con stock bajo`;
+  const { agotadas } = resumen;
   return (
     <Link to="/reportes?tipo=stock-bajo" className={`alerta-stock ${agotadas > 0 ? 'critica' : ''}`} title="Ver el reporte de stock bajo">
-      <span aria-hidden="true">⚠</span> {detalle}
+      <span aria-hidden="true">⚠</span> {textoAlertaStock(resumen)}
     </Link>
   );
 }

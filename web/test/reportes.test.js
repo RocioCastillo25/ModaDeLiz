@@ -3,7 +3,7 @@
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { reportesPara, validarPeriodo, periodoTexto, resumenStockBajo } from '../src/pages/reportes.js';
+import { reportesPara, validarPeriodo, periodoTexto, resumenStockBajo, textoAlertaStock } from '../src/pages/reportes.js';
 import { createMockRepository } from '../src/repositories/mockRepository.js';
 import { createHttpClient } from '../src/api/httpClient.js';
 
@@ -61,6 +61,26 @@ describe('Resumen de stock bajo', () => {
 
   test('sin registros todo es cero', () => {
     assert.deepEqual(resumenStockBajo([]), { total: 0, agotadas: 0, bajas: 0 });
+  });
+});
+
+describe('Texto de la alerta de stock bajo en la barra', () => {
+  const texto = (...cantidades) => textoAlertaStock(resumenStockBajo(cantidades.map((cantidad) => ({ cantidad }))));
+
+  test('no cuenta las agotadas dentro de «stock bajo», igual que el inicio', () => {
+    assert.equal(texto(1, 2, 1, 2, 0), '4 con stock bajo, 1 agotada(s)');
+  });
+
+  test('sin agotadas solo habla del stock bajo', () => {
+    assert.equal(texto(1, 2), '2 con stock bajo');
+  });
+
+  test('con solo agotadas no dice «0 con stock bajo»', () => {
+    assert.equal(texto(0, 0), '2 agotada(s)');
+  });
+
+  test('sin nada que avisar no hay texto', () => {
+    assert.equal(texto(), '');
   });
 });
 

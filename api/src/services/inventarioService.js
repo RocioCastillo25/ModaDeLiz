@@ -15,7 +15,11 @@ function verificarSucursal(user, idSucursal) {
 module.exports = {
   list: (filtros) => repo.list(filtros),
 
-  async historial(id) {
+  /** Auditoria de una existencia: el gerente solo consulta las de su sucursal. */
+  async historial(user, id) {
+    const fila = await repo.findById(id);
+    if (!fila) throw notFound('Registro de inventario');
+    verificarSucursal(user, fila.id_sucursal);
     return repo.historial(id);
   },
 
