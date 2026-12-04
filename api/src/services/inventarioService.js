@@ -46,6 +46,28 @@ module.exports = {
   },
 
   /**
+   * Entrada de mercancia (WEB-02): suma piezas a lo que ya hay, en una sola transaccion y con la fila
+   * bloqueada, para que una venta o un traspaso al mismo tiempo no se pierdan. Si no existe, la crea.
+   * Devuelve la existencia resultante y `cantidad_anterior`.
+   */
+  async sumarExistencia(user, { idPrenda, idSucursal, talla, color, cantidad }) {
+    verificarSucursal(user, idSucursal);
+    if (!(await prendasRepo.findById(idPrenda))) throw notFound('Prenda');
+    if (!(await sucursalesRepo.findById(idSucursal))) throw notFound('Sucursal');
+
+    return withTransaction(async (db) => {
+      await repo.bloquearEntradas({ idPrenda, idSucursal }, db);
+      const actual = await repo.lockByClaveSinMayusculas({ idPrenda, idSucursal, talla, color }, db);
+      const anterior = actual ? actual.cantidad : 0;
+      const fila = actual
+        ? await repo.setCantidad(actual.id, anterior + cantidad, db)
+        : await repo.insert({ idPrenda, idSucursal, talla, color, cantidad }, db);
+      await repo.registrarAuditoria({ idInventario: fila.id, tipo: actual ? 'ajuste' : 'alta', anterior, nueva: fila.cantidad, idUsuario: user.id }, db);
+      return { ...fila, cantidad_anterior: anterior };
+    });
+  },
+
+  /**
    * Venta (MOV-04): resta piezas. La fila se bloquea con FOR UPDATE, asi dos empleados
    * vendiendo la ultima pieza a la vez no dejan el stock negativo.
    */

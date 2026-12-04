@@ -334,6 +334,26 @@ export function createMockRepository(usuario) {
       return delay(fila);
     },
 
+    // Igual que POST /inventario/entradas: suma sin distinguir mayúsculas y devuelve la cantidad anterior
+    async sumarExistencia({ idPrenda, idSucursal, talla, color, cantidad }) {
+      verificarSucursal(idSucursal);
+      buscarPrenda(idPrenda);
+      if (!Number.isInteger(cantidad) || cantidad < 1) {
+        throw new ApiError(400, 'DATOS_INVALIDOS', 'La cantidad debe ser un entero mayor o igual a 1');
+      }
+      const igual = (a, b) => a.toLowerCase() === b.toLowerCase();
+      let fila = inventario.find((i) => i.id_prenda === idPrenda && i.id_sucursal === idSucursal && igual(i.talla, talla) && igual(i.color, color));
+      const anterior = fila ? fila.cantidad : 0;
+      if (fila) {
+        fila.cantidad = anterior + cantidad;
+      } else {
+        fila = { id: Math.max(0, ...inventario.map((i) => i.id)) + 1, id_prenda: idPrenda, id_sucursal: idSucursal, talla, color, cantidad };
+        inventario = [...inventario, fila];
+      }
+      registrarMovimiento(fila.id, anterior ? 'ajuste' : 'alta', anterior, fila.cantidad, usuario.nombre);
+      return delay({ ...fila, cantidad_anterior: anterior });
+    },
+
     // ---------- Notificaciones (mismas reglas que api/src/services/notificacionesService.js) ----------
     async listNotificaciones({ soloNoLeidas, limite = 50 } = {}) {
       const solo = soloNoLeidas === true || soloNoLeidas === 'true';

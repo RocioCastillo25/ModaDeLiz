@@ -208,6 +208,34 @@ paths:
         '403': { description: La existencia es de otra sucursal o el rol no tiene permiso }
         '404': { description: El registro de inventario no existe }
 
+  /inventario/entradas:
+    post:
+      tags: [Inventario]
+      summary: Suma piezas a la existencia (entrada de mercancía)
+      description: >-
+        Suma en una sola transacción con la fila bloqueada, para no perder ventas ni traspasos simultáneos.
+        Crea el registro si no existe (auditoría `alta`) o lo aumenta (`ajuste`). La talla y el color se
+        comparan sin distinguir mayúsculas. Gerente solo en su sucursal. Repetir la petición vuelve a sumar.
+      x-estado: implementado
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [idPrenda, idSucursal, talla, color, cantidad]
+              properties:
+                idPrenda: { type: integer }
+                idSucursal: { type: integer }
+                talla: { type: string }
+                color: { type: string }
+                cantidad: { type: integer, minimum: 1, maximum: 100000 }
+      responses:
+        '201': { description: 'Existencia resultante, con `cantidad_anterior`' }
+        '400': { description: Datos inválidos }
+        '403': { description: La sucursal no es la del gerente o el rol no tiene permiso }
+        '404': { description: La prenda o la sucursal no existe }
+
   /ventas:
     post:
       tags: [Ventas]

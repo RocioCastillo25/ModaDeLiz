@@ -46,6 +46,20 @@ module.exports = {
     );
     return rows[0];
   },
+  /** Hace esperar a otra entrada de la misma prenda y sucursal, aunque la fila todavia no exista. */
+  async bloquearEntradas({ idPrenda, idSucursal }, db) {
+    await db.query('SELECT pg_advisory_xact_lock($1, $2)', [idPrenda, idSucursal]);
+  },
+  /** Como `lockByClave`, pero 'm'/'M' o 'azul'/'Azul' son la misma existencia. */
+  async lockByClaveSinMayusculas({ idPrenda, idSucursal, talla, color }, db) {
+    const { rows } = await db.query(
+      `SELECT * FROM inventario_sucursal
+       WHERE id_prenda=$1 AND id_sucursal=$2 AND lower(talla)=lower($3) AND lower(color)=lower($4)
+       ORDER BY id LIMIT 1 FOR UPDATE`,
+      [idPrenda, idSucursal, talla, color]
+    );
+    return rows[0];
+  },
   async insert({ idPrenda, idSucursal, talla, color, cantidad }, db) {
     const { rows } = await db.query(
       `INSERT INTO inventario_sucursal (id_prenda, id_sucursal, talla, color, cantidad)

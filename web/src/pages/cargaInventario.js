@@ -1,9 +1,8 @@
 // Lógica de la carga inicial de inventario, sin interfaz. La usan la captura por filas y la carga por CSV.
 // Cada fila suma (o reemplaza, según el modo) la existencia de una prenda + talla + color en una sucursal.
 //
-// La API solo ofrece PUT /inventario, que FIJA la cantidad. Para sumar se lee la existencia actual
-// (GET /inventario) y se envía actual + nueva. Esto no es atómico: una venta registrada entre la lectura
-// y la escritura se perdería. Lo correcto es que la API ofrezca una operación de suma con bloqueo de fila.
+// Sumar usa POST /inventario/entradas: la API suma con la fila bloqueada, así una venta registrada
+// al mismo tiempo no se pierde. Reemplazar usa PUT /inventario, que fija la cantidad.
 
 export const MODOS = { sumar: 'sumar', reemplazar: 'reemplazar' };
 
@@ -76,22 +75,17 @@ export async function guardarFilas(repo, filas, alAvanzar, modo = MODOS.sumar) {
         alAvanzar(f.id, { tipo: 'error', mensaje: 'No existe una prenda con este código. Dala de alta primero.' });
         continue;
       }
-      const idSucursal = Number(f.idSucursal);
-      let color = f.color;
-      let anterior = 0;
+      const datos = { idPrenda: prenda.id, idSucursal: Number(f.idSucursal), talla: f.talla, color: f.color, cantidad: Number(f.cantidad) };
+      let mensaje;
       if (modo === MODOS.sumar) {
-        // Se lee justo antes de escribir para que las filas repetidas también se acumulen.
-        const actuales = await repo.listInventario({ prendaId: prenda.id, sucursalId: idSucursal });
-        const actual = actuales.find((i) => i.talla === f.talla && i.color.toLowerCase() === f.color.toLowerCase());
-        if (actual) { anterior = actual.cantidad; color = actual.color; } // respeta cómo ya estaba escrito el color
+        const r = await repo.sumarExistencia(datos);
+        mensaje = `${prenda.descripcion}: ${r.cantidad_anterior} → ${r.cantidad}`;
+      } else {
+        await repo.fijarExistencia(datos);
+        mensaje = `${prenda.descripcion}: ${datos.cantidad}`;
       }
-      const cantidad = modo === MODOS.sumar ? anterior + Number(f.cantidad) : Number(f.cantidad);
-      await repo.fijarExistencia({ idPrenda: prenda.id, idSucursal, talla: f.talla, color, cantidad });
       ok += 1;
-      alAvanzar(f.id, {
-        tipo: 'ok',
-        mensaje: modo === MODOS.sumar ? `${prenda.descripcion}: ${anterior} → ${cantidad}` : `${prenda.descripcion}: ${cantidad}`,
-      });
+      alAvanzar(f.id, { tipo: 'ok', mensaje });
     } catch (e) {
       alAvanzar(f.id, { tipo: 'error', mensaje: e.message });
     }

@@ -21,6 +21,7 @@ export function createApiRepository(http) {
 
     listInventario: (filtros) => http.get(`/inventario${toQuery(filtros)}`),
     fijarExistencia: (datos) => http.put('/inventario', datos),
+    sumarExistencia: (datos) => http.post('/inventario/entradas', datos),
     // Notificaciones: cada persona solo ve y marca las suyas (la API lo filtra por el token)
     listNotificaciones: (filtros) => http.get(`/notificaciones${toQuery(filtros)}`),
     resumenNotificaciones: () => http.get('/notificaciones/resumen'),

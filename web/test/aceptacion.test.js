@@ -5,6 +5,7 @@ import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
 
 import { createMockRepository } from '../src/repositories/mockRepository.js';
+import { createApiRepository } from '../src/repositories/apiRepository.js';
 import { leerCsv, aFilasDeCarga, plantillaCsv } from '../src/pages/tablaCarga.js';
 import { validarFilas, guardarFilas, normalizar, filaVacia, MODOS } from '../src/pages/cargaInventario.js';
 import { validarPrenda, aCuerpo, PRENDA_VACIA } from '../src/pages/prendaValidacion.js';
@@ -91,6 +92,29 @@ describe('WEB-02 · Carga inicial de inventario por filas', () => {
     const r = await guardarFilas(repo, filas, () => {}, MODOS.sumar);
     assert.deepEqual(r, { ok: 1, errores: 0 });
     assert.equal(await existencia(repo, 1, 1, 'M', 'Blanco'), antes + 4);
+  });
+
+  test('en modo sumar no calcula el total en la página: pide a la API que sume', async () => {
+    const real = createMockRepository(admin);
+    // Si la página leyera la existencia o fijara el total, una venta intermedia se perdería
+    const repo = {
+      ...real,
+      listInventario: () => assert.fail('no debe leer la existencia para sumar'),
+      fijarExistencia: () => assert.fail('no debe fijar el total al sumar'),
+    };
+    const antes = await existencia(real, 1, 1, 'M', 'Blanco');
+    const avisos = [];
+    const filas = [fila({ codigo: '7501000000011', idSucursal: '1', talla: 'm', color: 'blanco', cantidad: '3' })];
+    await guardarFilas(repo, filas, (_id, estado) => avisos.push(estado), MODOS.sumar);
+    assert.deepEqual(avisos, [{ tipo: 'ok', mensaje: `Blusa manga corta lisa: ${antes} → ${antes + 3}` }]);
+  });
+
+  test('la API real recibe la entrada en POST /inventario/entradas', async () => {
+    const llamadas = [];
+    const http = { post: async (ruta, cuerpo) => { llamadas.push([ruta, cuerpo]); return {}; } };
+    const datos = { idPrenda: 1, idSucursal: 1, talla: 'M', color: 'Blanco', cantidad: 3 };
+    await createApiRepository(http).sumarExistencia(datos);
+    assert.deepEqual(llamadas, [['/inventario/entradas', datos]]);
   });
 
   test('en modo reemplazar, la cantidad queda fija (se admite 0)', async () => {

@@ -117,6 +117,10 @@ const existencia = z.object({
 router.put('/inventario', requireRole('administrador', 'gerente'), wrap(async (req, res) =>
   res.json(await inventario.fijarExistencia(req.user, existencia.parse(req.body)))));
 
+const entrada = existencia.extend({ cantidad: z.number().int().positive().max(100000) });
+router.post('/inventario/entradas', requireRole('administrador', 'gerente'), wrap(async (req, res) =>
+  res.status(201).json(await inventario.sumarExistencia(req.user, entrada.parse(req.body)))));
+
 // ---------- Ventas (descuento de stock) ----------
 router.post('/ventas', requireRole('administrador', 'gerente', 'empleado'), wrap(async (req, res) => {
   const body = z.object({ idInventario: id, cantidad: z.number().int().positive() }).parse(req.body);
