@@ -53,3 +53,7 @@ app.*.map.json
 *.jks
 *.keystore
 key.properties
+
+# Configuración local de Firebase (push): no se sube al repositorio
+/android/app/google-services.json
+/ios/Runner/GoogleService-Info.plist

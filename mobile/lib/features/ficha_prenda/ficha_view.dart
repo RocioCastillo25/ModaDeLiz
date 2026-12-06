@@ -21,6 +21,7 @@ class FichaView extends StatefulWidget {
     this.barcode,
     this.initial,
     this.onSell,
+    this.onRequestTransfer,
   }) : assert(
          prendaId != null || barcode != null || initial != null,
          'Se necesita un identificador, un código de barras o una ficha',
@@ -36,6 +37,11 @@ class FichaView extends StatefulWidget {
   /// Abre el descuento de piezas. Si es `null`, la acción no se ofrece.
   final Future<void> Function(BuildContext context, FichaViewModel viewModel)?
   onSell;
+
+  /// Abre la solicitud de traspaso. Si es `null`, se muestra el botón
+  /// deshabilitado como "Próximamente".
+  final Future<void> Function(BuildContext context, FichaViewModel viewModel)?
+  onRequestTransfer;
 
   @override
   State<FichaView> createState() => _FichaViewState();
@@ -167,8 +173,13 @@ class _FichaViewState extends State<FichaView> {
             ),
             const SizedBox(height: 12),
           ],
-          // El traspaso llega en el Sprint 3.
-          const _TransferPlaceholder(),
+          if (widget.onRequestTransfer != null)
+            _TransferButton(
+              enabled: _vm.canRequestTransfer,
+              onPressed: () => widget.onRequestTransfer!(context, _vm),
+            )
+          else
+            const _TransferPlaceholder(),
         ],
       ),
     );
@@ -241,6 +252,43 @@ class _Summary extends StatelessWidget {
                 ],
               ),
             ),
+      ],
+    );
+  }
+}
+
+/// Botón "Solicitar traspaso". Si ninguna otra sucursal tiene piezas, queda
+/// deshabilitado y lo explica.
+class _TransferButton extends StatelessWidget {
+  const _TransferButton({required this.enabled, required this.onPressed});
+
+  final bool enabled;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        OutlinedButton.icon(
+          onPressed: enabled ? onPressed : null,
+          icon: const Icon(Icons.swap_horiz),
+          label: const Text('Solicitar traspaso'),
+          style: OutlinedButton.styleFrom(
+            minimumSize: const Size.fromHeight(56),
+            foregroundColor: AppColors.pink,
+            side: const BorderSide(color: AppColors.pink, width: 1.5),
+          ),
+        ),
+        if (!enabled)
+          const Padding(
+            padding: EdgeInsets.only(top: 6),
+            child: Text(
+              'Ninguna otra sucursal tiene piezas de esta prenda.',
+              textAlign: TextAlign.center,
+              style: TextStyle(color: AppColors.textSecondary),
+            ),
+          ),
       ],
     );
   }

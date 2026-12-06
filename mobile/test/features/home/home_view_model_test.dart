@@ -48,18 +48,48 @@ void main() {
     ]);
   });
 
-  test('la búsqueda y el escáner están disponibles', () {
-    for (final id in [HomeSectionId.search, HomeSectionId.scanner]) {
+  test('la búsqueda, el escáner y "Mis solicitudes" están disponibles', () {
+    for (final id in [
+      HomeSectionId.search,
+      HomeSectionId.scanner,
+      HomeSectionId.transfers,
+    ]) {
       final section = home.sections.firstWhere((s) => s.id == id);
       expect(section.enabled, isTrue, reason: '${section.title} ya existe');
       expect(section.hint, isNull);
     }
   });
 
-  test('los traspasos aparecen como "próximamente" hasta el Sprint 3', () {
+  test('"Traspasos de mi sucursal" solo existe para el gerente', () async {
+    session.onLoggedIn(
+      await repository.login(
+        MockAuthRepository.sellerUsername,
+        MockAuthRepository.demoPassword,
+      ),
+    );
+    expect(
+      home.sections.map((s) => s.id),
+      isNot(contains(HomeSectionId.branchTransfers)),
+      reason: 'el empleado no ve los traspasos de la sucursal',
+    );
+
+    await session.logout();
+    session.onLoggedIn(
+      await repository.login(
+        MockAuthRepository.managerUsername,
+        MockAuthRepository.demoPassword,
+      ),
+    );
+    final branch = home.sections.firstWhere(
+      (s) => s.id == HomeSectionId.branchTransfers,
+    );
+    expect(branch.title, 'Traspasos de mi sucursal');
+    expect(branch.enabled, isTrue);
+  });
+
+  test('el acceso a los traspasos se llama "Mis solicitudes"', () {
     final transfers = home.sections.firstWhere((s) => s.id == HomeSectionId.transfers);
-    expect(transfers.enabled, isFalse);
-    expect(transfers.hint, 'Próximamente');
+    expect(transfers.title, 'Mis solicitudes');
   });
 
   test('avisa a la vista cuando cambia la sesión', () async {

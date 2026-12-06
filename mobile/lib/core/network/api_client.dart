@@ -36,6 +36,22 @@ class ApiClient {
     return body ?? <String, dynamic>{};
   }
 
+  /// Envía un PATCH con JSON opcional y devuelve el cuerpo. Lanza
+  /// [ApiException] si falla.
+  Future<Map<String, dynamic>> patch(String path, {Object? data}) async {
+    final body = await _send(
+      () => _dio.patch<Map<String, dynamic>>(path, data: data),
+    );
+    return body ?? <String, dynamic>{};
+  }
+
+  /// Envía un DELETE y devuelve el cuerpo (vacío si no hay). Lanza
+  /// [ApiException] si falla.
+  Future<Map<String, dynamic>> delete(String path) async {
+    final body = await _send(() => _dio.delete<Map<String, dynamic>>(path));
+    return body ?? <String, dynamic>{};
+  }
+
   /// Envía un POST con formulario (`application/x-www-form-urlencoded`) a una
   /// dirección completa. Se usa con el endpoint de token de Keycloak.
   Future<Map<String, dynamic>> postForm(

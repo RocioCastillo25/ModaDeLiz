@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import 'core/theme/app_colors.dart';
@@ -16,6 +18,16 @@ import 'data/models/stock_item.dart';
 import 'data/services/barcode_scanner_service.dart';
 import 'features/escaner/escaner_view.dart';
 import 'features/escaner/escaner_view_model.dart';
+import 'data/models/transfer.dart';
+import 'features/notificaciones/notificaciones_view.dart';
+import 'features/notificaciones/notificaciones_view_model.dart';
+import 'features/notificaciones/push_view_model.dart';
+import 'features/traspasos/mis_solicitudes_view.dart';
+import 'features/traspasos/mis_solicitudes_view_model.dart';
+import 'features/traspasos/solicitud_sheet.dart';
+import 'features/traspasos/solicitud_view_model.dart';
+import 'features/traspasos/traspaso_detalle_view.dart';
+import 'features/traspasos/traspaso_detalle_view_model.dart';
 import 'features/venta/venta_sheet.dart';
 import 'features/venta/venta_view_model.dart';
 import 'features/home/home_view.dart';
@@ -32,7 +44,22 @@ class FeatureFactory {
     required this.createSale,
     required this.createScannerService,
     required this.createScanner,
+    required this.createRequest,
+    required this.createTransferList,
+    required this.createTransferDetail,
   });
+
+  /// Crea el ViewModel de la solicitud de traspaso de la ficha abierta.
+  final SolicitudViewModel Function(PrendaFicha ficha, String? ownBranchId)
+  createRequest;
+
+  /// Crea el ViewModel de la lista de traspasos (propios o de la sucursal).
+  final MisSolicitudesViewModel Function(TransferListMode mode)
+  createTransferList;
+
+  /// Crea el ViewModel del detalle de un traspaso.
+  final TraspasoDetalleViewModel Function(int id, Transfer? initial)
+  createTransferDetail;
 
   final BusquedaViewModel Function() createSearch;
   final FichaViewModel Function() createFicha;
@@ -55,6 +82,8 @@ class CheckLizzApp extends StatelessWidget {
     required this.login,
     required this.home,
     this.features,
+    this.notifications,
+    this.push,
     this.showDemoHint = false,
   });
 
@@ -62,6 +91,8 @@ class CheckLizzApp extends StatelessWidget {
   final LoginViewModel login;
   final HomeViewModel home;
   final FeatureFactory? features;
+  final NotificacionesViewModel? notifications;
+  final PushViewModel? push;
   final bool showDemoHint;
 
   @override
@@ -75,6 +106,8 @@ class CheckLizzApp extends StatelessWidget {
         login: login,
         home: home,
         features: features,
+        notifications: notifications,
+        push: push,
         showDemoHint: showDemoHint,
       ),
     );
@@ -89,6 +122,8 @@ class SessionGate extends StatefulWidget {
     required this.login,
     required this.home,
     this.features,
+    this.notifications,
+    this.push,
     this.showDemoHint = false,
   });
 
@@ -96,24 +131,106 @@ class SessionGate extends StatefulWidget {
   final LoginViewModel login;
   final HomeViewModel home;
   final FeatureFactory? features;
+  final NotificacionesViewModel? notifications;
+  final PushViewModel? push;
   final bool showDemoHint;
 
   @override
   State<SessionGate> createState() => _SessionGateState();
 }
 
-class _SessionGateState extends State<SessionGate> {
+class _SessionGateState extends State<SessionGate> with WidgetsBindingObserver {
+  bool _notificationsRunning = false;
+
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     widget.session.addListener(_closeScreensWhenSignedOut);
+    widget.session.addListener(_syncNotifications);
     widget.session.restore();
   }
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     widget.session.removeListener(_closeScreensWhenSignedOut);
+    widget.session.removeListener(_syncNotifications);
+    widget.notifications?.stop();
+    _pushOpenedSubscription?.cancel();
     super.dispose();
+  }
+
+  /// Los avisos se consultan solo con la sesión iniciada; al cerrarla se limpian.
+  void _syncNotifications() {
+    final notifications = widget.notifications;
+    if (notifications == null) return;
+    final signedIn = widget.session.status == SessionStatus.authenticated;
+    if (signedIn && !_notificationsRunning) {
+      _notificationsRunning = true;
+      notifications.start();
+      _startPush();
+    } else if (!signedIn &&
+        widget.session.status == SessionStatus.unauthenticated &&
+        _notificationsRunning) {
+      _notificationsRunning = false;
+      notifications.reset();
+      _pushOpenedSubscription?.cancel();
+      _pushOpenedSubscription = null;
+      widget.push?.reset();
+    }
+  }
+
+  StreamSubscription<int>? _pushOpenedSubscription;
+
+  /// Inicia el push y abre el detalle del traspaso al tocar una notificación.
+  void _startPush() {
+    final push = widget.push;
+    final features = widget.features;
+    if (push == null) return;
+    _pushOpenedSubscription ??= push.transferOpened.listen((id) {
+      if (!mounted || features == null) return;
+      widget.notifications?.refreshSummary();
+      _openTransferById(features, id);
+    });
+    push.start();
+  }
+
+  /// En segundo plano no se consulta; al volver se consulta de inmediato.
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    final notifications = widget.notifications;
+    if (notifications == null) return;
+    if (state == AppLifecycleState.resumed) {
+      notifications.resume();
+    } else if (state == AppLifecycleState.paused) {
+      notifications.pause();
+    }
+  }
+
+  /// Abre el centro de avisos; tocar un aviso abre el detalle de su traspaso.
+  Future<void> _openNotifications(FeatureFactory features) async {
+    final notifications = widget.notifications;
+    if (notifications == null) return;
+    await Navigator.of(context).push<void>(
+      MaterialPageRoute(
+        builder: (context) => NotificacionesView(
+          viewModel: notifications,
+          onOpenTransfer: (id) => _openTransferById(features, id),
+        ),
+      ),
+    );
+    await notifications.refreshSummary();
+  }
+
+  Future<void> _openTransferById(FeatureFactory features, int id) async {
+    final detail = features.createTransferDetail(id, null);
+    await Navigator.of(context).push<void>(
+      MaterialPageRoute(
+        builder: (context) => TraspasoDetalleView(viewModel: detail),
+      ),
+    );
+    detail.dispose();
   }
 
   /// Si la sesión termina (cierre o vencimiento), se cierran las pantallas
@@ -133,8 +250,73 @@ class _SessionGateState extends State<SessionGate> {
       case HomeSectionId.scanner:
         _openScanner(features);
       case HomeSectionId.transfers:
-        break;
+        _openTransfers(features, TransferListMode.mine);
+      case HomeSectionId.branchTransfers:
+        _openTransfers(features, TransferListMode.branch);
     }
+  }
+
+  /// Abre la lista de traspasos (propios o de la sucursal).
+  Future<void> _openTransfers(
+    FeatureFactory features,
+    TransferListMode mode,
+  ) async {
+    final list = features.createTransferList(mode);
+    await Navigator.of(context).push<void>(
+      MaterialPageRoute(
+        builder: (context) => MisSolicitudesView(
+          viewModel: list,
+          title: mode == TransferListMode.mine
+              ? 'Mis solicitudes'
+              : 'Traspasos de mi sucursal',
+          onOpenDetail: (transfer) => _openTransferDetail(
+            features,
+            transfer,
+            showWebHint: mode == TransferListMode.branch,
+          ),
+        ),
+      ),
+    );
+    list.dispose();
+  }
+
+  Future<void> _openTransferDetail(
+    FeatureFactory features,
+    Transfer transfer, {
+    bool showWebHint = false,
+  }) async {
+    final detail = features.createTransferDetail(transfer.id, transfer);
+    await Navigator.of(context).push<void>(
+      MaterialPageRoute(
+        builder: (context) =>
+            TraspasoDetalleView(viewModel: detail, showWebHint: showWebHint),
+      ),
+    );
+    detail.dispose();
+  }
+
+  /// Abre la hoja de solicitud de traspaso de la ficha.
+  Future<void> _openRequest(
+    FeatureFactory features,
+    BuildContext sheetContext,
+    FichaViewModel ficha,
+  ) async {
+    final current = ficha.ficha;
+    if (current == null) return;
+    final request = features.createRequest(current, ficha.ownBranchId);
+    await showModalBottomSheet<void>(
+      context: sheetContext,
+      isScrollControlled: true,
+      showDragHandle: true,
+      backgroundColor: AppColors.backgroundEnd,
+      builder: (_) => SolicitudSheet(
+        viewModel: request,
+        onOpenDetail: (transfer) => _openTransferDetail(features, transfer),
+      ),
+    );
+    // Si hubo un rechazo por existencia insuficiente, la ficha se actualiza.
+    if (request.latestFicha != null) await ficha.refresh();
+    request.dispose();
   }
 
   Future<void> _openScanner(FeatureFactory features) async {
@@ -182,6 +364,8 @@ class _SessionGateState extends State<SessionGate> {
           initial: initial,
           onSell: (sheetContext, viewModel) =>
               _openSale(features, sheetContext, viewModel),
+          onRequestTransfer: (sheetContext, viewModel) =>
+              _openRequest(features, sheetContext, viewModel),
         ),
       ),
     );
@@ -232,6 +416,11 @@ class _SessionGateState extends State<SessionGate> {
               key: const ValueKey('home'),
               viewModel: widget.home,
               onOpenSection: _openSection,
+              notifications: widget.notifications,
+              push: widget.push,
+              onOpenNotifications: widget.features == null
+                  ? null
+                  : () => _openNotifications(widget.features!),
             );
           case SessionStatus.unauthenticated:
             screen = widget.login.showAdminNotice
