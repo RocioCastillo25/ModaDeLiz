@@ -164,6 +164,15 @@ class VentaViewModel extends ChangeNotifier {
         case CatalogFailureType.forbidden:
           _fail('No tienes permiso para vender de esta sucursal.');
           return;
+        case CatalogFailureType.network:
+        case CatalogFailureType.server:
+          // La petición ya salió: puede que la API sí haya descontado. Nunca se
+          // reenvía sola; la persona revisa la existencia antes de reintentar.
+          _fail(
+            'No pudimos confirmar si se descontó. Revisa la existencia de la '
+            'prenda antes de volver a intentarlo.',
+          );
+          return;
         default:
           _fail(failure.message);
           return;

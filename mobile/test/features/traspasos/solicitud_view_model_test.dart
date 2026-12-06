@@ -283,6 +283,18 @@ void main() {
       expect(vm.canSubmit, isTrue);
     });
 
+    test('si la conexión se pierde al enviar, avisa que no se sabe si se creó y no reenvía solo', () async {
+      traspasos.failure = TransferFailureType.network;
+      vm.confirm();
+      await vm.submit();
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+
+      expect(vm.status, SolicitudStatus.error);
+      expect(vm.errorMessage, contains('No pudimos confirmar'));
+      expect(vm.errorMessage, contains('Mis solicitudes'));
+      expect(traspasos.sent.length, 1, reason: 'no hay reintentos automáticos');
+    });
+
     test('un 403 avisa que no tiene permiso', () async {
       traspasos.failure = TransferFailureType.forbidden;
       vm.confirm();

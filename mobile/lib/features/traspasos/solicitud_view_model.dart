@@ -310,6 +310,15 @@ class SolicitudViewModel extends ChangeNotifier {
     } on TransferFailure catch (failure) {
       if (failure.type == TransferFailureType.insufficientStock) {
         await _onInsufficient();
+      } else if (failure.type == TransferFailureType.network ||
+          failure.type == TransferFailureType.server) {
+        // La petición ya salió: puede que la solicitud sí se haya creado.
+        // Nunca se reenvía sola; la persona la busca antes de volver a pedir.
+        _fail(
+          'No pudimos confirmar si se envió la solicitud. Revisa "Mis '
+          'solicitudes" antes de volver a intentarlo.',
+        );
+        return;
       } else {
         _fail(failure.message);
         return;
