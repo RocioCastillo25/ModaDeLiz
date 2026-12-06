@@ -1,0 +1,175 @@
+# Tareas: Pulido, validación y entrega de la app móvil
+
+**Documentos de entrada**: [spec.md](spec.md), [plan.md](plan.md), [research.md](research.md), [data-model.md](data-model.md), [contracts/entorno-entrega.md](contracts/entorno-entrega.md), [quickstart.md](quickstart.md).
+
+**Alcance**: cambios en `mobile/` y documentación/evidencia móvil. No modificar `api/`, `infra/` ni `web/`. No distribuir APK mientras falten endpoint HTTPS privado, certificado confiable y firma release.
+
+**Pruebas**: incluidas porque cada historia especifica pruebas independientes y criterios de aceptación.
+
+## Fase 1: Preparación
+
+**Propósito**: establecer una línea base antes de cambiar los flujos ya existentes.
+
+- [ ] T001 Ejecutar y registrar la línea base de `flutter analyze` y `flutter test` desde `mobile/`; guardar comandos, resultados y versión Flutter en `docs/evidencia/sprint-4-movil/linea-base.md`.
+- [ ] T002 [P] Confirmar y registrar con el responsable de infraestructura las URLs privadas HTTPS de API/Keycloak y la confianza TLS desde los teléfonos; actualizar únicamente `specs/004-cierre-entrega-movil/contracts/entorno-entrega.md` con datos no secretos, o marcar el bloqueo si aún no están disponibles.
+- [ ] T003 [P] Acordar custodio, provisión local y respaldo de la llave de distribución sin copiar keystore ni contraseñas al repositorio; registrar el procedimiento seguro no sensible en `mobile/README.md`.
+
+---
+
+## Fase 2: Base compartida
+
+**Propósito**: preparar verificación común y manejo seguro antes de validar historias sobre el servicio real.
+
+- [ ] T004 Añadir cobertura de configuración de release/mocks en `mobile/test/core/app_config_test.dart` o en la ubicación de prueba de configuración existente; comprobar que el procedimiento de entrega identifica explícitamente `USE_MOCK=false` y URLs HTTPS.
+- [ ] T005 Implementar una validación de configuración de entrega en `mobile/lib/core/config/app_config.dart` y el punto de arranque/configuración correspondiente para que un release no pueda arrancar con mocks ni destinos HTTP; conservar el uso de mocks en pruebas y desarrollo.
+- [ ] T006 [P] Añadir pruebas de regresión para configuración y selección de repositorios en `mobile/test/core/service_locator_test.dart` y `mobile/test/core/app_config_test.dart`, incluidas configuraciones inválidas de release.
+- [ ] T007 [P] Crear el esqueleto de registro de aceptación, con dispositivo, versión, rol, red, resultado y referencia a evidencia sin credenciales ni datos personales, en `docs/evidencia/sprint-4-movil/plantilla-aceptacion.md`.
+
+**Punto de control**: no validar ni distribuir una versión release real hasta resolver T002 y disponer del material de firma de T003.
+
+---
+
+## Fase 3: Historia 1 — Usar la app con el sistema real (Prioridad: P1, MVP)
+
+**Objetivo**: verificar que las funciones existentes usan servicios reales, reflejan cambios confirmados y aplican permisos por rol.
+
+**Prueba independiente**: iniciar sesión con cuentas de empleado y gerente en el entorno HTTPS privado; buscar, abrir ficha y recorrer operaciones autorizadas. Confirmar que una operación aceptada aparece al consultar de nuevo y que un 403 no cierra la sesión.
+
+### Pruebas para la Historia 1
+
+- [ ] T008 [P] [US1] Añadir pruebas de selección del repositorio real con `USE_MOCK=false` y de no exposición de datos de demo en `mobile/test/core/service_locator_test.dart` y `mobile/test/app_test.dart`.
+- [ ] T009 [US1] Ejecutar en Android la prueba de aceptación por rol contra API/Keycloak HTTPS privados para login, inventario, ficha, venta, traspaso y avisos; registrar resultados en `docs/evidencia/sprint-4-movil/aceptacion-sistema-real.md`.
+- [ ] T010 [US1] Verificar que un cambio confirmado se ve tras una nueva consulta y que una respuesta 403 informa falta de permiso conservando la sesión; registrar evidencia y cualquier defecto en el informe de T009.
+
+### Implementación para la Historia 1
+
+- [ ] T011 [US1] Corregir únicamente defectos móviles de configuración/consumo real necesarios para cumplir los escenarios, dentro de `mobile/lib/core/`, `mobile/lib/data/` o `mobile/lib/features/`; no modificar contratos ni servicios del servidor.
+- [ ] T012 [US1] Completar las pruebas fallidas de selección real, refresco de datos y conservación de sesión en `mobile/test/core/`, `mobile/test/data/` o las pruebas de feature correspondientes, sin duplicar reglas de autorización del servidor.
+
+**Punto de control**: los recorridos de ambos roles deben mostrar datos reales y las mutaciones confirmadas deben reflejarse al consultar de nuevo.
+
+---
+
+## Fase 4: Historia 2 — Recuperarse de errores de conexión y sesión (Prioridad: P1)
+
+**Objetivo**: explicar errores recuperables, preservar el contexto no sensible cuando sea posible y evitar repetir mutaciones inciertas.
+
+**Prueba independiente**: simular desconexión, timeout, servicio no disponible, 401, 403 y 409 tanto en consulta como en escritura; comprobar mensajes y que una mutación incierta no se reenvía automáticamente.
+
+### Pruebas para la Historia 2
+
+- [ ] T013 [P] [US2] Ampliar pruebas del cliente HTTP e interceptor para desconexión, timeout, 401, 403 y errores de servicio en `mobile/test/core/auth_interceptor_test.dart` y las pruebas de `ApiClient` existentes (crear `mobile/test/core/api_client_test.dart` si no existe).
+- [ ] T014 [P] [US2] Añadir pruebas de ViewModel para respuesta de existencia insuficiente, reintento seguro y ausencia de repetición de venta/traspaso inciertos en `mobile/test/features/venta/venta_view_model_test.dart` y las pruebas de traspasos existentes.
+
+### Implementación para la Historia 2
+
+- [ ] T015 [US2] Corregir el mapeo de excepciones y mensajes en español para desconexión, timeout, indisponibilidad, 401, 403 y 409 en `mobile/lib/core/network/` y `mobile/lib/features/` donde falte; 403 no debe cerrar sesión.
+- [ ] T016 [US2] Ajustar estados de error, reintento y contexto efímero no sensible en los ViewModels afectados bajo `mobile/lib/features/`; no reintentar automáticamente ninguna mutación cuyo resultado sea incierto.
+- [ ] T017 [US2] Ejecutar la matriz manual de fallas definida en `specs/004-cierre-entrega-movil/quickstart.md` en el dispositivo Android acordado y documentar resultados en `docs/evidencia/sprint-4-movil/errores-y-sesion.md`.
+
+**Punto de control**: cada error debe distinguirse sin detalles técnicos; la sesión solo se termina cuando corresponde y no se duplican escrituras.
+
+---
+
+## Fase 5: Historia 3 — Completar tareas con fluidez y accesibilidad (Prioridad: P2)
+
+**Objetivo**: mantener búsqueda, escáner, ficha y listas utilizables en dispositivos de capacidades diversas.
+
+**Prueba independiente**: realizar 20 búsquedas/aperturas en Android representativo, probar código conocido/desconocido, imagen lenta/fallida, texto ampliado y reducción de movimiento.
+
+### Pruebas para la Historia 3
+
+- [ ] T018 [P] [US3] Añadir pruebas de widget para imagen cargando/fallida y para escalado de texto en los widgets de `mobile/lib/shared/` y `mobile/lib/features/ficha_prenda/`, ubicándolas en `mobile/test/shared/` y `mobile/test/features/ficha_prenda/`.
+- [ ] T019 [P] [US3] Añadir o completar pruebas de los estados de búsqueda/escáner ante código desconocido, permiso de cámara denegado y listas extensas en `mobile/test/features/busqueda/` y `mobile/test/features/escaner/`.
+
+### Implementación para la Historia 3
+
+- [ ] T020 [US3] Corregir hallazgos de desbordamiento o pérdida de legibilidad con tamaño de texto ampliado en `mobile/lib/features/busqueda/`, `mobile/lib/features/ficha_prenda/` y `mobile/lib/features/escaner/`, manteniendo los patrones accesibles existentes.
+- [ ] T021 [US3] Corregir fallos de fluidez o estados visuales de carga/error de imagen en `mobile/lib/shared/prenda_image.dart` y las pantallas afectadas, sin añadir caché ni dependencias salvo justificación aprobada.
+- [ ] T022 [US3] Ejecutar 20 búsquedas/aperturas y el recorrido de accesibilidad en Android representativo; guardar dispositivo, condiciones y resultados en `docs/evidencia/sprint-4-movil/rendimiento-accesibilidad.md` y verificar el criterio de al menos 19 sin bloqueo perceptible.
+
+**Punto de control**: imágenes fallidas no bloquean la ficha; texto ampliado y preferencia de reducir movimiento se respetan.
+
+---
+
+## Fase 6: Historia 4 — Consultar existencias bajas desde la ficha (Prioridad: P2)
+
+**Objetivo**: señalar existencias bajas con texto e ícono según el umbral, sin depender solo del color.
+
+**Prueba independiente**: abrir fichas con cantidad por encima, exactamente en y por debajo del umbral, además de cero; confirmar señal y etiqueta esperadas.
+
+### Pruebas para la Historia 4
+
+- [ ] T023 [P] [US4] Añadir pruebas de clasificación en `mobile/test/data/stock_item_test.dart` para cero, cantidad positiva igual al umbral, por debajo y por encima; añadir prueba de widget de etiqueta/semántica en `mobile/test/shared/stock_badge_test.dart`.
+- [ ] T024 [US4] Verificar con respuesta real del servicio que `umbral_alerta` se mapea correctamente y registrar si se usa el fallback existente de 2 en `docs/evidencia/sprint-4-movil/stock-bajo.md`.
+
+### Implementación para la Historia 4
+
+- [ ] T025 [US4] Corregir el mapeo del umbral y su fallback, si la verificación de T024 encuentra discrepancia, en `mobile/lib/data/dto/prenda_dto.dart` y `mobile/lib/data/models/`; no establecer una regla de negocio distinta de la informada por el sistema.
+- [ ] T026 [US4] Integrar o ajustar `StockBadge` en la ficha y matriz de existencias en `mobile/lib/features/ficha_prenda/ficha_view.dart`, `mobile/lib/features/ficha_prenda/matriz_existencias.dart` y `mobile/lib/shared/stock_badge.dart`, mostrando señal textual/semántica solo cuando corresponda.
+
+**Punto de control**: cantidad cero muestra “Agotado”; cantidad positiva igual o menor al umbral muestra señal de stock bajo; superior al umbral no la muestra.
+
+---
+
+## Fase 7: Historia 5 — Aprender a usar e instalar la app (Prioridad: P1)
+
+**Objetivo**: proporcionar ayuda breve y versión dentro de la app, y entregar un APK Android release firmado por un enlace privado con instrucciones claras.
+
+**Prueba independiente**: una persona no participante consulta la ayuda para completar búsqueda, escaneo, venta y solicitud de traspaso; sigue las instrucciones, instala y abre el APK en un Android compatible y registra aceptación o hallazgos.
+
+### Pruebas para la Historia 5
+
+- [ ] T027 [P] [US5] Añadir pruebas de widget para los cuatro temas de ayuda y la versión instalada en `mobile/test/features/ayuda/ayuda_view_test.dart`.
+- [ ] T028 [US5] Verificar en dispositivos Android acordados que el APK instalado muestra la versión, usa sistema real, confía en TLS y completa el arranque/login; registrar versión, build y hash sin datos sensibles en `docs/evidencia/sprint-4-movil/entrega-android.md`.
+- [ ] T029 [US5] Realizar prueba de instalación con una persona no participante y revisión del flujo principal por la dueña; registrar aceptación o hallazgos en `docs/evidencia/sprint-4-movil/aceptacion-duena.md`.
+
+### Implementación para la Historia 5
+
+- [ ] T030 [US5] Crear la feature de ayuda con contenido breve para buscar, escanear, descontar y solicitar traspaso en `mobile/lib/features/ayuda/`; mostrar la versión instalada mediante la fuente de metadatos de compilación existente o aprobada, sin duplicarla manualmente.
+- [ ] T031 [US5] Añadir acceso a Ayuda desde la navegación existente en `mobile/lib/features/home/` y registrar/integrar la ruta mediante el mecanismo de navegación existente en `mobile/lib/`.
+- [ ] T032 [US5] Configurar `release` para firma de distribución mediante propiedades/secretos locales no versionados en `mobile/android/app/build.gradle.kts` y actualizar exclusiones necesarias en `mobile/.gitignore`; nunca usar la firma debug para la entrega ni añadir llaves al repo.
+- [ ] T033 [US5] Actualizar `mobile/README.md` con pasos de compilación release usando `USE_MOCK=false`, URLs HTTPS y provisión local de firma; documentar iPhone como pendiente de Mac y el canal privado Android.
+- [ ] T034 [US5] Compilar, verificar firma no-debug, versión, hash, instalación y arranque del APK; publicar solo en el enlace privado acordado y registrar enlace con acceso restringido, instrucciones y resultado en `docs/evidencia/sprint-4-movil/entrega-android.md`.
+
+**Punto de control**: T034 está bloqueada hasta completar T002 y T003. No publicar un build HTTP, demo o firmado con debug.
+
+---
+
+## Fase 8: Regresión y cierre
+
+**Propósito**: demostrar que los sprints anteriores siguen funcionando y consolidar evidencia de aceptación.
+
+- [ ] T035 [P] Ejecutar la regresión de login, búsqueda, escáner, ficha, venta, traspaso y avisos en `mobile/`; adjuntar resumen de `flutter analyze` y `flutter test` a `docs/evidencia/sprint-4-movil/regresion.md`.
+- [ ] T036 Verificar el caso de dos ventas concurrentes de la última pieza en entorno acordado y registrar el resultado del sistema y ambos clientes en `docs/evidencia/sprint-4-movil/concurrencia-inventario.md`; si el servicio no puede probarse, dejarlo explícitamente bloqueado, sin simular aprobación.
+- [ ] T037 [P] Completar la matriz de criterios SC-001–SC-009, los dispositivos cubiertos, límites conocidos y pendiente iPhone en `docs/evidencia/sprint-4-movil/cierre.md`.
+- [ ] T038 Ejecutar de principio a fin `specs/004-cierre-entrega-movil/quickstart.md`, actualizar la documentación que diverja y confirmar que no se incorporaron secretos, cuentas personales ni URL con credenciales al repositorio.
+
+---
+
+## Dependencias y orden de ejecución
+
+### Dependencias entre fases
+
+- Preparación (T001–T003): inmediata; T002 y T003 dependen de responsables externos, pero el trabajo local no debe publicar release mientras estén pendientes.
+- Base compartida (T004–T007): depende de la línea base; habilita validaciones coherentes para las historias.
+- Historias 1 y 2: dependen de la base compartida y pueden investigarse en paralelo; la aceptación real de US1 requiere T002.
+- Historias 3 y 4: dependen de la base compartida y pueden avanzar en paralelo con US1/US2 sobre archivos diferentes.
+- Historia 5: la ayuda puede desarrollarse tras la base; empaquetado/publicación depende de T002, T003 y de completar las correcciones bloqueantes de las historias previas.
+- Regresión/cierre (T035–T038): después de las historias objetivo; el cierre del release exige registrar cualquier bloqueo en lugar de marcarlo aprobado.
+
+### Oportunidades de paralelización
+
+- T002 y T003 pueden realizarse en paralelo con la preparación documental.
+- T008 y la prueba manual de permisos/refresco pueden repartirse una vez disponibles las cuentas/servicios.
+- T013 y T014 tocan suites distintas y pueden prepararse en paralelo.
+- T018/T019 y T023 pueden desarrollarse en paralelo; los cambios de UI de US3 y US4 deben coordinarse si coinciden en la ficha.
+- T027 puede avanzar en paralelo con validaciones de la app existente.
+
+## Estrategia de entrega
+
+1. Establecer línea base y resolver la base compartida sin alterar los mocks de pruebas.
+2. Validar primero US1 como MVP real; documentar bloqueo externo si falta HTTPS/certificado.
+3. Completar recuperación de errores y después los ajustes de fluidez, accesibilidad y stock bajo.
+4. Construir ayuda; habilitar distribución únicamente con HTTPS, llave release y aceptación verificadas.
+5. Ejecutar regresión completa y registrar la aceptación de la dueña o hallazgos abiertos.
