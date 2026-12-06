@@ -119,7 +119,7 @@ Como empleado o dueña, quiero una guía breve e instrucciones de instalación p
 - **FR-004**: Las pantallas que consultan información DEBEN comunicar los estados de carga, contenido vacío, contenido disponible y error, según corresponda.
 - **FR-005**: Los errores de conexión y disponibilidad DEBEN explicarse en español y ofrecer reintento cuando sea seguro.
 - **FR-006**: La app DEBE distinguir los casos de falta de conexión, servicio no disponible, sesión vencida, falta de permisos y existencia insuficiente mediante mensajes apropiados.
-- **FR-007**: Las peticiones DEBEN tener un límite de espera; al excederlo, la app DEBE finalizar la espera y comunicar que se puede reintentar.
+- **FR-007**: Las peticiones DEBEN tener un límite de espera de 10 segundos para conectar y 15 segundos para recibir respuesta; al exceder el límite aplicable, la app DEBE finalizar la espera y comunicar que se puede reintentar de forma segura.
 - **FR-008**: Sin conexión, la app DEBE avisar al usuario y bloquear las acciones que modifican datos.
 - **FR-009**: Una sesión vencida DEBE conducir al inicio de sesión. La app DEBE conservar el contexto no sensible cuando sea posible y NO DEBE repetir automáticamente una modificación cuyo resultado sea incierto.
 - **FR-010**: Una respuesta de falta de permisos NO DEBE cerrar la sesión; una existencia insuficiente DEBE mostrar la cantidad vigente que informe el servicio.
@@ -132,7 +132,7 @@ Como empleado o dueña, quiero una guía breve e instrucciones de instalación p
 - **FR-017**: La entrega DEBE documentar que iPhone queda pendiente por falta de un equipo Mac para compilar y validar; no se exige una compilación iOS en este cierre.
 - **FR-018**: La entrega DEBE proporcionar el instalable Android mediante un enlace directo privado e incluir instrucciones claras para instalarlo.
 - **FR-019**: La prueba de aceptación DEBE recorrer, con el sistema real, inicio de sesión, búsqueda, escáner, ficha, venta, traspaso, avisos y cierre de sesión, con los roles aplicables.
-- **FR-020**: La prueba de aceptación DEBE verificar que una modificación de inventario confirmada se refleja al volver a consultar desde otra sucursal y que el servicio impide que dos ventas concurrentes de la última pieza dejen existencia negativa.
+- **FR-020**: La prueba de aceptación DEBE verificar que una modificación de inventario confirmada se refleja al consultar el mismo inventario desde otra sesión con permiso para ver la sucursal afectada, y que dos ventas concurrentes de la última pieza sobre el mismo inventario no dejan existencia negativa.
 - **FR-021**: La entrega DEBE incluir resultados de regresión de las funcionalidades anteriores y evidencia del recorrido de aceptación en dispositivos reales o emuladores acordados.
 - **FR-022**: La dueña DEBE poder revisar el instalable y registrar aceptación o hallazgos antes del cierre del proyecto.
 - **FR-023**: La app NO DEBE incorporar modo sin conexión, precios, gestión de usuarios ni reportes; esas funciones quedan fuera del alcance móvil.
@@ -152,7 +152,7 @@ Como empleado o dueña, quiero una guía breve e instrucciones de instalación p
 
 - **SC-001**: El 100 % de los recorridos de aceptación con cuentas válidas muestra información del sistema real y no datos de demostración.
 - **SC-002**: El 100 % de los casos de error de conexión, demora, sesión vencida, falta de permisos y existencia insuficiente produce el mensaje y comportamiento definidos, sin mostrar detalles técnicos.
-- **SC-003**: En una prueba de 20 búsquedas y aperturas de ficha en un dispositivo Android representativo, al menos 19 se completan sin bloqueo perceptible; los resultados o errores quedan visibles para la persona.
+- **SC-003**: En una red Wi-Fi estable y un dispositivo Android representativo identificado, al menos 19 de 20 operaciones de búsqueda y apertura de ficha muestran contenido utilizable o un error recuperable en 5 segundos o menos; durante la prueba la interfaz permanece interactiva y no queda sin resultado ni estado visible.
 - **SC-004**: En el recorrido de aceptación, la app permite completar búsqueda, escaneo, consulta, venta y seguimiento de un traspaso sin pasos que requieran datos de demostración.
 - **SC-005**: En el ensayo de dos ventas concurrentes de la última pieza, la existencia final nunca es negativa y la app comunica el resultado real de cada operación.
 - **SC-006**: El 100 % de las tareas de búsqueda, escaneo, venta y solicitud de traspaso descritas en la guía se encuentra en la ayuda dentro de la app.
@@ -163,7 +163,7 @@ Como empleado o dueña, quiero una guía breve e instrucciones de instalación p
 ## Supuestos
 
 - El alcance de este feature es exclusivamente la app móvil; no se modificarán la API, la infraestructura ni la web desde esta especificación.
-- El inicio de sesión, búsqueda, ficha, escáner, ventas, traspasos y avisos ya existen y se validan; no se reimplementan salvo defectos necesarios para cumplir los criterios de aceptación.
+- El inicio de sesión, búsqueda, ficha, escáner y ventas forman parte de la base existente. Los recorridos de traspasos y avisos del Sprint 3 deben estar integrados en `develop` antes de ejecutar su aceptación del Sprint 4; este Sprint puede corregir defectos necesarios, pero no reimplementará esas funcionalidades.
 - El sistema de entrega se ejecuta en un entorno privado accesible desde los teléfonos mediante HTTPS; no requiere un servicio público ni Cloudflare Tunnel, pero Integrante 2 debe proporcionar URLs y certificados confiables.
 - El servicio aplica las reglas de permisos, concurrencia y existencia no negativa; la app presenta sus respuestas y no sustituye esas reglas.
 - Android es la plataforma obligatoria para la entrega. La decisión de compilar también para iPhone está pendiente.

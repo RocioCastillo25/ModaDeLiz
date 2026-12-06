@@ -17,10 +17,10 @@
 
 ## D3. Firma y versión del APK
 
-- **Decisión**: generar Android release con una llave de distribución controlada por el equipo, no incluida en Git; la firma se configura mediante material local protegido y la versión/build se documentan junto al enlace privado.
+- **Decisión**: generar Android release con una llave de distribución controlada por el equipo, no incluida en Git; la firma se configura mediante material local protegido. La versión visible se entrega en `APP_VERSION`, igual a `--build-name`; versión y build se documentan con el hash en evidencia, y el enlace se comparte por un canal privado separado.
 - **Evidencia**: `mobile/android/app/build.gradle.kts` usa actualmente firma debug en `release`; `mobile/.gitignore` excluye llaves; `mobile/pubspec.yaml` declara `1.0.0+1` y permite sobrescribir versión/build.
 - **Justificación**: la llave debug no es una identidad de distribución gestionada y dificulta actualizaciones confiables. No se guardará material de firma en el repo ni en la documentación.
-- **Alternativas**: firmar con debug (rechazada para el release de entrega); commitear el keystore (prohibido); entregar sin firma verificable (no satisface la instalación/actualización controlada).
+- **Alternativas**: firmar con debug (rechazada para el release de entrega); commitear el keystore (prohibido); añadir una dependencia de metadatos solo para leer la versión (innecesaria mientras el build define `APP_VERSION` y usa el mismo `--build-name`); entregar sin firma verificable (no satisface la instalación/actualización controlada).
 - **Dependencia**: equipo debe acordar custodio, respaldo y transferencia segura de la llave; el flujo de validación debe funcionar sin que la llave aparezca en CI/logs o Git.
 
 ## D4. Stock bajo en la ficha

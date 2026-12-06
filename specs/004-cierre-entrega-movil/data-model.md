@@ -11,18 +11,18 @@ El Sprint 4 no crea entidades persistentes de negocio. Usa los modelos existente
 | Identificador de usuario | Asociar sesión y autorización de operaciones | Proviene del perfil autenticado; no es editable |
 | Rol | Mostrar accesos pertinentes y validar el recorrido por rol | Empleado y gerente acceden a móvil; permisos definitivos los decide el servicio |
 | Sucursal | Destino de operaciones de inventario/traspasos y contexto de la ficha | Proviene del usuario autenticado |
-| Token y expiración | Autenticación de peticiones | Token solo en almacenamiento seguro; nunca se registra ni incluye en evidencia |
+| `Session.accessToken` | Autenticación de peticiones | Token solo en almacenamiento seguro; nunca se registra ni incluye en evidencia. La contraseña no se persiste. |
+| `Session.expiresAt`, `Session.refreshToken`, `Session.refreshExpiresAt` | Vigencia y renovación de sesión | Metadatos de sesión; tokens solo en almacenamiento seguro. No se incluyen en evidencia ni logs. |
 
 ### Prenda, existencia e indicador
 
 | Dato | Uso | Validación / presentación |
 |---|---|---|
-| Prenda | Ficha, descripción e imagen | Campos adaptados desde la respuesta del servicio |
-| Existencia | Cantidad de una prenda, sucursal, talla y color | La API garantiza reglas de stock; la app muestra la cantidad confirmada |
-| Umbral de alerta | Determinar el indicador contextual | Cantidad positiva e igual o menor al umbral → “Stock bajo”; cantidad cero → “Agotado”; texto e ícono además del color |
-| URL de imagen | Carga de la imagen de ficha | Rutas relativas resueltas con el origen configurado; error de imagen no bloquea el resto de la ficha |
+| `Prenda.alertThreshold` (`umbral_alerta` en JSON) | Determinar el indicador contextual | Se mapea del DTO; fallback actual 2 solo cuando el campo no está presente. Para cantidad positiva: `quantity <= alertThreshold` → “Stock bajo”; cero → “Agotado”. |
+| `StockItem.quantity` | Cantidad de una prenda, sucursal, talla y color | Entero no negativo; la API conserva la autoridad de las reglas de stock y la app presenta la cantidad confirmada. |
+| `Prenda.photoUrl` | Carga de la imagen de ficha | Rutas relativas resueltas con el origen configurado; error de imagen no bloquea el resto de la ficha. |
 
-**Dato incompleto**: el DTO actual usa umbral 2 cuando `umbral_alerta` no viene. Debe verificarse que sea coherente con el contrato real; no persistir ni inferir un umbral distinto en la interfaz.
+**Verificación pendiente**: el DTO actual usa umbral 2 cuando `umbral_alerta` no viene. Confirmar que coincide con el contrato real; no persistir ni inferir un umbral distinto en la interfaz. La identidad de modelo canónica es `Prenda.alertThreshold`; el nombre wire es `umbral_alerta`.
 
 ### Venta, traspaso y aviso
 
@@ -33,7 +33,7 @@ Se reutilizan `StockItem`, `Transfer` y `AppNotification` existentes. El Sprint 
 | Dato | Descripción | Regla |
 |---|---|---|
 | Nombre y número de versión | Identifican la app instalada y el APK compartido | Deben coincidir con la versión aprobada por el equipo y ser visibles desde Ayuda |
-| Canal de distribución | Enlace directo privado del instalable | Solo accesible a la dueña y personal autorizado |
+| Canal de distribución | Medio privado para obtener el instalable | Solo accesible a la dueña y personal autorizado; la URL efectiva no se incluye en documentos versionados. |
 | URL API y URL identidad | Destinos del release | HTTPS y certificados confiables desde los teléfonos de prueba; se configuran al compilar |
 | Modo de datos | Indica si se usan servicios reales o repositorios demo | La entrega debe ser real; los mocks permanecen para pruebas |
 | Firma del APK | Identidad que permite validar/actualizar la app | Llave externa al repositorio, custodio y respaldo documentados fuera de Git |

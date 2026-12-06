@@ -17,7 +17,7 @@ Resultado esperado: análisis sin errores y pruebas de regresión aprobadas.
 ## 2. Ejecutar contra servicios privados
 
 ```text
-flutter run --dart-define=USE_MOCK=false --dart-define=API_BASE_URL=https://<api-privada>/api/v1 --dart-define=KEYCLOAK_BASE_URL=https://<identidad-privada>
+flutter run --dart-define=APP_VERSION=<version-aprobada> --dart-define=USE_MOCK=false --dart-define=API_BASE_URL=https://<api-privada>/api/v1 --dart-define=KEYCLOAK_BASE_URL=https://<identidad-privada>
 ```
 
 Resultado esperado: inicio de sesión real, consulta y ficha; no debe aparecer “Modo de prueba”. Verifica certificado y conectividad desde el mismo teléfono que se usará para la aceptación.
@@ -32,6 +32,7 @@ Resultado esperado: inicio de sesión real, consulta y ficha; no debe aparecer �
 6. Repetir consultas y escrituras sin conexión, con servicio no disponible, timeout, 401, 403 y 409; confirmar mensajes claros y ausencia de envíos duplicados.
 7. Probar texto ampliado, modo de reducción de movimiento, listas largas y carga de imagen lenta o fallida.
 8. Cerrar sesión; verificar limpieza del contexto visible. Probar push si la configuración está disponible; de lo contrario verificar que los avisos internos funcionan sin errores.
+9. En Wi-Fi estable, medir 20 búsquedas/aperturas en el Android identificado; al menos 19 deben mostrar contenido utilizable o error recuperable en 5 segundos o menos, con la interfaz interactiva.
 
 Registrar dispositivo/modelo, versión, build, rol, red/entorno, resultado por paso y evidencia sin datos personales, contraseñas, tokens ni URLs con credenciales.
 
@@ -40,10 +41,10 @@ Registrar dispositivo/modelo, versión, build, rol, red/entorno, resultado por p
 El equipo provisiona la configuración de firma localmente sin incluir keystore ni contraseñas en el repositorio. Luego compila con endpoints privados HTTPS y `USE_MOCK=false`:
 
 ```text
-flutter build apk --release --build-name=<version-aprobada> --build-number=<build-aprobado> --dart-define=USE_MOCK=false --dart-define=API_BASE_URL=https://<api-privada>/api/v1 --dart-define=KEYCLOAK_BASE_URL=https://<identidad-privada>
+flutter build apk --release --build-name=<version-aprobada> --build-number=<build-aprobado> --dart-define=APP_VERSION=<version-aprobada> --dart-define=USE_MOCK=false --dart-define=API_BASE_URL=https://<api-privada>/api/v1 --dart-define=KEYCLOAK_BASE_URL=https://<identidad-privada>
 ```
 
-Antes de distribuir, comprobar firma release (no debug), versión, instalación/arranque, certificado TLS y login real en teléfono. Publicar solo en el enlace privado acordado con instrucciones de instalación. Registrar el hash del APK y la aceptación/hallazgos de la dueña.
+La app muestra la versión de `APP_VERSION`; debe coincidir con `--build-name`. Antes de distribuir, comprobar firma release (no debug), versión, instalación/arranque, certificado TLS y login real en teléfono. Publicar solo por el canal privado acordado con instrucciones de instalación. Registrar en evidencia el hash del APK y la aceptación/hallazgos de la dueña, nunca la URL privada.
 
 ## 5. Bloqueos
 

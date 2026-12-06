@@ -24,7 +24,7 @@ La compilación de entrega debe forzar `USE_MOCK=false`, recibir URL HTTPS de AP
 
 **Tipo de proyecto**: aplicación móvil.
 
-**Metas de rendimiento**: mantener interacción sin bloqueos perceptibles en búsqueda, escáner, ficha e inventario en un dispositivo Android representativo; registrar duración de 20 búsquedas/aperturas y aprobar al menos 19 sin bloqueo. La aceptación recoge dispositivo, condiciones de red y tiempos para que el resultado sea reproducible.
+**Metas de rendimiento**: en una red Wi-Fi estable y un dispositivo Android representativo identificado, al menos 19 de 20 operaciones de búsqueda y apertura de ficha deben mostrar contenido utilizable o un error recuperable en 5 segundos o menos. Registrar los tiempos, dispositivo y condiciones de red para reproducibilidad; la interfaz debe seguir interactiva mientras espera.
 
 **Restricciones**: HTTPS con certificado confiable para API y Keycloak; `USE_MOCK=false` para entrega; no modificar `api/`, `infra/` ni `web/`; no secretos en Git; sin modo sin conexión ni precios; la API conserva la autoridad de permisos e inventario; APK privado firmado con llave externa al repositorio.
 
@@ -92,7 +92,7 @@ mobile/
 docs/evidencia/sprint-4-movil/                   # resultados y capturas sin secretos
 ```
 
-**Decisión de estructura**: cambios acotados a la aplicación Flutter existente. La ayuda será una feature nueva; la señal de stock reutilizará la clasificación y el badge actuales, no duplicará lógica. La configuración de compilación respetará el HTTPS y la firma release sin guardar llaves en el repositorio. La evidencia puede residir en `docs/`, que está dentro del alcance documental móvil.
+**Decisión de estructura**: cambios acotados a la aplicación Flutter existente. La ayuda será una feature nueva con View y ViewModel `ChangeNotifier` registrados mediante `get_it`; la señal de stock reutilizará la clasificación y el badge actuales, no duplicará lógica. La versión visible se inyectará como `APP_VERSION`, con el mismo valor que `--build-name`, para no añadir dependencias. La configuración de compilación respetará el HTTPS y la firma release sin guardar llaves en el repositorio. La evidencia puede residir en `docs/`, pero nunca contendrá el enlace privado de descarga.
 
 ## Seguimiento de complejidad
 

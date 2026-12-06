@@ -26,7 +26,7 @@ El endpoint debe ser accesible desde los dispositivos autorizados mediante red p
 
 - El APK se firma con una llave de distribución separada de la llave debug.
 - La misma llave debe custodiarse para permitir actualizaciones futuras; su almacenamiento y respaldo se coordinan fuera del repositorio.
-- El enlace de descarga es privado, limitado a personas autorizadas y acompañado por versión, fecha, instrucciones y resumen de verificación del archivo.
+- El enlace de descarga es privado y limitado a personas autorizadas. La URL efectiva se comparte por el canal privado acordado y **no se guarda en archivos versionados**. La evidencia del repositorio registra versión, fecha, hash del APK e instrucciones, además del nombre del canal (no el enlace).
 - No se publica una URL de prueba ni una compilación demo como si fuera la entrega real.
 
 ## Comportamiento de servicios

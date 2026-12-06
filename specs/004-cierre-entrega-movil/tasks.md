@@ -12,7 +12,7 @@
 
 - [ ] T001 Ejecutar y registrar la línea base de `flutter analyze` y `flutter test` desde `mobile/`; guardar comandos, resultados y versión Flutter en `docs/evidencia/sprint-4-movil/linea-base.md`.
 - [ ] T002 [P] Confirmar y registrar con el responsable de infraestructura las URLs privadas HTTPS de API/Keycloak y la confianza TLS desde los teléfonos; actualizar únicamente `specs/004-cierre-entrega-movil/contracts/entorno-entrega.md` con datos no secretos, o marcar el bloqueo si aún no están disponibles.
-- [ ] T003 [P] Acordar custodio, provisión local y respaldo de la llave de distribución sin copiar keystore ni contraseñas al repositorio; registrar el procedimiento seguro no sensible en `mobile/README.md`.
+- [ ] T003 [P] Acordar con el equipo el custodio, la provisión local y el respaldo de la llave de distribución sin copiar keystore ni contraseñas al repositorio; confirmar que el material está disponible antes del release. La documentación del procedimiento queda centralizada en T033.
 
 ---
 
@@ -38,7 +38,7 @@
 ### Pruebas para la Historia 1
 
 - [ ] T008 [P] [US1] Añadir pruebas de selección del repositorio real con `USE_MOCK=false` y de no exposición de datos de demo en `mobile/test/core/service_locator_test.dart` y `mobile/test/app_test.dart`.
-- [ ] T009 [US1] Ejecutar en Android la prueba de aceptación por rol contra API/Keycloak HTTPS privados para login, inventario, ficha, venta, traspaso y avisos; registrar resultados en `docs/evidencia/sprint-4-movil/aceptacion-sistema-real.md`.
+- [ ] T009 [US1] Después de que los recorridos de traspasos y avisos del Sprint 3 estén integrados en `develop`, ejecutar en Android la prueba de aceptación por rol contra API/Keycloak HTTPS privados para login, inventario, ficha, venta, traspaso y avisos; registrar resultados en `docs/evidencia/sprint-4-movil/aceptacion-sistema-real.md`.
 - [ ] T010 [US1] Verificar que un cambio confirmado se ve tras una nueva consulta y que una respuesta 403 informa falta de permiso conservando la sesión; registrar evidencia y cualquier defecto en el informe de T009.
 
 ### Implementación para la Historia 1
@@ -58,7 +58,7 @@
 
 ### Pruebas para la Historia 2
 
-- [ ] T013 [P] [US2] Ampliar pruebas del cliente HTTP e interceptor para desconexión, timeout, 401, 403 y errores de servicio en `mobile/test/core/auth_interceptor_test.dart` y las pruebas de `ApiClient` existentes (crear `mobile/test/core/api_client_test.dart` si no existe).
+- [ ] T013 [P] [US2] Ampliar pruebas del cliente HTTP e interceptor para desconexión, timeout (10 s de conexión y 15 s de recepción), 401, 403 y errores de servicio en `mobile/test/core/auth_interceptor_test.dart` y las pruebas de `ApiClient` existentes (crear `mobile/test/core/api_client_test.dart` si no existe).
 - [ ] T014 [P] [US2] Añadir pruebas de ViewModel para respuesta de existencia insuficiente, reintento seguro y ausencia de repetición de venta/traspaso inciertos en `mobile/test/features/venta/venta_view_model_test.dart` y las pruebas de traspasos existentes.
 
 ### Implementación para la Historia 2
@@ -86,7 +86,7 @@
 
 - [ ] T020 [US3] Corregir hallazgos de desbordamiento o pérdida de legibilidad con tamaño de texto ampliado en `mobile/lib/features/busqueda/`, `mobile/lib/features/ficha_prenda/` y `mobile/lib/features/escaner/`, manteniendo los patrones accesibles existentes.
 - [ ] T021 [US3] Corregir fallos de fluidez o estados visuales de carga/error de imagen en `mobile/lib/shared/prenda_image.dart` y las pantallas afectadas, sin añadir caché ni dependencias salvo justificación aprobada.
-- [ ] T022 [US3] Ejecutar 20 búsquedas/aperturas y el recorrido de accesibilidad en Android representativo; guardar dispositivo, condiciones y resultados en `docs/evidencia/sprint-4-movil/rendimiento-accesibilidad.md` y verificar el criterio de al menos 19 sin bloqueo perceptible.
+- [ ] T022 [US3] En Wi-Fi estable y Android representativo identificado, medir 20 operaciones de búsqueda/apertura; verificar que al menos 19 muestran contenido utilizable o error recuperable en 5 segundos o menos y que la interfaz sigue interactiva. Guardar dispositivo, red y tiempos en `docs/evidencia/sprint-4-movil/rendimiento-accesibilidad.md`.
 
 **Punto de control**: imágenes fallidas no bloquean la ficha; texto ampliado y preferencia de reducir movimiento se respetan.
 
@@ -105,7 +105,7 @@
 
 ### Implementación para la Historia 4
 
-- [ ] T025 [US4] Corregir el mapeo del umbral y su fallback, si la verificación de T024 encuentra discrepancia, en `mobile/lib/data/dto/prenda_dto.dart` y `mobile/lib/data/models/`; no establecer una regla de negocio distinta de la informada por el sistema.
+- [ ] T025 [US4] Corregir, si T024 encuentra discrepancia, el mapeo de `Prenda.alertThreshold` desde `umbral_alerta` y su fallback en `mobile/lib/data/dto/prenda_dto.dart` y `mobile/lib/data/models/prenda.dart`; la clasificación usa `StockItem.quantity` conforme a `data-model.md` y no establece una regla distinta de la informada por el sistema.
 - [ ] T026 [US4] Integrar o ajustar `StockBadge` en la ficha y matriz de existencias en `mobile/lib/features/ficha_prenda/ficha_view.dart`, `mobile/lib/features/ficha_prenda/matriz_existencias.dart` y `mobile/lib/shared/stock_badge.dart`, mostrando señal textual/semántica solo cuando corresponda.
 
 **Punto de control**: cantidad cero muestra “Agotado”; cantidad positiva igual o menor al umbral muestra señal de stock bajo; superior al umbral no la muestra.
@@ -122,15 +122,15 @@
 
 - [ ] T027 [P] [US5] Añadir pruebas de widget para los cuatro temas de ayuda y la versión instalada en `mobile/test/features/ayuda/ayuda_view_test.dart`.
 - [ ] T028 [US5] Verificar en dispositivos Android acordados que el APK instalado muestra la versión, usa sistema real, confía en TLS y completa el arranque/login; registrar versión, build y hash sin datos sensibles en `docs/evidencia/sprint-4-movil/entrega-android.md`.
-- [ ] T029 [US5] Realizar prueba de instalación con una persona no participante y revisión del flujo principal por la dueña; registrar aceptación o hallazgos en `docs/evidencia/sprint-4-movil/aceptacion-duena.md`.
+- [ ] T029 [US5] Realizar cinco intentos independientes del recorrido principal, uno por cada persona de prueba no participante; verificar que al menos cuatro se completan sin ayuda. La dueña revisa el flujo y registra aceptación o hallazgos en `docs/evidencia/sprint-4-movil/aceptacion-duena.md`.
 
 ### Implementación para la Historia 5
 
-- [ ] T030 [US5] Crear la feature de ayuda con contenido breve para buscar, escanear, descontar y solicitar traspaso en `mobile/lib/features/ayuda/`; mostrar la versión instalada mediante la fuente de metadatos de compilación existente o aprobada, sin duplicarla manualmente.
+- [ ] T030 [US5] Crear la feature de ayuda con View y `AyudaViewModel` (`ChangeNotifier`) en `mobile/lib/features/ayuda/`, registrar el ViewModel mediante `get_it` en `mobile/lib/core/di/service_locator.dart`, y cubrir búsqueda, escaneo, descuento, solicitud de traspaso y versión. Obtener la versión de `String.fromEnvironment('APP_VERSION')`, con el mismo valor que `--build-name` y sin añadir dependencias.
 - [ ] T031 [US5] Añadir acceso a Ayuda desde la navegación existente en `mobile/lib/features/home/` y registrar/integrar la ruta mediante el mecanismo de navegación existente en `mobile/lib/`.
 - [ ] T032 [US5] Configurar `release` para firma de distribución mediante propiedades/secretos locales no versionados en `mobile/android/app/build.gradle.kts` y actualizar exclusiones necesarias en `mobile/.gitignore`; nunca usar la firma debug para la entrega ni añadir llaves al repo.
-- [ ] T033 [US5] Actualizar `mobile/README.md` con pasos de compilación release usando `USE_MOCK=false`, URLs HTTPS y provisión local de firma; documentar iPhone como pendiente de Mac y el canal privado Android.
-- [ ] T034 [US5] Compilar, verificar firma no-debug, versión, hash, instalación y arranque del APK; publicar solo en el enlace privado acordado y registrar enlace con acceso restringido, instrucciones y resultado en `docs/evidencia/sprint-4-movil/entrega-android.md`.
+- [ ] T033 [US5] Actualizar `mobile/README.md` con pasos de compilación release usando `APP_VERSION` igual a `--build-name`, `USE_MOCK=false`, URLs HTTPS y provisión local de firma; documentar iPhone como pendiente de Mac y el canal privado Android.
+- [ ] T034 [US5] Compilar, verificar firma no-debug, versión, hash, instalación y arranque del APK; distribuir por el canal privado acordado. Registrar en `docs/evidencia/sprint-4-movil/entrega-android.md` versión, hash, instrucciones y nombre del canal, nunca la URL privada.
 
 **Punto de control**: T034 está bloqueada hasta completar T002 y T003. No publicar un build HTTP, demo o firmado con debug.
 
@@ -141,9 +141,12 @@
 **Propósito**: demostrar que los sprints anteriores siguen funcionando y consolidar evidencia de aceptación.
 
 - [ ] T035 [P] Ejecutar la regresión de login, búsqueda, escáner, ficha, venta, traspaso y avisos en `mobile/`; adjuntar resumen de `flutter analyze` y `flutter test` a `docs/evidencia/sprint-4-movil/regresion.md`.
-- [ ] T036 Verificar el caso de dos ventas concurrentes de la última pieza en entorno acordado y registrar el resultado del sistema y ambos clientes en `docs/evidencia/sprint-4-movil/concurrencia-inventario.md`; si el servicio no puede probarse, dejarlo explícitamente bloqueado, sin simular aprobación.
-- [ ] T037 [P] Completar la matriz de criterios SC-001–SC-009, los dispositivos cubiertos, límites conocidos y pendiente iPhone en `docs/evidencia/sprint-4-movil/cierre.md`.
+- [ ] T036 Verificar que una modificación confirmada del mismo inventario se ve desde otra sesión con permiso sobre la sucursal afectada, y que dos ventas concurrentes de la última pieza sobre ese mismo inventario no dejan existencia negativa. Registrar el resultado del sistema y ambos clientes en `docs/evidencia/sprint-4-movil/concurrencia-inventario.md`; si no puede probarse, dejarlo bloqueado, sin simular aprobación.
+- [ ] T037 [P] Completar la matriz de criterios SC-001–SC-009, incluidos los tiempos de 20 operaciones y los cinco intentos de usabilidad, los dispositivos cubiertos, límites conocidos y pendiente iPhone en `docs/evidencia/sprint-4-movil/cierre.md`.
 - [ ] T038 Ejecutar de principio a fin `specs/004-cierre-entrega-movil/quickstart.md`, actualizar la documentación que diverja y confirmar que no se incorporaron secretos, cuentas personales ni URL con credenciales al repositorio.
+- [ ] T039 [P] Añadir pruebas para estados de carga, contenido vacío, contenido disponible y error en las pantallas que consultan información; verificar ViewModels/widgets afectados en `mobile/test/features/` y registrar cualquier excepción de flujo en `docs/evidencia/sprint-4-movil/estados-pantalla.md`.
+- [ ] T040 [P] Si Firebase y el envío push están disponibles, verificar recepción y apertura de una notificación push en Android; si no, documentar el bloqueo y comprobar que avisos internos siguen funcionando. Registrar el resultado en `docs/evidencia/sprint-4-movil/push.md` sin tokens ni datos sensibles.
+- [ ] T041 [P] Añadir prueba unitaria de `AyudaViewModel` sin interfaz en `mobile/test/features/ayuda/ayuda_view_model_test.dart`; comprobar contenido de ayuda y versión configurada.
 
 ---
 
@@ -154,9 +157,10 @@
 - Preparación (T001–T003): inmediata; T002 y T003 dependen de responsables externos, pero el trabajo local no debe publicar release mientras estén pendientes.
 - Base compartida (T004–T007): depende de la línea base; habilita validaciones coherentes para las historias.
 - Historias 1 y 2: dependen de la base compartida y pueden investigarse en paralelo; la aceptación real de US1 requiere T002.
+- La aceptación/regresión de traspasos y avisos requiere primero integrar en `develop` la implementación aprobada del Sprint 3; Sprint 4 no sustituye esa integración.
 - Historias 3 y 4: dependen de la base compartida y pueden avanzar en paralelo con US1/US2 sobre archivos diferentes.
 - Historia 5: la ayuda puede desarrollarse tras la base; empaquetado/publicación depende de T002, T003 y de completar las correcciones bloqueantes de las historias previas.
-- Regresión/cierre (T035–T038): después de las historias objetivo; el cierre del release exige registrar cualquier bloqueo en lugar de marcarlo aprobado.
+- Regresión/cierre (T035–T041): después de las historias objetivo; T039 depende de las pantallas que valida y T041 de T030. El cierre del release exige registrar cualquier bloqueo en lugar de marcarlo aprobado.
 
 ### Oportunidades de paralelización
 
@@ -165,6 +169,8 @@
 - T013 y T014 tocan suites distintas y pueden prepararse en paralelo.
 - T018/T019 y T023 pueden desarrollarse en paralelo; los cambios de UI de US3 y US4 deben coordinarse si coinciden en la ficha.
 - T027 puede avanzar en paralelo con validaciones de la app existente.
+- T039 y T040 pueden ejecutarse en paralelo con la regresión, coordinando el acceso al entorno real y a Firebase cuando corresponda.
+- T041 depende de T030 y puede avanzar en paralelo con pruebas de otras historias una vez disponible el ViewModel.
 
 ## Estrategia de entrega
 
