@@ -4,8 +4,8 @@
 
 | | |
 |---|---|
-| Versión del documento | 1.0 (corresponde a la versión `v0.1.0` del sistema) |
-| Fecha | 25 de noviembre de 2026 |
+| Versión del documento | 2.0 (corresponde a la versión `v1.0.0` del sistema) |
+| Fecha | 4 de diciembre de 2026 (primera versión: 25 de noviembre, con `v0.1.0`) |
 | Repositorio | https://github.com/RocioCastillo25/ModaDeLiz |
 | Metodología | Scrum, 4 sprints de una semana (16 de noviembre al 10 de diciembre de 2026) |
 
@@ -36,7 +36,7 @@ Moda de Liz tiene 5 sucursales en la Sierra Norte de Puebla: Huauchinango (matri
 CheckLizz centraliza el inventario de las 5 sucursales en una sola base de datos y lo expone a través de una API REST que consumen dos clientes:
 
 - **App móvil** para empleados y gerentes: consultar existencias, escanear etiquetas, descontar piezas al vender y solicitar traspasos.
-- **Página web** para la administradora y los gerentes: catálogo, alta y edición de prendas, carga inicial de inventario y reportes.
+- **Página web** para la administradora y los gerentes: catálogo, alta y edición de prendas con foto, carga inicial de inventario, control de traspasos, avisos, reportes en PDF y Excel, historial de movimientos y gestión de usuarios.
 
 ### 1.3 Alcance excluido
 
@@ -62,8 +62,8 @@ flowchart LR
     M -- "1. usuario y contraseña" --> K
     W -- "1. login con PKCE" --> K
     K -- "2. token JWT" --> M & W
-    M -- "3. HTTPS + Bearer JWT" --> A
-    W -- "3. HTTPS + Bearer JWT" --> A
+    M -- "3. HTTP en la red local + Bearer JWT" --> A
+    W -- "3. HTTP en la red local + Bearer JWT" --> A
     A -- "valida firma (JWKS)" --> K
     A -- "SQL con transacciones" --> P
 ```
@@ -194,10 +194,14 @@ flowchart LR
 | Módulo | Responsabilidad |
 |---|---|
 | `auth/AuthProvider.jsx` | Inicia sesión con Keycloak (PKCE), obtiene el perfil y decide qué repositorio usa toda la app |
+| `auth/menu.js` | Enlaces del menú lateral y qué roles ven cada uno (la API vuelve a revisar el permiso) |
 | `api/httpClient.js` | Envuelve `fetch`, agrega el token y traduce errores HTTP a mensajes para el usuario |
 | `repositories/` | `apiRepository` (real) y `mockRepository` (datos en memoria), intercambiables con `VITE_USE_MOCK` |
-| `pages/*.js` | Lógica sin interfaz (validación, carga CSV), probada aparte en `web/test/` (`npm test`) |
-| `pages/*.jsx` | Pantallas: catálogo, ficha, existencias, formulario de prenda y carga inicial |
+| `components/` | Barra superior, menú lateral, campana de avisos, «Volver» y estados de cargando, vacío y error |
+| `pages/*.js` | Reglas sin interfaz: validación de prendas y usuarios, carga CSV, quién puede actuar en un traspaso, filtros de stock bajo, periodo de reportes, historial. Probadas en `web/test/` (112 pruebas, `npm test`) |
+| `pages/*.jsx` | Pantallas: inicio, catálogo, ficha, formulario de prenda, existencias, historial, carga de inventario, traspasos, reportes y usuarios |
+
+Los filtros de catálogo y existencias viven en la dirección (`?estado=agotado`), así que se conservan al volver de una ficha y se pueden compartir. La campana de avisos consulta el contador cada minuto, al cambiar de pantalla y al volver a la pestaña.
 
 ---
 
@@ -229,6 +233,7 @@ La sucursal de cada operación se toma del **usuario autenticado**, nunca de un 
 - Los mensajes de error no revelan detalles internos; los errores inesperados responden un genérico `ERROR_INTERNO`.
 - Los secretos viven en `.env`, que está en `.gitignore`; al repositorio solo sube `.env.example`.
 - El contenedor de la API corre con el usuario sin privilegios `node`.
+- **Entrega local:** el sistema corre en una computadora de la tienda y se usa por HTTP dentro de su red. No se publica en internet, así que no hay dominio, certificado ni Cloudflare Tunnel. Si algún día se publica, debe ir detrás de HTTPS.
 
 ---
 
@@ -394,7 +399,7 @@ gitGraph
 
 ### 8.5 Versiones
 
-Se usa **versionado semántico** (`MAYOR.MENOR.PARCHE`). Mientras el sistema está en construcción, la versión mayor es `0`, y cada entrega a la dueña sube la versión menor (`v0.1.0`, `v0.2.0`…). Los cambios de cada versión se registran en `CHANGELOG.md` y en la *release* de GitHub.
+Se usa **versionado semántico** (`MAYOR.MENOR.PARCHE`). Mientras el sistema estuvo en construcción la versión mayor fue `0`: la `v0.1.0` (catálogo, carga inicial, búsqueda y ficha) se publicó al cerrar el Sprint 1. La entrega a la dueña es la **`v1.0.0`**, que se publica con una rama `release/v1.0.0`, un PR a `main` y la etiqueta sobre el commit de la fusión. Los cambios de cada versión se registran en `CHANGELOG.md` y en la *release* de GitHub; los pasos están en `docs/release-v1.0.0.md`.
 
 ---
 
@@ -402,7 +407,7 @@ Se usa **versionado semántico** (`MAYOR.MENOR.PARCHE`). Mientras el sistema est
 
 ### 9.1 Servicios
 
-Todo el backend se levanta con un solo comando definido en `docker-compose.yml`:
+Todo el sistema (base, Keycloak, API, web y respaldo) se levanta con un solo comando definido en `docker-compose.yml`:
 
 ```mermaid
 flowchart LR
@@ -410,20 +415,28 @@ flowchart LR
         PG[("postgres<br/>postgres:16-alpine<br/>:5432")]
         KC["keycloak<br/>keycloak:26.0<br/>:8080"]
         API["api<br/>build ./api<br/>:3000"]
+        WEB["web<br/>build ./web<br/>:5173"]
+        BK["backup<br/>pg_dump diario"]
         PGA["pgadmin (opcional)<br/>:5050"]
     end
     API -- "DB_HOST=postgres" --> PG
     API -- "JWKS http://keycloak:8080" --> KC
+    WEB -. "el navegador llama a :3000 y :8080" .-> API
+    BK --> PG
     PGA -.-> PG
     V1[("pgdata")] --- PG
     V2[("keycloakdata")] --- KC
+    V3[("uploads<br/>fotos")] --- API
+    V4[("./backups")] --- BK
 ```
 
 | Servicio | Imagen | Puerto en la PC | Detalle |
 |---|---|---|---|
 | `postgres` | `postgres:16-alpine` | `5432` (`POSTGRES_PORT`) | Ejecuta `infra/postgres/init/*.sql` la primera vez; *healthcheck* con `pg_isready` |
 | `keycloak` | `quay.io/keycloak/keycloak:26.0` | `8080` (`KEYCLOAK_PORT`) | `start-dev --import-realm`: importa roles, cliente y usuarios de `realm-checklizz.json` |
-| `api` | Se construye con `api/Dockerfile` | `3000` (`API_PORT`) | Arranca hasta que PostgreSQL está sano (`depends_on: service_healthy`) |
+| `api` | Se construye con `api/Dockerfile` | `3000` (`API_PORT`) | Arranca hasta que PostgreSQL está sano (`depends_on: service_healthy`); guarda las fotos en el volumen `uploads` |
+| `web` | Se construye con `web/Dockerfile` | `5173` | Con `VITE_USE_MOCK=false`: inicia sesión en Keycloak y usa la API |
+| `backup` | `postgres:16-alpine` | — | `pg_dump` comprimido cada noche a `./backups`, con 14 días de retención (RNF-08, `infra/backup/README.md`) |
 | `pgadmin` | `dpage/pgadmin4` | `5050` | Solo con `--profile tools` |
 
 Los servicios se encuentran entre sí **por nombre** (`postgres`, `keycloak`) dentro de la red de Docker; desde la PC se usan los puertos publicados en `localhost`.
@@ -446,22 +459,22 @@ CMD ["node", "src/server.js"]
 
 ```bash
 cp .env.example .env               # ajustar puertos o contraseñas si hace falta
-docker compose up -d --build       # PostgreSQL + Keycloak + API
+docker compose up -d --build       # PostgreSQL + Keycloak + API + web + respaldo
 docker compose --profile tools up -d   # (opcional) agrega pgAdmin
 docker compose ps                  # ver el estado de los servicios
 curl http://localhost:3000/health  # {"status":"ok","db":"ok",...}
 ```
 
-Web y app se ejecutan fuera de Docker durante el desarrollo:
+La web queda en http://localhost:5173. Para desarrollar sin Docker, la web tiene un **modo demo** con datos simulados, y la app se corre en un emulador o teléfono:
 
 ```bash
-cd web && npm install && npm run dev     # http://localhost:5173
+cd web && npm install && npm run dev     # VITE_USE_MOCK=true por defecto
 cd mobile && flutter run                 # emulador o teléfono
 ```
 
 ### 9.4 Persistencia y problemas comunes
 
-- Los datos sobreviven a `docker compose down` gracias a los **volúmenes** `pgdata` y `keycloakdata`.
+- Los datos sobreviven a `docker compose down` gracias a los **volúmenes** `pgdata`, `keycloakdata` y `uploads` (fotos).
 - `docker compose down -v` **borra** los volúmenes; los scripts de `init/` vuelven a correr en el siguiente arranque.
 - *"port is already allocated"*: otro programa usa ese puerto. Se cambia solo el de la PC en `.env` (por ejemplo, `POSTGRES_PORT=5433`).
 - Teléfono físico: hay que agregar la IP de la PC a `ALLOWED_ISSUERS`, porque el emisor del token cambia según la dirección con la que se pidió.
@@ -473,11 +486,16 @@ cd mobile && flutter run                 # emulador o teléfono
 | Tema | Decisión o limitación | Siguiente paso propuesto |
 |---|---|---|
 | Datos simulados | App y web tienen un repositorio simulado para avanzar y hacer demostraciones sin la API | Se mantiene para pruebas y presentaciones |
-| Suma en la carga inicial | La API solo ofrece `PUT /inventario`, que **fija** la cantidad. Para sumar, la web lee la existencia y envía el total; no es atómico y una venta simultánea podría perderse | Agregar `POST /inventario/entradas` que sume con `FOR UPDATE`, como `/ventas` |
+| Suma en la carga inicial | La API solo ofrece `PUT /inventario`, que **fija** la cantidad. Para sumar, la web lee la existencia y envía el total; no es atómico y una venta simultánea podría perderse | `POST /inventario/entradas`, que suma con la fila bloqueada: PR #71 en revisión |
 | Foto de prenda | La edición usa `COALESCE`, así que una foto guardada se puede reemplazar pero no borrar | Permitir `null` explícito en `PUT /prendas/{id}` |
 | Búsqueda | `GET /prendas` devuelve como máximo 100 resultados, sin paginación | Agregar `limit` y `offset` |
-| Web en Docker | La web todavía no tiene servicio en `docker-compose.yml` | Agregar un contenedor con `nginx` que sirva `web/dist` |
+| Web en Docker | El servicio `web` corre el servidor de desarrollo de Vite, cómodo para la demostración pero no pensado para uso diario | Compilar con `npm run build` y servir `web/dist` con `nginx` |
+| Avisos en tiempo real | La API no empuja avisos a la web: la campana consulta el contador cada minuto | Push al teléfono con Firebase Cloud Messaging (PR #67, en revisión; opcional, se activa con `FIREBASE_SERVICE_ACCOUNT` y necesita internet). Para la web, *Server-Sent Events* |
+| Historial por sucursal | `GET /inventario/{id}/historial` no revisa la sucursal del gerente; la web solo muestra el enlace en su sucursal | Corregido en el PR #70 (en revisión): el gerente recibe 403 fuera de su sucursal |
+| Alerta de stock bajo | La alerta de la barra superior cuenta las agotadas dentro de «stock bajo», distinto del inicio y del reporte | Corregido en el PR #70 (en revisión) |
+| Traspasos en la app | La app móvil todavía no solicita traspasos ni muestra avisos | PR #66 en revisión |
 | Login móvil | Usa *password grant*, más simple pero menos recomendado que PKCE | Migrar a `flutter_appauth` con PKCE |
+| Entrega local por HTTP | El sistema se usa dentro de la red de la tienda, sin dominio ni HTTPS. La versión *release* de la app Android solo permite HTTP si se habilita (`usesCleartextTraffic` solo está en el manifiesto de depuración) | Para la entrega, instalar la app de depuración o habilitar HTTP hacia la IP de la tienda; si se publica en internet, poner HTTPS |
 
 ---
 
@@ -488,6 +506,9 @@ cd mobile && flutter run                 # emulador o teléfono
 - Contexto del proyecto: [`docs/project-context.md`](project-context.md)
 - Reglas técnicas: [`docs/reglas.md`](reglas.md)
 - Insumos de cada sprint: [`docs/sprint-1.md`](sprint-1.md) a [`docs/sprint-4.md`](sprint-4.md)
-- Bitácora del proyecto: [`docs/bitacora.md`](bitacora.md)
+- Bitácora del proyecto: [`docs/bitacora.md`](bitacora.md) y bitácoras por sprint en [`docs/evidencia/`](evidencia/)
+- Manual de uso: `docs/manual-usuario.docx`
+- Guía de la versión de entrega: `docs/release-v1.0.0.md` y `CHANGELOG.md`
 - Pruebas de aceptación por requerimiento: [`docs/pruebas-aceptacion.md`](pruebas-aceptacion.md)
-- Tablero: GitHub Projects, *CheckLizz · Sprint 1*
+- README de la web: [`web/README.md`](../web/README.md)
+- Tablero: GitHub Projects, *CheckModaLiz* y *CheckLizz · Sprint 1*
