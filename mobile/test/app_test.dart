@@ -3,6 +3,7 @@ import 'package:checklizz/core/security/in_memory_token_storage.dart';
 import 'package:checklizz/data/repositories/mock_auth_repository.dart';
 import 'package:checklizz/data/repositories/mock_catalog_repositories.dart';
 import 'package:checklizz/data/repositories/mock_transfer_repositories.dart';
+import 'package:checklizz/features/ayuda/ayuda_view_model.dart';
 import 'package:checklizz/features/notificaciones/notificaciones_view_model.dart';
 import 'package:checklizz/features/notificaciones/push_view_model.dart';
 import 'package:checklizz/data/repositories/push_registration_repository.dart';
@@ -32,7 +33,7 @@ class _Online implements ConnectivityService {
   Future<bool> isOnline() async => true;
 }
 
-Widget _buildApp({PushViewModel? push}) {
+Widget _buildApp({PushViewModel? push, bool showDemoHint = true}) {
   final storage = InMemoryTokenStorage();
   final repository = MockAuthRepository(storage, delay: Duration.zero);
   final session = SessionViewModel(repository);
@@ -82,8 +83,9 @@ Widget _buildApp({PushViewModel? push}) {
       ),
       createTransferDetail: (id, initial) =>
           TraspasoDetalleViewModel(traspasos, id: id, initial: initial),
+      createHelp: () => AyudaViewModel(version: '1.0.0'),
     ),
-    showDemoHint: true,
+    showDemoHint: showDemoHint,
   );
 }
 
@@ -265,6 +267,38 @@ void main() {
     await tester.tap(find.text('Continuar'));
     await tester.pumpAndSettle();
     expect(find.text('¿Confirmas la venta?'), findsNothing);
+  });
+
+  group('Datos de ejemplo', () {
+    testWidgets('la compilación de entrega no muestra los usuarios ni la contraseña de ejemplo', (tester) async {
+      _phoneSize(tester);
+      await tester.pumpWidget(_buildApp(showDemoHint: false));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Usuarios de ejemplo'), findsNothing);
+      expect(find.textContaining('demo1234'), findsNothing);
+    });
+
+    testWidgets('con datos de ejemplo se muestra la pista del modo de prueba', (tester) async {
+      _phoneSize(tester);
+      await tester.pumpWidget(_buildApp());
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Usuarios de ejemplo'), findsOneWidget);
+    });
+  });
+
+  group('Ayuda', () {
+    testWidgets('desde el inicio se abre la ayuda con la versión y se puede volver', (tester) async {
+      _phoneSize(tester);
+      await _signIn(tester);
+      await tester.tap(find.text('Ayuda'));
+      await tester.pumpAndSettle();
+      expect(find.text('Buscar una prenda'), findsOneWidget);
+      expect(find.text('Versión 1.0.0'), findsOneWidget);
+
+      await tester.tap(find.byTooltip('Volver'));
+      await tester.pumpAndSettle();
+      expect(find.text('Buscar prendas'), findsOneWidget);
+    });
   });
 
   group('Traspasos', () {

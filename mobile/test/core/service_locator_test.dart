@@ -1,4 +1,6 @@
+import 'package:checklizz/core/config/app_config.dart';
 import 'package:checklizz/core/di/service_locator.dart';
+import 'package:checklizz/features/ayuda/ayuda_view_model.dart';
 import 'package:checklizz/data/repositories/api_auth_repository.dart';
 import 'package:checklizz/data/repositories/api_catalog_repositories.dart';
 import 'package:checklizz/data/repositories/auth_repository.dart';
@@ -16,6 +18,26 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
 
 void main() {
+  test('la ayuda se crea con la versión configurada al compilar', () {
+    final getIt = GetIt.asNewInstance();
+    registerDependencies(getIt, useMock: true, apiBaseUrl: 'https://api.prueba');
+    final help = getIt<AyudaViewModel>();
+    expect(help.version, AppConfig.appVersion);
+    expect(help.versionLabel, startsWith('Versión '));
+  });
+
+  test('con USE_MOCK desactivado acepta una dirección http de la red local', () {
+    final getIt = GetIt.asNewInstance();
+    registerDependencies(
+      getIt,
+      useMock: false,
+      apiBaseUrl: 'http://192.168.1.50:3000/api/v1',
+      keycloakBaseUrl: 'http://192.168.1.50:8080',
+    );
+    expect(getIt<AuthRepository>(), isA<ApiAuthRepository>());
+    expect(getIt<PrendaRepository>(), isA<ApiPrendaRepository>());
+  });
+
   test('con USE_MOCK activo usa el repositorio simulado', () {
     final getIt = GetIt.asNewInstance();
     registerDependencies(getIt, useMock: true, apiBaseUrl: 'https://api.prueba');

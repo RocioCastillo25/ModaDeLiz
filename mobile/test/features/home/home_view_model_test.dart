@@ -40,12 +40,19 @@ void main() {
     expect(home.branchName, 'Huauchinango');
   });
 
-  test('ofrece buscar, escanear y traspasos', () {
+  test('ofrece buscar, escanear, traspasos y ayuda', () {
     expect(home.sections.map((s) => s.id), [
       HomeSectionId.search,
       HomeSectionId.scanner,
       HomeSectionId.transfers,
+      HomeSectionId.help,
     ]);
+  });
+
+  test('la ayuda está disponible y se llama "Ayuda"', () {
+    final help = home.sections.firstWhere((s) => s.id == HomeSectionId.help);
+    expect(help.title, 'Ayuda');
+    expect(help.enabled, isTrue);
   });
 
   test('la búsqueda, el escáner y "Mis solicitudes" están disponibles', () {

@@ -20,6 +20,8 @@ import 'features/escaner/escaner_view.dart';
 import 'features/escaner/escaner_view_model.dart';
 import 'data/models/transfer.dart';
 import 'features/notificaciones/notificaciones_view.dart';
+import 'features/ayuda/ayuda_view.dart';
+import 'features/ayuda/ayuda_view_model.dart';
 import 'features/notificaciones/notificaciones_view_model.dart';
 import 'features/notificaciones/push_view_model.dart';
 import 'features/traspasos/mis_solicitudes_view.dart';
@@ -47,7 +49,11 @@ class FeatureFactory {
     required this.createRequest,
     required this.createTransferList,
     required this.createTransferDetail,
+    required this.createHelp,
   });
+
+  /// Crea el ViewModel de la ayuda.
+  final AyudaViewModel Function() createHelp;
 
   /// Crea el ViewModel de la solicitud de traspaso de la ficha abierta.
   final SolicitudViewModel Function(PrendaFicha ficha, String? ownBranchId)
@@ -253,7 +259,18 @@ class _SessionGateState extends State<SessionGate> with WidgetsBindingObserver {
         _openTransfers(features, TransferListMode.mine);
       case HomeSectionId.branchTransfers:
         _openTransfers(features, TransferListMode.branch);
+      case HomeSectionId.help:
+        _openHelp(features);
     }
+  }
+
+  /// Abre la ayuda con la versión instalada.
+  Future<void> _openHelp(FeatureFactory features) async {
+    final help = features.createHelp();
+    await Navigator.of(context).push<void>(
+      MaterialPageRoute(builder: (context) => AyudaView(viewModel: help)),
+    );
+    help.dispose();
   }
 
   /// Abre la lista de traspasos (propios o de la sucursal).

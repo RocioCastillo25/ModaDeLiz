@@ -323,6 +323,8 @@ class _SectionTile extends StatelessWidget {
         return Icons.swap_horiz;
       case HomeSectionId.branchTransfers:
         return Icons.store_mall_directory_outlined;
+      case HomeSectionId.help:
+        return Icons.help_outline;
     }
   }
 

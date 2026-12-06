@@ -3,8 +3,8 @@ import 'package:flutter/foundation.dart';
 import '../../data/models/app_role.dart';
 import '../auth/session_view_model.dart';
 
-/// Secciones que llegarán en los siguientes sprints.
-enum HomeSectionId { search, scanner, transfers, branchTransfers }
+/// Secciones de la pantalla principal.
+enum HomeSectionId { search, scanner, transfers, branchTransfers, help }
 
 /// Acceso a una sección de la pantalla principal.
 class HomeSection {
@@ -59,6 +59,7 @@ class HomeViewModel extends ChangeNotifier {
         title: 'Traspasos de mi sucursal',
         enabled: true,
       ),
+    const HomeSection(id: HomeSectionId.help, title: 'Ayuda', enabled: true),
   ];
 
   /// Cierra la sesión del usuario.

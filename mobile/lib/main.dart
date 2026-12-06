@@ -4,6 +4,7 @@ import 'package:get_it/get_it.dart';
 
 import 'app.dart';
 import 'core/config/app_config.dart';
+import 'core/config/config_error_app.dart';
 import 'core/di/service_locator.dart';
 import 'features/auth/login_view_model.dart';
 import 'features/auth/session_view_model.dart';
@@ -11,6 +12,7 @@ import 'features/busqueda/busqueda_view_model.dart';
 import 'features/ficha_prenda/ficha_view_model.dart';
 import 'data/services/barcode_scanner_service.dart';
 import 'features/escaner/escaner_view_model.dart';
+import 'features/ayuda/ayuda_view_model.dart';
 import 'features/notificaciones/notificaciones_view_model.dart';
 import 'features/notificaciones/push_view_model.dart';
 import 'features/traspasos/mis_solicitudes_view_model.dart';
@@ -22,6 +24,17 @@ import 'features/home/home_view_model.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
+
+  // Una compilación real sin direcciones válidas no arranca a medias.
+  final problem = AppConfig.deliveryProblem(
+    useMock: AppConfig.useMock,
+    apiBaseUrl: AppConfig.apiBaseUrl,
+    keycloakBaseUrl: AppConfig.keycloakBaseUrl,
+  );
+  if (problem != null) {
+    runApp(ConfigErrorApp(message: problem));
+    return;
+  }
 
   final getIt = GetIt.instance;
   registerDependencies(getIt);
@@ -47,6 +60,7 @@ Future<void> main() async {
             getIt<MisSolicitudesViewModel>(param1: mode),
         createTransferDetail: (id, initial) =>
             getIt<TraspasoDetalleViewModel>(param1: id, param2: initial),
+        createHelp: () => getIt<AyudaViewModel>(),
       ),
       showDemoHint: AppConfig.useMock,
     ),
