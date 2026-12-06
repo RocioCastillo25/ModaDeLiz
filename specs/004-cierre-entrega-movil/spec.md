@@ -11,8 +11,8 @@
 
 - **Stock bajo en móvil**: Sí. La ficha mostrará una señal con texto e ícono según el umbral de la existencia.
 - **iPhone**: No se requiere compilar ni validar en esta entrega; se documentará como pendiente por falta de equipo Mac.
-- **Distribución Android**: Se entregará el instalable por un enlace directo privado, junto con instrucciones de instalación.
-- **Conexión del APK de entrega**: Debe usar HTTPS privado con certificados confiables desde los teléfonos; no se acepta HTTP para el release. La infraestructura debe proporcionar los endpoints necesarios.
+- **Distribución Android**: Se entregará el APK de forma directa (archivo copiado al teléfono), junto con instrucciones de instalación. *(Ajustado el 2026-12-06: sustituye al enlace directo privado, porque la entrega es local.)*
+- **Conexión del APK de entrega**: La entrega es local: el sistema corre con Docker Compose en una computadora de la tienda y el APK de depuración se conecta por HTTP con la IP de esa computadora, dentro de la red de la tienda. No hay HTTPS, certificados ni firma de distribución. *(Ajustado el 2026-12-06: sustituye al HTTPS privado, por la decisión de entrega local.)*
 
 ## Escenarios de usuario y pruebas
 
@@ -114,7 +114,7 @@ Como empleado o dueña, quiero una guía breve e instrucciones de instalación p
 ### Requisitos funcionales
 
 - **FR-001**: La versión de entrega DEBE utilizar el sistema real y no mostrar datos de demostración como si fueran datos de tienda.
-- **FR-002**: La persona responsable DEBE poder configurar el destino del sistema para la compilación de entrega sin cambiar los flujos de usuario; API e identidad DEBEN ser accesibles por HTTPS privado con certificados confiables en los teléfonos.
+- **FR-002**: La persona responsable DEBE poder configurar el destino del sistema para la compilación de entrega sin cambiar los flujos de usuario; API e identidad DEBEN ser accesibles desde los teléfonos por la red local mediante la IP de la computadora de la tienda.
 - **FR-003**: La app DEBE verificar el inicio de sesión y los permisos con cuentas de prueba representativas de los roles que tienen acceso a la app.
 - **FR-004**: Las pantallas que consultan información DEBEN comunicar los estados de carga, contenido vacío, contenido disponible y error, según corresponda.
 - **FR-005**: Los errores de conexión y disponibilidad DEBEN explicarse en español y ofrecer reintento cuando sea seguro.
@@ -130,7 +130,7 @@ Como empleado o dueña, quiero una guía breve e instrucciones de instalación p
 - **FR-015**: La guía dentro de la app DEBE explicar brevemente cómo buscar, escanear, descontar y solicitar un traspaso, y mostrar la versión instalada.
 - **FR-016**: La entrega DEBE incluir un instalable Android y pasos de instalación adecuados al medio de distribución acordado.
 - **FR-017**: La entrega DEBE documentar que iPhone queda pendiente por falta de un equipo Mac para compilar y validar; no se exige una compilación iOS en este cierre.
-- **FR-018**: La entrega DEBE proporcionar el instalable Android mediante un enlace directo privado e incluir instrucciones claras para instalarlo.
+- **FR-018**: La entrega DEBE proporcionar el instalable Android de forma directa (archivo copiado al teléfono) e incluir instrucciones claras para instalarlo.
 - **FR-019**: La prueba de aceptación DEBE recorrer, con el sistema real, inicio de sesión, búsqueda, escáner, ficha, venta, traspaso, avisos y cierre de sesión, con los roles aplicables.
 - **FR-020**: La prueba de aceptación DEBE verificar que una modificación de inventario confirmada se refleja al consultar el mismo inventario desde otra sesión con permiso para ver la sucursal afectada, y que dos ventas concurrentes de la última pieza sobre el mismo inventario no dejan existencia negativa.
 - **FR-021**: La entrega DEBE incluir resultados de regresión de las funcionalidades anteriores y evidencia del recorrido de aceptación en dispositivos reales o emuladores acordados.
@@ -164,10 +164,10 @@ Como empleado o dueña, quiero una guía breve e instrucciones de instalación p
 
 - El alcance de este feature es exclusivamente la app móvil; no se modificarán la API, la infraestructura ni la web desde esta especificación.
 - El inicio de sesión, búsqueda, ficha, escáner y ventas forman parte de la base existente. Los recorridos de traspasos y avisos del Sprint 3 deben estar integrados en `develop` antes de ejecutar su aceptación del Sprint 4; este Sprint puede corregir defectos necesarios, pero no reimplementará esas funcionalidades.
-- El sistema de entrega se ejecuta en un entorno privado accesible desde los teléfonos mediante HTTPS; no requiere un servicio público ni Cloudflare Tunnel, pero Integrante 2 debe proporcionar URLs y certificados confiables.
+- El sistema de entrega se ejecuta en una computadora de la tienda con Docker Compose y es accesible desde los teléfonos por la red local mediante HTTP; no requiere dominio, Cloudflare Tunnel, HTTPS ni certificados. Los responsables de infraestructura y API deben dejar una IP estable, el firewall abierto y el emisor del token aceptado.
 - El servicio aplica las reglas de permisos, concurrencia y existencia no negativa; la app presenta sus respuestas y no sustituye esas reglas.
 - Android es la plataforma obligatoria para la entrega. La decisión de compilar también para iPhone está pendiente.
 - Los datos y credenciales usados en aceptación son cuentas de prueba autorizadas; no se incorporan secretos ni datos personales en el repositorio.
 - La señal de existencia baja se mostrará en la ficha; su umbral proviene de la información que entrega el sistema.
-- El enlace directo de distribución será privado y accesible a las personas autorizadas por el equipo.
+- El instalable es un APK de depuración que se entrega de forma directa a las personas autorizadas por el equipo; no hay enlace de descarga.
 - El push y el registro de dispositivos pertenecen al trabajo iniciado en el Sprint 3; para este cierre se verificará solo si la configuración de mensajería y el dispositivo de prueba están disponibles. Los avisos dentro de la app siguen siendo el canal mínimo de aceptación.

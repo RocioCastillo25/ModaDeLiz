@@ -1,6 +1,6 @@
 # Guía rápida de validación: Sprint 4 móvil
 
-Esta guía valida el release Android y los recorridos de aceptación. Requiere los endpoints privados HTTPS, certificados confiables, cuentas de prueba y llave de distribución provisionada fuera del repositorio. No pegues secretos ni tokens en comandos que queden guardados en el historial.
+Esta guía valida el APK Android de entrega y los recorridos de aceptación. Requiere el sistema local en marcha (Docker Compose en la computadora de la tienda), su IP estable, el firewall abierto y cuentas de prueba. No pegues secretos ni tokens en comandos que queden guardados en el historial.
 
 ## 1. Validación local automatizada
 
@@ -14,13 +14,13 @@ flutter test
 
 Resultado esperado: análisis sin errores y pruebas de regresión aprobadas.
 
-## 2. Ejecutar contra servicios privados
+## 2. Ejecutar contra el sistema local
 
 ```text
-flutter run --dart-define=APP_VERSION=<version-aprobada> --dart-define=USE_MOCK=false --dart-define=API_BASE_URL=https://<api-privada>/api/v1 --dart-define=KEYCLOAK_BASE_URL=https://<identidad-privada>
+flutter run --dart-define=APP_VERSION=<version-aprobada> --dart-define=USE_MOCK=false --dart-define=API_BASE_URL=http://<IP-de-la-computadora>:3000/api/v1 --dart-define=KEYCLOAK_BASE_URL=http://<IP-de-la-computadora>:8080
 ```
 
-Resultado esperado: inicio de sesión real, consulta y ficha; no debe aparecer “Modo de prueba”. Verifica certificado y conectividad desde el mismo teléfono que se usará para la aceptación.
+Resultado esperado: inicio de sesión real, consulta y ficha; no debe aparecer “Modo de prueba”. Verifica la conectividad desde el mismo teléfono que se usará para la aceptación.
 
 ## 3. Recorridos de aceptación
 
@@ -36,19 +36,19 @@ Resultado esperado: inicio de sesión real, consulta y ficha; no debe aparecer �
 
 Registrar dispositivo/modelo, versión, build, rol, red/entorno, resultado por paso y evidencia sin datos personales, contraseñas, tokens ni URLs con credenciales.
 
-## 4. Compilar y distribuir
+## 4. Compilar y entregar
 
-El equipo provisiona la configuración de firma localmente sin incluir keystore ni contraseñas en el repositorio. Luego compila con endpoints privados HTTPS y `USE_MOCK=false`:
+Compila la versión de depuración (permite HTTP) con `USE_MOCK=false` y la IP de la computadora:
 
 ```text
-flutter build apk --release --build-name=<version-aprobada> --build-number=<build-aprobado> --dart-define=APP_VERSION=<version-aprobada> --dart-define=USE_MOCK=false --dart-define=API_BASE_URL=https://<api-privada>/api/v1 --dart-define=KEYCLOAK_BASE_URL=https://<identidad-privada>
+flutter build apk --debug --build-name=<version-aprobada> --build-number=<build-aprobado> --dart-define=APP_VERSION=<version-aprobada> --dart-define=USE_MOCK=false --dart-define=API_BASE_URL=http://<IP-de-la-computadora>:3000/api/v1 --dart-define=KEYCLOAK_BASE_URL=http://<IP-de-la-computadora>:8080
 ```
 
-La app muestra la versión de `APP_VERSION`; debe coincidir con `--build-name`. Antes de distribuir, comprobar firma release (no debug), versión, instalación/arranque, certificado TLS y login real en teléfono. Publicar solo por el canal privado acordado con instrucciones de instalación. Registrar en evidencia el hash del APK y la aceptación/hallazgos de la dueña, nunca la URL privada.
+La app muestra la versión de `APP_VERSION`; debe coincidir con `--build-name`. Antes de entregar, comprobar versión, instalación/arranque y login real en un teléfono. Copiar el APK directamente al teléfono (cable USB o transferencia directa) y permitir la instalación de orígenes desconocidos. Registrar en evidencia el hash del APK y la aceptación/hallazgos de la dueña.
 
 ## 5. Bloqueos
 
-- Sin endpoint HTTPS privado y certificado confiable, detener la validación de release; no cambiar a HTTP como atajo.
-- Sin llave release bajo custodia segura, no distribuir un APK que use la firma debug.
+- Sin IP estable de la computadora, firewall abierto o `ALLOWED_ISSUERS` con esa IP, detener la validación; no entregar un APK que apunte a otra dirección.
+- No entregar una compilación demo (`USE_MOCK=true`) como si fuera real.
 - Si no hay configuración push, registrar push como pendiente de plataforma y aceptar únicamente el canal interno, que debe permanecer funcional.
 - La compilación/validación iPhone queda documentada como pendiente de equipo Mac.

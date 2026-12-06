@@ -33,14 +33,14 @@ Se reutilizan `StockItem`, `Transfer` y `AppNotification` existentes. El Sprint 
 | Dato | Descripción | Regla |
 |---|---|---|
 | Nombre y número de versión | Identifican la app instalada y el APK compartido | Deben coincidir con la versión aprobada por el equipo y ser visibles desde Ayuda |
-| Canal de distribución | Medio privado para obtener el instalable | Solo accesible a la dueña y personal autorizado; la URL efectiva no se incluye en documentos versionados. |
-| URL API y URL identidad | Destinos del release | HTTPS y certificados confiables desde los teléfonos de prueba; se configuran al compilar |
+| Canal de distribución | Medio directo para entregar el instalable | Archivo APK copiado al teléfono (cable USB o transferencia directa) por personal autorizado; no hay enlace de descarga. |
+| URL API y URL identidad | Destinos de la entrega | `http://<IP-de-la-computadora>:<puerto>` en la red local; se configuran al compilar |
 | Modo de datos | Indica si se usan servicios reales o repositorios demo | La entrega debe ser real; los mocks permanecen para pruebas |
-| Firma del APK | Identidad que permite validar/actualizar la app | Llave externa al repositorio, custodio y respaldo documentados fuera de Git |
+| Tipo de compilación | APK de depuración | Sin llave de distribución; su manifiesto permite HTTP |
 
 ## Estados de aceptación
 
-- **Listo para instalar**: APK release firmado, configuración real, TLS válido y versión identificable.
+- **Listo para instalar**: APK de depuración, configuración real (`USE_MOCK=false`), IP y puertos correctos y versión identificable.
 - **Validado**: instalación y recorridos acordados pasan por rol, errores y regresión.
-- **Bloqueado**: falta endpoint/certificado HTTPS, llave de firma o cuentas/dispositivos de prueba; no se reporta como entrega validada.
+- **Bloqueado**: falta IP estable, firewall o emisor del token aceptado, o cuentas/dispositivos de prueba; no se reporta como entrega validada.
 - **Push disponible / no disponible**: condición opcional de plataforma; su ausencia no degrada los avisos internos ni bloquea el resto del flujo.

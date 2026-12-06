@@ -26,7 +26,7 @@
 - [x] Los criterios de aceptación cubren los flujos principales por rol.
 - [x] La decisión de señal de existencia baja está confirmada: se muestra en la ficha.
 - [x] La plataforma iPhone está decidida: queda documentada como pendiente.
-- [x] El medio de distribución está definido: enlace directo privado.
+- [x] El medio de distribución está definido: entrega directa del APK de depuración (ajustado el 2026-12-06 por la entrega local).
 
 ## Notas
 

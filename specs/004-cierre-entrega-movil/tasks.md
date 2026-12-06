@@ -2,7 +2,7 @@
 
 **Documentos de entrada**: [spec.md](spec.md), [plan.md](plan.md), [research.md](research.md), [data-model.md](data-model.md), [contracts/entorno-entrega.md](contracts/entorno-entrega.md), [quickstart.md](quickstart.md).
 
-**Alcance**: cambios en `mobile/` y documentación/evidencia móvil. No modificar `api/`, `infra/` ni `web/`. No distribuir APK mientras falten endpoint HTTPS privado, certificado confiable y firma release.
+**Alcance**: cambios en `mobile/` y documentación/evidencia móvil. No modificar `api/`, `infra/` ni `web/`. La entrega es local (HTTP con la IP de la computadora, APK de depuración, sin firma ni HTTPS). No entregar el APK mientras falten la IP estable, el firewall abierto y el emisor del token aceptado en la API.
 
 **Pruebas**: incluidas porque cada historia especifica pruebas independientes y criterios de aceptación.
 
@@ -11,8 +11,8 @@
 **Propósito**: establecer una línea base antes de cambiar los flujos ya existentes.
 
 - [ ] T001 Ejecutar y registrar la línea base de `flutter analyze` y `flutter test` desde `mobile/`; guardar comandos, resultados y versión Flutter en `docs/evidencia/sprint-4-movil/linea-base.md`.
-- [ ] T002 [P] Confirmar y registrar con el responsable de infraestructura las URLs privadas HTTPS de API/Keycloak y la confianza TLS desde los teléfonos; actualizar únicamente `specs/004-cierre-entrega-movil/contracts/entorno-entrega.md` con datos no secretos, o marcar el bloqueo si aún no están disponibles.
-- [ ] T003 [P] Acordar con el equipo el custodio, la provisión local y el respaldo de la llave de distribución sin copiar keystore ni contraseñas al repositorio; confirmar que el material está disponible antes del release. La documentación del procedimiento queda centralizada en T033.
+- [ ] T002 [P] Confirmar y registrar con los responsables de infraestructura y API la IP estable de la computadora, los puertos de la API y de Keycloak, el firewall abierto y `ALLOWED_ISSUERS` con `http://<IP>:<puerto>/realms/checklizz`; actualizar únicamente `specs/004-cierre-entrega-movil/contracts/entorno-entrega.md` con datos no secretos, o marcar el bloqueo si aún no están disponibles.
+- [ ] T003 [P] Acordar con el equipo quién compila el APK de depuración y cómo se copia a los teléfonos (cable USB o transferencia directa), y cómo se habilita la instalación de orígenes desconocidos; sin llaves ni firma. La documentación del procedimiento queda centralizada en T033.
 
 ---
 
@@ -20,12 +20,12 @@
 
 **Propósito**: preparar verificación común y manejo seguro antes de validar historias sobre el servicio real.
 
-- [ ] T004 Añadir cobertura de configuración de release/mocks en `mobile/test/core/app_config_test.dart` o en la ubicación de prueba de configuración existente; comprobar que el procedimiento de entrega identifica explícitamente `USE_MOCK=false` y URLs HTTPS.
-- [ ] T005 Implementar una validación de configuración de entrega en `mobile/lib/core/config/app_config.dart` y el punto de arranque/configuración correspondiente para que un release no pueda arrancar con mocks ni destinos HTTP; conservar el uso de mocks en pruebas y desarrollo.
-- [ ] T006 [P] Añadir pruebas de regresión para configuración y selección de repositorios en `mobile/test/core/service_locator_test.dart` y `mobile/test/core/app_config_test.dart`, incluidas configuraciones inválidas de release.
+- [ ] T004 Añadir cobertura de configuración de entrega/mocks en `mobile/test/core/app_config_test.dart` o en la ubicación de prueba de configuración existente; comprobar que con `USE_MOCK=false` se rechazan URLs de API/Keycloak vacías o de marcador y que se aceptan direcciones `http://` y `https://`.
+- [ ] T005 Implementar una validación de configuración de entrega en `mobile/lib/core/config/app_config.dart` y el punto de arranque correspondiente para que una compilación con `USE_MOCK=false` no pueda arrancar con URLs de API o Keycloak vacías o de marcador (`.invalid`); **aceptar direcciones `http://` y `https://`** (la entrega local usa HTTP con la IP de la computadora) y no bloquear HTTP; conservar el uso de mocks en pruebas y desarrollo.
+- [ ] T006 [P] Añadir pruebas de regresión para configuración y selección de repositorios en `mobile/test/core/service_locator_test.dart` y `mobile/test/core/app_config_test.dart`, incluidas configuraciones de entrega inválidas y una dirección HTTP válida.
 - [ ] T007 [P] Crear el esqueleto de registro de aceptación, con dispositivo, versión, rol, red, resultado y referencia a evidencia sin credenciales ni datos personales, en `docs/evidencia/sprint-4-movil/plantilla-aceptacion.md`.
 
-**Punto de control**: no validar ni distribuir una versión release real hasta resolver T002 y disponer del material de firma de T003.
+**Punto de control**: no validar ni entregar el APK real hasta resolver T002 y T003.
 
 ---
 
@@ -33,12 +33,12 @@
 
 **Objetivo**: verificar que las funciones existentes usan servicios reales, reflejan cambios confirmados y aplican permisos por rol.
 
-**Prueba independiente**: iniciar sesión con cuentas de empleado y gerente en el entorno HTTPS privado; buscar, abrir ficha y recorrer operaciones autorizadas. Confirmar que una operación aceptada aparece al consultar de nuevo y que un 403 no cierra la sesión.
+**Prueba independiente**: iniciar sesión con cuentas de empleado y gerente en el sistema local (HTTP con la IP de la computadora); buscar, abrir ficha y recorrer operaciones autorizadas. Confirmar que una operación aceptada aparece al consultar de nuevo y que un 403 no cierra la sesión.
 
 ### Pruebas para la Historia 1
 
 - [ ] T008 [P] [US1] Añadir pruebas de selección del repositorio real con `USE_MOCK=false` y de no exposición de datos de demo en `mobile/test/core/service_locator_test.dart` y `mobile/test/app_test.dart`.
-- [ ] T009 [US1] Después de que los recorridos de traspasos y avisos del Sprint 3 estén integrados en `develop`, ejecutar en Android la prueba de aceptación por rol contra API/Keycloak HTTPS privados para login, inventario, ficha, venta, traspaso y avisos; registrar resultados en `docs/evidencia/sprint-4-movil/aceptacion-sistema-real.md`.
+- [ ] T009 [US1] Con los recorridos de traspasos y avisos del Sprint 3 ya integrados en `develop`, ejecutar en Android la prueba de aceptación por rol contra la API y Keycloak locales (HTTP) para login, inventario, ficha, venta, traspaso y avisos; registrar resultados en `docs/evidencia/sprint-4-movil/aceptacion-sistema-real.md`.
 - [ ] T010 [US1] Verificar que un cambio confirmado se ve tras una nueva consulta y que una respuesta 403 informa falta de permiso conservando la sesión; registrar evidencia y cualquier defecto en el informe de T009.
 
 ### Implementación para la Historia 1
@@ -114,25 +114,25 @@
 
 ## Fase 7: Historia 5 — Aprender a usar e instalar la app (Prioridad: P1)
 
-**Objetivo**: proporcionar ayuda breve y versión dentro de la app, y entregar un APK Android release firmado por un enlace privado con instrucciones claras.
+**Objetivo**: proporcionar ayuda breve y versión dentro de la app, y entregar un APK Android de depuración de forma directa con instrucciones claras.
 
 **Prueba independiente**: una persona no participante consulta la ayuda para completar búsqueda, escaneo, venta y solicitud de traspaso; sigue las instrucciones, instala y abre el APK en un Android compatible y registra aceptación o hallazgos.
 
 ### Pruebas para la Historia 5
 
 - [ ] T027 [P] [US5] Añadir pruebas de widget para los cuatro temas de ayuda y la versión instalada en `mobile/test/features/ayuda/ayuda_view_test.dart`.
-- [ ] T028 [US5] Verificar en dispositivos Android acordados que el APK instalado muestra la versión, usa sistema real, confía en TLS y completa el arranque/login; registrar versión, build y hash sin datos sensibles en `docs/evidencia/sprint-4-movil/entrega-android.md`.
+- [ ] T028 [US5] Verificar en dispositivos Android acordados que el APK instalado muestra la versión, usa el sistema real, se conecta a la IP local y completa el arranque/login; registrar versión, build y hash sin datos sensibles en `docs/evidencia/sprint-4-movil/entrega-android.md`.
 - [ ] T029 [US5] Realizar cinco intentos independientes del recorrido principal, uno por cada persona de prueba no participante; verificar que al menos cuatro se completan sin ayuda. La dueña revisa el flujo y registra aceptación o hallazgos en `docs/evidencia/sprint-4-movil/aceptacion-duena.md`.
 
 ### Implementación para la Historia 5
 
 - [ ] T030 [US5] Crear la feature de ayuda con View y `AyudaViewModel` (`ChangeNotifier`) en `mobile/lib/features/ayuda/`, registrar el ViewModel mediante `get_it` en `mobile/lib/core/di/service_locator.dart`, y cubrir búsqueda, escaneo, descuento, solicitud de traspaso y versión. Obtener la versión de `String.fromEnvironment('APP_VERSION')`, con el mismo valor que `--build-name` y sin añadir dependencias.
 - [ ] T031 [US5] Añadir acceso a Ayuda desde la navegación existente en `mobile/lib/features/home/` y registrar/integrar la ruta mediante el mecanismo de navegación existente en `mobile/lib/`.
-- [ ] T032 [US5] Configurar `release` para firma de distribución mediante propiedades/secretos locales no versionados en `mobile/android/app/build.gradle.kts` y actualizar exclusiones necesarias en `mobile/.gitignore`; nunca usar la firma debug para la entrega ni añadir llaves al repo.
-- [ ] T033 [US5] Actualizar `mobile/README.md` con pasos de compilación release usando `APP_VERSION` igual a `--build-name`, `USE_MOCK=false`, URLs HTTPS y provisión local de firma; documentar iPhone como pendiente de Mac y el canal privado Android.
-- [ ] T034 [US5] Compilar, verificar firma no-debug, versión, hash, instalación y arranque del APK; distribuir por el canal privado acordado. Registrar en `docs/evidencia/sprint-4-movil/entrega-android.md` versión, hash, instrucciones y nombre del canal, nunca la URL privada.
+- [ ] T032 [US5] Confirmar que `mobile/android/app/src/debug/AndroidManifest.xml` mantiene `usesCleartextTraffic` y que el APK de depuración se conecta por HTTP a la IP local; no cambiar la firma ni crear keystore.
+- [ ] T033 [US5] Actualizar `mobile/README.md` con pasos de compilación de depuración usando `APP_VERSION` igual a `--build-name`, `USE_MOCK=false` y las URL `http://<IP>`; documentar iPhone como pendiente de Mac y la entrega directa del APK.
+- [ ] T034 [US5] Compilar el APK de depuración, verificar versión, hash, instalación y arranque; entregarlo de forma directa. Registrar en `docs/evidencia/sprint-4-movil/entrega-android.md` versión, hash, instrucciones y la IP/puertos usados (dato no secreto), nunca contraseñas ni tokens.
 
-**Punto de control**: T034 está bloqueada hasta completar T002 y T003. No publicar un build HTTP, demo o firmado con debug.
+**Punto de control**: T034 está bloqueada hasta completar T002 y T003. No entregar un build demo ni uno que apunte a otra dirección.
 
 ---
 
@@ -154,12 +154,12 @@
 
 ### Dependencias entre fases
 
-- Preparación (T001–T003): inmediata; T002 y T003 dependen de responsables externos, pero el trabajo local no debe publicar release mientras estén pendientes.
+- Preparación (T001–T003): inmediata; T002 y T003 dependen de otros responsables, pero el trabajo local no debe entregar el APK mientras estén pendientes.
 - Base compartida (T004–T007): depende de la línea base; habilita validaciones coherentes para las historias.
 - Historias 1 y 2: dependen de la base compartida y pueden investigarse en paralelo; la aceptación real de US1 requiere T002.
 - La aceptación/regresión de traspasos y avisos requiere primero integrar en `develop` la implementación aprobada del Sprint 3; Sprint 4 no sustituye esa integración.
 - Historias 3 y 4: dependen de la base compartida y pueden avanzar en paralelo con US1/US2 sobre archivos diferentes.
-- Historia 5: la ayuda puede desarrollarse tras la base; empaquetado/publicación depende de T002, T003 y de completar las correcciones bloqueantes de las historias previas.
+- Historia 5: la ayuda puede desarrollarse tras la base; la compilación y entrega dependen de T002, T003 y de completar las correcciones bloqueantes de las historias previas.
 - Regresión/cierre (T035–T041): después de las historias objetivo; T039 depende de las pantallas que valida y T041 de T030. El cierre del release exige registrar cualquier bloqueo en lugar de marcarlo aprobado.
 
 ### Oportunidades de paralelización
@@ -175,7 +175,7 @@
 ## Estrategia de entrega
 
 1. Establecer línea base y resolver la base compartida sin alterar los mocks de pruebas.
-2. Validar primero US1 como MVP real; documentar bloqueo externo si falta HTTPS/certificado.
+2. Validar primero US1 como MVP real; documentar bloqueo externo si falta la IP estable, el firewall o el emisor del token.
 3. Completar recuperación de errores y después los ajustes de fluidez, accesibilidad y stock bajo.
-4. Construir ayuda; habilitar distribución únicamente con HTTPS, llave release y aceptación verificadas.
+4. Construir ayuda; habilitar la entrega únicamente con el sistema local verificado y la aceptación completada.
 5. Ejecutar regresión completa y registrar la aceptación de la dueña o hallazgos abiertos.
