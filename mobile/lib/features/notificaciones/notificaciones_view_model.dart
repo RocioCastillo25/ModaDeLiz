@@ -33,6 +33,8 @@ class NotificacionesViewModel extends ChangeNotifier {
   Timer? _timer;
   bool _started = false;
   bool _disposed = false;
+  int _summaryRequestId = 0;
+  int _listRequestId = 0;
 
   /// Avisos sin leer, o `null` si todavía no se sabe (nunca un número falso).
   int? get unread => _unread;
@@ -79,8 +81,10 @@ class NotificacionesViewModel extends ChangeNotifier {
 
   /// Consulta cuántos avisos hay sin leer. Si falla, conserva el último valor.
   Future<void> refreshSummary() async {
+    final requestId = ++_summaryRequestId;
     try {
       final count = await _repository.unreadCount();
+      if (requestId != _summaryRequestId) return;
       if (_unread != count) {
         _unread = count;
         _notify();
@@ -94,6 +98,7 @@ class NotificacionesViewModel extends ChangeNotifier {
 
   /// Carga la lista del centro de avisos.
   Future<void> loadList() async {
+    final requestId = ++_listRequestId;
     if (_items.isEmpty) {
       _status = NotificacionesStatus.loading;
       _errorMessage = null;
@@ -101,14 +106,17 @@ class NotificacionesViewModel extends ChangeNotifier {
     }
     try {
       final list = await _repository.list();
+      if (requestId != _listRequestId) return;
       _items = _withoutDuplicates(list);
       _errorMessage = null;
       _status = _items.isEmpty
           ? NotificacionesStatus.empty
           : NotificacionesStatus.data;
     } on TransferFailure catch (failure) {
+      if (requestId != _listRequestId) return;
       _fail(failure.message);
     } catch (_) {
+      if (requestId != _listRequestId) return;
       _fail(const TransferFailure(TransferFailureType.server).message);
     }
     _notify();
@@ -170,6 +178,8 @@ class NotificacionesViewModel extends ChangeNotifier {
 
   /// Limpia todo el estado y detiene la consulta (al cerrar sesión).
   void reset() {
+    _summaryRequestId++;
+    _listRequestId++;
     stop();
     _unread = null;
     _items = const [];
@@ -185,6 +195,8 @@ class NotificacionesViewModel extends ChangeNotifier {
   @override
   void dispose() {
     _disposed = true;
+    _summaryRequestId++;
+    _listRequestId++;
     _cancel();
     super.dispose();
   }

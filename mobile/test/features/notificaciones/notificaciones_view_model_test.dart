@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:checklizz/data/models/app_notification.dart';
 import 'package:checklizz/data/models/transfer.dart';
 import 'package:checklizz/data/repositories/mock_transfer_repositories.dart';
@@ -18,18 +20,24 @@ class _RecordingNotificaciones implements NotificacionRepository {
   TransferFailureType? summaryFailure;
   TransferFailureType? listFailure;
   TransferFailureType? markFailure;
+  Completer<int>? summaryResponse;
+  Completer<List<AppNotification>>? listResponse;
 
   @override
-  Future<int> unreadCount() async {
+  Future<int> unreadCount() {
     summaryCalls++;
     if (summaryFailure != null) throw TransferFailure(summaryFailure!);
+    final response = summaryResponse;
+    if (response != null) return response.future;
     return _inner.unreadCount();
   }
 
   @override
-  Future<List<AppNotification>> list() async {
+  Future<List<AppNotification>> list() {
     listCalls++;
     if (listFailure != null) throw TransferFailure(listFailure!);
+    final response = listResponse;
+    if (response != null) return response.future;
     return _inner.list();
   }
 
@@ -116,6 +124,23 @@ void main() {
       expect(vm.badgeCount, 0, reason: 'no muestra ningún número');
     });
 
+    test('ignora un resumen tardío después de cerrar sesión', () async {
+      final response = Completer<int>();
+      repo.summaryResponse = response;
+      var notifications = 0;
+      vm.addListener(() => notifications++);
+
+      final pending = vm.refreshSummary();
+      vm.reset();
+      final notificationsAfterReset = notifications;
+      response.complete(42);
+      await pending;
+
+      expect(vm.unread, isNull);
+      expect(notifications, notificationsAfterReset,
+          reason: 'la respuesta obsoleta no repone el contador');
+    });
+
     test('con cero avisos no se muestra número', () async {
       await vm.start();
       await vm.markAllRead();
@@ -174,6 +199,26 @@ void main() {
       repo.listFailure = null;
       await vm.loadList();
       expect(vm.status, NotificacionesStatus.data);
+    });
+
+    test('ignora una lista tardía después de cerrar sesión', () async {
+      final staleList = await MockNotificacionRepository(store).list();
+      final response = Completer<List<AppNotification>>();
+      repo.listResponse = response;
+      var notifications = 0;
+      vm.addListener(() => notifications++);
+
+      final pending = vm.loadList();
+      vm.reset();
+      final notificationsAfterReset = notifications;
+      response.complete(staleList);
+      await pending;
+
+      expect(vm.items, isEmpty);
+      expect(vm.status, NotificacionesStatus.idle);
+      expect(vm.errorMessage, isNull);
+      expect(notifications, notificationsAfterReset,
+          reason: 'la respuesta obsoleta no cambia ni notifica el estado');
     });
 
     test('un mismo aviso nunca aparece dos veces aunque se consulte varias veces', () async {
