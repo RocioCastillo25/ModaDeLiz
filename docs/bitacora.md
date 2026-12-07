@@ -140,7 +140,7 @@ Las funciones de la web de este sprint se adelantaron y ya están en `develop`.
 
 **Pruebas al 4 de diciembre:** web 112 de 112 y compila; API 120 de 120 con base de datos; app 253 de 253. Sistema completo: P-01 a P-06 y P-08 cumplen; P-00 y P-07 parciales. Detalle en `docs/pruebas-aceptacion.md`.
 
-**Pruebas al 6 de diciembre:** web 120 de 120; app 450 en verde según el PR #73.
+**Pruebas al 6 de diciembre:** web 120 de 120; app 457 de 457 (Flutter 3.50.2).
 
 **Por hacer:**
 

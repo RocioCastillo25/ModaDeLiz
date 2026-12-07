@@ -29,11 +29,11 @@ Las pruebas de la web usan el **repositorio simulado** (`mockRepository.js`), qu
 | Página web | `cd web && npm test` | 120 (24 grupos) | **120 pasan**, 0 fallan (6 dic) | `evidencia/entrega/pruebas-web-6-dic.txt` |
 | Página web (compilación) | `cd web && npm run build` | — | Compila sin errores | `evidencia/entrega/build-web.txt` |
 | API | `cd api && npm test` con PostgreSQL | 120 | **120 pasan**, 0 fallan, 0 omitidas | `evidencia/entrega/integracion-3-dic/pruebas-api.txt` |
-| App móvil | `cd mobile && flutter test` | 253 (3 dic) · 450 (6 dic, según el PR #73) | **253 pasan** el 3 dic; el 6 dic el PR #73 reporta 450 en verde y `flutter analyze` sin problemas | `evidencia/entrega/integracion-3-dic/pruebas-app.txt` · PR #73 |
+| App móvil | `cd mobile && flutter test` | 457 (6 dic) | **457 pasan** con Flutter 3.50.2; `flutter analyze` sin errores ni warnings (32 avisos *info* por `material.dart` obsoleto en esa versión) | `evidencia/entrega/pruebas-app-6-dic.txt` |
 
 > Las pruebas de servicios de la API (traspasos, notificaciones, reportes, fotos, historial) necesitan PostgreSQL y se omiten solas sin base de datos. El 3 de diciembre se corrieron dentro de la imagen de la API con una base temporal creada con `infra/postgres/init`: pasaron las 120, ninguna omitida (P-03). Las cifras de la API son del 3 de diciembre; no incluyen los PR #67, #70 y #71, que agregan sus propias pruebas.
 >
-> Avance desde el 27 de noviembre: la web pasó de 19 a 120 pruebas y la app de 191 a 450.
+> Avance desde el 27 de noviembre: la web pasó de 19 a 120 pruebas y la app de 191 a 457.
 
 ---
 
