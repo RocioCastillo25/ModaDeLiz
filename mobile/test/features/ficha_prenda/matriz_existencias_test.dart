@@ -41,4 +41,19 @@ void main() {
     expect(find.text('1 · Stock bajo'), findsOneWidget);
     expect(find.text('Agotado'), findsOneWidget);
   });
+
+  testWidgets('sin existencias registradas lo dice con claridad', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: MatrizExistencias(
+            stock: const [],
+            ownBranchId: '1',
+            levelOf: (item) => item.levelFor(2),
+          ),
+        ),
+      ),
+    );
+    expect(find.text('Esta prenda aún no tiene existencias registradas.'), findsOneWidget);
+  });
 }

@@ -80,7 +80,7 @@
 ### Pruebas para la Historia 3
 
 - [X] T018 [P] [US3] Añadir pruebas de widget para imagen cargando/fallida y para escalado de texto en los widgets de `mobile/lib/shared/` y `mobile/lib/features/ficha_prenda/`, ubicándolas en `mobile/test/shared/` y `mobile/test/features/ficha_prenda/`.
-- [ ] T019 [P] [US3] Añadir o completar pruebas de los estados de búsqueda/escáner ante código desconocido, permiso de cámara denegado y listas extensas en `mobile/test/features/busqueda/` y `mobile/test/features/escaner/`.
+- [X] T019 [P] [US3] Añadir o completar pruebas de los estados de búsqueda/escáner ante código desconocido, permiso de cámara denegado y listas extensas en `mobile/test/features/busqueda/` y `mobile/test/features/escaner/`.
 
 ### Implementación para la Historia 3
 
@@ -144,7 +144,7 @@
 - [ ] T036 Verificar que una modificación confirmada del mismo inventario se ve desde otra sesión con permiso sobre la sucursal afectada, y que dos ventas concurrentes de la última pieza sobre ese mismo inventario no dejan existencia negativa. Registrar el resultado del sistema y ambos clientes en `docs/evidencia/sprint-4-movil/concurrencia-inventario.md`; si no puede probarse, dejarlo bloqueado, sin simular aprobación.
 - [ ] T037 [P] Completar la matriz de criterios SC-001–SC-009, incluidos los tiempos de 20 operaciones y los cinco intentos de usabilidad, los dispositivos cubiertos, límites conocidos y pendiente iPhone en `docs/evidencia/sprint-4-movil/cierre.md`.
 - [ ] T038 Ejecutar de principio a fin `specs/004-cierre-entrega-movil/quickstart.md`, actualizar la documentación que diverja y confirmar que no se incorporaron secretos, cuentas personales ni URL con credenciales al repositorio.
-- [ ] T039 [P] Añadir pruebas para estados de carga, contenido vacío, contenido disponible y error en las pantallas que consultan información; verificar ViewModels/widgets afectados en `mobile/test/features/` y registrar cualquier excepción de flujo en `docs/evidencia/sprint-4-movil/estados-pantalla.md`.
+- [X] T039 [P] Añadir pruebas para estados de carga, contenido vacío, contenido disponible y error en las pantallas que consultan información; verificar ViewModels/widgets afectados en `mobile/test/features/` y registrar cualquier excepción de flujo en `docs/evidencia/sprint-4-movil/estados-pantalla.md`.
 - [ ] T040 [P] Si Firebase y el envío push están disponibles, verificar recepción y apertura de una notificación push en Android; si no, documentar el bloqueo y comprobar que avisos internos siguen funcionando. Registrar el resultado en `docs/evidencia/sprint-4-movil/push.md` sin tokens ni datos sensibles.
 - [X] T041 [P] Añadir prueba unitaria de `AyudaViewModel` sin interfaz en `mobile/test/features/ayuda/ayuda_view_model_test.dart`; comprobar contenido de ayuda y versión configurada.
 
