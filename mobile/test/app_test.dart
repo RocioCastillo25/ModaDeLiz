@@ -470,6 +470,8 @@ void main() {
     testWidgets('ve los traspasos de su sucursal en solo lectura, con la leyenda de la web', (tester) async {
       _phoneSize(tester);
       await _signIn(tester, user: 'demo.encargado');
+      await tester.ensureVisible(find.text('Traspasos de mi sucursal'));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Traspasos de mi sucursal'));
       await tester.pumpAndSettle();
       expect(find.text('Traspasos de mi sucursal'), findsOneWidget);

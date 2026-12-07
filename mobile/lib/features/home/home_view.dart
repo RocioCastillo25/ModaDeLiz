@@ -364,6 +364,8 @@ class _SectionTile extends StatelessWidget {
                   style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600),
                 ),
               ),
+              if (hint == null && section.enabled)
+                const Icon(Icons.chevron_right, color: AppColors.textSecondary),
               if (hint != null)
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),

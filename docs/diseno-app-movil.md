@@ -453,3 +453,19 @@ Capturas en `docs/evidencia/sprint-4-movil/diseno-p1/` (sin barra de estado):
 
 - Los contrastes con el vidrio al 60 % sobre el degradado no se midieron con instrumento, solo a simple vista. Falta una prueba con brillo bajo y brillo alto.
 - No se aplicaron P2 (violeta de foco y cian), que quedan para después de la entrega.
+
+---
+
+## 9. Rediseño minimalista aplicado (6 de diciembre de 2026)
+
+Tras los cambios de color, se aplicó una primera pasada minimalista, solo visual, en las tres pantallas de este documento. No cambia la lógica ni las llamadas a la API. Se mantiene la paleta rosa pastel y blanco.
+
+| Pantalla | Cambio |
+|---|---|
+| Inicio de sesión | Se agrega el logo de Moda D' Liz sobre una pastilla de vidrio y el título baja de 48 a 40 (resuelve D13) |
+| Pantalla principal | Cada sección muestra una flecha a la derecha que indica que se puede abrir |
+| Aviso de administrador | El ícono va dentro de un círculo rosa suave, con el rosa de texto |
+
+**Verificación:** 457 pruebas pasan y el análisis no reporta problemas. En el Realme RMX3890 (Android 15) se revisó el inicio de sesión con logo, el estado de error ("Usuario o contraseña incorrectos…"), la pantalla principal con la sesión conservada al reabrir la app y el aviso de administrador. Capturas sin barra de estado en `docs/evidencia/sprint-4-movil/diseno-minimalista/`.
+
+**Sigue pendiente de la propuesta:** escalas nombradas de espaciado y tipografía (P2), violeta de foco y cian (P2), dirección de la web en el aviso de administrador y texto en la pantalla de arranque (P3).
