@@ -276,8 +276,8 @@ class _TransferButton extends StatelessWidget {
           label: const Text('Solicitar traspaso'),
           style: OutlinedButton.styleFrom(
             minimumSize: const Size.fromHeight(56),
-            foregroundColor: AppColors.pink,
-            side: const BorderSide(color: AppColors.pink, width: 1.5),
+            foregroundColor: AppColors.pinkText,
+            side: const BorderSide(color: AppColors.pinkText, width: 1.5),
           ),
         ),
         if (!enabled)

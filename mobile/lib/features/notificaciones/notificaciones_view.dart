@@ -93,7 +93,7 @@ class _NotificacionesViewState extends State<NotificacionesView> {
             alignment: Alignment.centerRight,
             child: TextButton(
               onPressed: hasUnread ? _vm.markAllRead : null,
-              style: TextButton.styleFrom(foregroundColor: AppColors.pink),
+              style: TextButton.styleFrom(foregroundColor: AppColors.pinkText),
               child: const Text('Marcar todo como leído'),
             ),
           ),

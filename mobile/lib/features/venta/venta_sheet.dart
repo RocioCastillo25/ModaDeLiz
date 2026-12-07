@@ -164,7 +164,7 @@ class _VentaSheetState extends State<VentaSheet> {
         onPressed: busy ? null : _vm.backToEditing,
         style: TextButton.styleFrom(
           minimumSize: const Size.fromHeight(48),
-          foregroundColor: AppColors.pink,
+          foregroundColor: AppColors.pinkText,
         ),
         child: const Text('Volver'),
       ),
@@ -232,7 +232,7 @@ class _VentaSheetState extends State<VentaSheet> {
     onPressed: () => Navigator.of(context).pop(),
     style: TextButton.styleFrom(
       minimumSize: const Size.fromHeight(48),
-      foregroundColor: AppColors.pink,
+      foregroundColor: AppColors.pinkText,
     ),
     child: Text(label),
   );

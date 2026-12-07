@@ -1,11 +1,11 @@
 # Rediseño y sistema de diseño de la app móvil CheckLizz
 
-**Estado:** propuesta de diseño. No cambia el código de la app. Cada cambio de valor se aplicaría después de la entrega (11 de diciembre), mediante un feature de Spec Kit propio.
+**Estado:** propuesta de diseño. Los cuatro cambios de color de prioridad P1 ya están aplicados y verificados en un teléfono Android (ver la sección 8). El resto se aplicaría después de la entrega (11 de diciembre), mediante un feature de Spec Kit propio.
 
 **Decisiones de partida (confirmadas con el equipo):**
 
 - La paleta base es la vigente: **rosa pastel y blanco con vidrio discreto** (`docs/project-context.md`, sección 12, y `docs/reglas.md`, XIV). El tema oscuro del pitch original quedó sustituido y no se usa como base.
-- El alcance de este trabajo es **solo documento**. No se toca `mobile/` para no arriesgar el cierre del Sprint 4.
+- El alcance inicial fue **solo documento**. Después se aprobó aplicar únicamente los cuatro cambios de color P1, por ser de bajo riesgo.
 - Se mantiene la lógica, las llamadas a la API y el manejo de sesión (`docs/reglas.md`, XIV.5).
 
 **Sobre las skills pedidas.** "Brand Guidelines", "Canvas Design", "Theme Factory" y "Senior Designer Taste" no existen en este entorno y no se pueden instalar desde aquí. No cargué ninguna skill para este documento: apliqué directamente los criterios de WCAG 2.2, Material Design 3 y las Human Interface Guidelines, y medí los contrastes con cálculo propio. Si se quiere revisar con una skill concreta (por ejemplo `frontend-design` o `design-system`), se puede hacer en una segunda pasada.
@@ -39,7 +39,8 @@ Fuente: `mobile/lib/core/theme/`, `shared/` y las vistas de `auth` y `home`, má
 | D9 | Con la letra del sistema al 150 % y 200 % hubo desbordes (aviso de modo de prueba y fila "Sucursal") | Corregidos el 6 de diciembre | Un desborde silencioso en una pantalla pequeña oculta información |
 | D10 | En la pantalla principal el botón "Cerrar sesión" está fijo al pie y la lista de secciones se desplaza encima | Con la letra al 200 % la zona de la lista se reduce y una sección puede quedar parcialmente visible junto al botón | Pierde espacio útil con texto grande |
 | D11 | El aviso para el administrador explica que su cuenta trabaja en la web, pero no dice cuál es la dirección; solo ofrece "Volver al inicio de sesión" | Observado en `admin_notice_view.dart` | La persona sabe que debe usar la web, pero no a dónde ir |
-| D12 | La pantalla de arranque (al restaurar la sesión) muestra solo un indicador de carga, sin logo ni texto | Observado en `app.dart` | Se ve vacía unos instantes y un lector de pantalla no anuncia nada |
+| D12 | La pantalla de arranque (al restaurar la sesión) muestra el logo y un indicador, sin texto | Observado en el teléfono | Un lector de pantalla no anuncia nada mientras carga |
+| D13 | El inicio de sesión no muestra el logo de Moda D' Liz, solo el texto "CheckLizz"; `docs/project-context.md` (sección 12) pide el logo en el inicio de sesión | Observado en el teléfono | Se aleja de la identidad de marca definida |
 
 ---
 
@@ -55,7 +56,8 @@ Fuente: `mobile/lib/core/theme/`, `shared/` y las vistas de `auth` y `home`, má
 | P2 | Escala tipográfica y de espaciado con nombres, usada por todas las pantallas | D7, D8 | Medio |
 | P2 | En la pantalla principal, mover "Cerrar sesión" al final de la lista (con espacio inferior) cuando la letra sea grande | D10 | Bajo |
 | P3 | Aviso de administrador con la dirección de la web y un botón secundario "Copiar dirección" | D11 | Medio (requiere conocer la dirección de la web) |
-| P3 | Pantalla de arranque con logo y texto "Abriendo CheckLizz…" | D12 | Bajo |
+| P3 | Pantalla de arranque con texto "Abriendo CheckLizz…" y etiqueta para lectores de pantalla | D12 | Bajo |
+| P2 | Mostrar el logo de Moda D' Liz en el inicio de sesión, como pide la sección 12 | D13 | Bajo |
 | P3 | Variante "vibrante" solo para superficies decorativas (sin texto) | Identidad | Bajo |
 
 ---
@@ -217,7 +219,7 @@ La variante vibrante nunca se usa para texto pequeño sobre el degradado claro.
 - Con "reducir animaciones" todo es instantáneo.
 
 **Sesión persistente**
-1. Al abrir la app se muestra un indicador mientras se restaura la sesión (propuesta: con logo y texto, ver 5.5).
+1. Al abrir la app se muestra el logo con un indicador mientras se restaura la sesión (propuesta: agregar texto, ver 5.5).
 2. Con sesión válida se entra directo a la pantalla principal.
 3. Si la sesión venció, se vuelve al inicio de sesión con el aviso "Tu sesión venció. Inicia sesión de nuevo.".
 4. Al cerrar sesión se borra el token y se limpia el estado.
@@ -265,7 +267,7 @@ Lienzo de referencia: 390 por 844 puntos, vertical, con el degradado de fondo (`
 └──────────────────────────────────┘
 ```
 
-**Mockup descrito:** fondo con el degradado rosa a blanco. El logo de Moda D' Liz de 72 sobre una pastilla de vidrio, centrado a 64 de la parte superior. Debajo, "CheckLizz" en 40, peso 800, con degradado de rosa a ciruela. El subtítulo en `textSecondary`. A 32 de distancia, una tarjeta de vidrio de ancho completo menos 24 por lado, con dos campos de 56 de alto separados 16 y el botón principal a 24 del último campo. El botón lleva el degradado `#D12F86` a `#B8226F` con texto blanco de 16 en negrita.
+**Mockup descrito:** fondo con el degradado rosa a blanco. El logo de Moda D' Liz de 72 sobre una pastilla de vidrio (hoy el inicio de sesión no lo muestra, ver D13), centrado a 64 de la parte superior. Debajo, "CheckLizz" en 40, peso 800, con degradado de rosa a ciruela. El subtítulo en `textSecondary`. A 32 de distancia, una tarjeta de vidrio de ancho completo menos 24 por lado, con dos campos de 56 de alto separados 16 y el botón principal a 24 del último campo. El botón lleva el degradado `#D12F86` a `#B8226F` con texto blanco de 16 en negrita.
 
 **Comportamientos:**
 - Campos vacíos: debajo de cada campo aparece "Escribe tu usuario" o "Escribe tu contraseña", con ícono, y el foco pasa al primero con error.
@@ -377,7 +379,7 @@ Aviso en `warning`: "No pudimos confirmar si se descontó. Revisa la existencia 
 ### 5.5 Estados de carga
 
 - **Botón "Iniciar sesión":** el texto se reemplaza por un indicador circular blanco de 24; el botón queda deshabilitado y los campos también.
-- **Restauración de sesión al abrir:** hoy solo hay un indicador rosa centrado. Propuesta (P3): logo centrado sobre el degradado con el indicador debajo y el texto "Abriendo CheckLizz…".
+- **Restauración de sesión al abrir:** hoy se ve el logo con un indicador rosa debajo. Propuesta (P3): agregar el texto "Abriendo CheckLizz…" y una etiqueta para lectores de pantalla.
 - **Listas:** marcadores de posición con la altura final de cada fila, para que no haya saltos al llegar los datos. La foto de una prenda se ve como marcador hasta que llega.
 
 ### 5.6 Sesión expirada
@@ -421,3 +423,33 @@ Para aplicar el rediseño después del 11 de diciembre, en un feature de Spec Ki
    - Si el administrador puede o no iniciar sesión en la app; hoy se le muestra el aviso.
    - Si se quiere una versión de tema oscuro como segunda opción en el futuro.
 5. **Medir en el teléfono:** los contrastes calculados son del color puro. El vidrio al 60 % deja pasar el fondo, así que el valor real varía; se debe confirmar con el dispositivo.
+
+---
+
+## 8. Cambios P1 aplicados y verificación en el teléfono
+
+**Fecha:** 6 de diciembre de 2026. **Dispositivo:** Realme RMX3890, Android 15. **Compilación:** APK de depuración con datos de ejemplo (`USE_MOCK=true`).
+
+### Qué se cambió (solo valores de color, sin tocar la lógica)
+
+| Cambio | Antes | Ahora |
+|---|---|---|
+| Degradado del botón principal | `#EC5FA8` a `#C72A7F` | `#D12F86` a `#B8226F` |
+| Rosa para texto y enlaces (token nuevo `pinkText`) | `#D6338A` | `#B8226F` en botones secundarios, de texto, borde del botón secundario y etiquetas |
+| Ámbar de los avisos | `#A86400` | `#8A5000` |
+| Borde de los campos | `#E9B3D0` | `#B86A97` |
+
+Se agregó `mobile/test/core/contrast_test.dart`, que falla si el texto baja de 4,5:1 o el borde de los campos de 3:1. Las 457 pruebas de la app pasan y `flutter analyze` no reporta problemas.
+
+### Lo observado en el teléfono
+
+Capturas en `docs/evidencia/sprint-4-movil/diseno-p1/` (sin barra de estado):
+
+1. **Inicio de sesión:** el texto blanco del botón se lee en todo su ancho; el borde de los campos se distingue del fondo; "MODO DE PRUEBA" en ámbar oscuro se lee sin esfuerzo.
+2. **Campo con error y foco:** el foco violeta del campo de usuario y el borde rojo del campo con error son claramente distintos. El mensaje "Escribe tu contraseña" lleva el color de error.
+3. **Pantalla principal:** "Cerrar sesión" en rosa de texto con borde del mismo tono se lee bien; las insignias y la campana mantienen el rosa de relleno. La fila "Sucursal: Zacatlán" ya no se desborda.
+
+### Pendiente de esa verificación
+
+- Los contrastes con el vidrio al 60 % sobre el degradado no se midieron con instrumento, solo a simple vista. Falta una prueba con brillo bajo y brillo alto.
+- No se aplicaron P2 (violeta de foco y cian), que quedan para después de la entrega.
