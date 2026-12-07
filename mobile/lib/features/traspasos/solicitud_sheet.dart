@@ -170,7 +170,7 @@ class _SolicitudSheetState extends State<SolicitudSheet> {
                   SizedBox(width: 6),
                   Text(
                     'Agregar talla y color',
-                    style: TextStyle(color: AppColors.pink, fontWeight: FontWeight.w700),
+                    style: TextStyle(color: AppColors.pinkText, fontWeight: FontWeight.w700),
                   ),
                 ],
               ),
@@ -280,7 +280,7 @@ class _SolicitudSheetState extends State<SolicitudSheet> {
         onPressed: busy ? null : _vm.backToEditing,
         style: TextButton.styleFrom(
           minimumSize: const Size.fromHeight(48),
-          foregroundColor: AppColors.pink,
+          foregroundColor: AppColors.pinkText,
         ),
         child: const Text('Volver'),
       ),
@@ -306,7 +306,7 @@ class _SolicitudSheetState extends State<SolicitudSheet> {
         onPressed: () => Navigator.of(context).pop(),
         style: TextButton.styleFrom(
           minimumSize: const Size.fromHeight(48),
-          foregroundColor: AppColors.pink,
+          foregroundColor: AppColors.pinkText,
         ),
         child: const Text('Cerrar'),
       ),
@@ -352,7 +352,7 @@ class _SolicitudSheetState extends State<SolicitudSheet> {
         onPressed: () => Navigator.of(context).pop(),
         style: TextButton.styleFrom(
           minimumSize: const Size.fromHeight(48),
-          foregroundColor: AppColors.pink,
+          foregroundColor: AppColors.pinkText,
         ),
         child: const Text('Listo'),
       ),

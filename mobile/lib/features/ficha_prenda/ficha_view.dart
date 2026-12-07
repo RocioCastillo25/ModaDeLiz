@@ -146,26 +146,12 @@ class _FichaViewState extends State<FichaView> {
   Widget _buildData() {
     final ficha = _vm.ficha!;
     final prenda = ficha.prenda;
-    return RefreshIndicator(
-      color: AppColors.pink,
-      onRefresh: _vm.refresh,
-      child: ListView(
-        physics: const AlwaysScrollableScrollPhysics(),
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+    final actions = Padding(
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          GlassCard(child: _Summary(prenda: prenda, total: ficha.totalStock)),
-          const SizedBox(height: 16),
-          const Text(
-            'Existencia por sucursal',
-            style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
-          ),
-          const SizedBox(height: 8),
-          MatrizExistencias(
-            stock: ficha.stock,
-            ownBranchId: _vm.ownBranchId,
-            levelOf: _vm.levelOf,
-          ),
-          const SizedBox(height: 8),
           if (widget.onSell != null && _vm.canSell) ...[
             PrimaryButton(
               label: 'Descontar piezas',
@@ -182,6 +168,36 @@ class _FichaViewState extends State<FichaView> {
             const _TransferPlaceholder(),
         ],
       ),
+    );
+    return Column(
+      children: [
+        Expanded(
+          child: RefreshIndicator(
+            color: AppColors.pink,
+            onRefresh: _vm.refresh,
+            child: ListView(
+              physics: const AlwaysScrollableScrollPhysics(),
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+              children: [
+                GlassCard(child: _Summary(prenda: prenda, total: ficha.totalStock)),
+                const SizedBox(height: 16),
+                const Text(
+                  'Existencia por sucursal',
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
+                ),
+                const SizedBox(height: 8),
+                MatrizExistencias(
+                  stock: ficha.stock,
+                  ownBranchId: _vm.ownBranchId,
+                  levelOf: _vm.levelOf,
+                ),
+              ],
+            ),
+          ),
+        ),
+        // Las acciones quedan fijas al pie para alcanzarlas con una mano.
+        actions,
+      ],
     );
   }
 }
@@ -210,7 +226,12 @@ class _Summary extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Center(child: PrendaImage(url: prenda.photoUrl, size: 160, radius: 20)),
+        PrendaImage(
+          url: prenda.photoUrl,
+          size: 220,
+          width: double.infinity,
+          radius: 20,
+        ),
         const SizedBox(height: 12),
         Text(
           prenda.description,
@@ -276,8 +297,8 @@ class _TransferButton extends StatelessWidget {
           label: const Text('Solicitar traspaso'),
           style: OutlinedButton.styleFrom(
             minimumSize: const Size.fromHeight(56),
-            foregroundColor: AppColors.pink,
-            side: const BorderSide(color: AppColors.pink, width: 1.5),
+            foregroundColor: AppColors.pinkText,
+            side: const BorderSide(color: AppColors.pinkText, width: 1.5),
           ),
         ),
         if (!enabled)

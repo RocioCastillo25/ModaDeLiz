@@ -133,6 +133,7 @@ Las funciones de la web de este sprint se adelantaron y ya están en `develop`.
 | 4 dic | **API:** historial limitado a la sucursal del gerente y alerta de stock bajo corregida (en revisión) | kar5788-S | #70 |
 | 4 dic | **API:** `POST /inventario/entradas` para sumar sin perder ventas simultáneas (en revisión) | kar5788-S | #71 |
 | 4 dic | Decisión del equipo: la entrega es **local** (Docker Compose en la computadora de la tienda); se quitan dominio y Cloudflare Tunnel de los pendientes | Equipo | #68 |
+| 6 dic | Decisión del equipo: la entrega móvil usa **solo avisos dentro de la app**; el push con Firebase queda pendiente (el servidor ya está listo) y se activa si el profe lo pide | Equipo | — |
 
 **Pruebas al 4 de diciembre:** web 112 de 112 y compila; API 120 de 120 con base de datos; app 253 de 253. Sistema completo: P-01 a P-06 y P-08 cumplen; P-00 y P-07 parciales. Detalle en `docs/pruebas-aceptacion.md`.
 

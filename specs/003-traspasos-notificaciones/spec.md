@@ -10,6 +10,10 @@
 
 ## Aclaraciones
 
+### Sesión 2026-12-06
+
+- Q: Para la entrega local (demo en la computadora de la tienda), ¿se monta el proyecto de Firebase para el push? → A: No. Se entrega solo con avisos dentro de la app; el push queda pendiente. Se acordó con el equipo (Karol) y se activará si el profe lo pide: el servidor ya está listo y la app conserva su lógica de push. **Esto aplaza FR-030 y SC-009**, que ya no se exigen en esta entrega.
+
 ### Sesión 2026-12-03
 
 - Q: ¿Puede el gerente aprobar, rechazar, marcar "en camino" o marcar "recibido" un traspaso desde la app, o en la app solo puede verlos? → A: Solo ver: el gerente consulta los traspasos de su sucursal y su detalle; todas las acciones sobre el estado se hacen en la web.
@@ -152,7 +156,7 @@ Como gerente, quiero ver los traspasos donde mi sucursal es origen o destino, pa
 - **FR-022**: Un mismo cambio de estado NO MUST mostrarse dos veces como aviso.
 - **FR-023**: Un fallo al consultar los avisos NO MUST mostrar un número inventado en el indicador.
 - **FR-024**: Para el rol de gerente, la app MUST ofrecer "Traspasos de mi sucursal" con los traspasos donde su sucursal es origen o destino, filtrables por estado, en modo de solo lectura; el empleado NO MUST ver ese acceso.
-- **FR-030**: La app MUST mostrar los cambios de estado también como notificación del teléfono (push) cuando está cerrada o en segundo plano, además de los avisos dentro de la app.
+- **FR-030** *(aplazado el 2026-12-06: la entrega usa solo avisos dentro de la app)*: La app MUST mostrar los cambios de estado también como notificación del teléfono (push) cuando está cerrada o en segundo plano, además de los avisos dentro de la app.
 - **FR-031**: La app MUST explicar el uso de las notificaciones del teléfono antes de pedir el permiso y MUST seguir funcionando con los avisos dentro de la app si el permiso se niega.
 - **FR-032**: Tocar una notificación del teléfono MUST abrir el detalle del traspaso relacionado y marcar el aviso como leído.
 - **FR-033**: La app MUST registrar el teléfono para recibir notificaciones al iniciar sesión y MUST dejar de recibirlas al cerrar sesión.
@@ -183,7 +187,7 @@ Como gerente, quiero ver los traspasos donde mi sucursal es origen o destino, pa
 - **SC-004**: Un empleado encuentra el estado de cualquiera de sus solicitudes en menos de 15 segundos desde la pantalla principal.
 - **SC-005**: Un cambio de estado hecho en la web se ve en el indicador de avisos de la app en menos de 1 minuto con la app abierta, y al abrirla de nuevo.
 - **SC-006**: Un mismo cambio de estado nunca genera dos avisos visibles.
-- **SC-009**: Con las piezas del push disponibles, la notificación del teléfono aparece en menos de 1 minuto tras el cambio de estado, con la app cerrada, y al tocarla se abre el detalle correcto.
+- **SC-009** *(aplazado el 2026-12-06, ver FR-030)*: Con las piezas del push disponibles, la notificación del teléfono aparece en menos de 1 minuto tras el cambio de estado, con la app cerrada, y al tocarla se abre el detalle correcto.
 - **SC-010**: Sin esas piezas, o con el permiso negado, el 100 % de los avisos sigue viéndose dentro de la app sin errores.
 - **SC-007**: En las pruebas de aceptación con el teléfono físico se cumplen todos los escenarios de solicitud, lista, detalle y avisos.
 - **SC-008**: Ninguna pantalla del sprint muestra precios ni mensajes técnicos al usuario.

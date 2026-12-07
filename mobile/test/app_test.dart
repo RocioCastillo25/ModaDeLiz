@@ -3,6 +3,7 @@ import 'package:checklizz/core/security/in_memory_token_storage.dart';
 import 'package:checklizz/data/repositories/mock_auth_repository.dart';
 import 'package:checklizz/data/repositories/mock_catalog_repositories.dart';
 import 'package:checklizz/data/repositories/mock_transfer_repositories.dart';
+import 'package:checklizz/features/ayuda/ayuda_view_model.dart';
 import 'package:checklizz/features/notificaciones/notificaciones_view_model.dart';
 import 'package:checklizz/features/notificaciones/push_view_model.dart';
 import 'package:checklizz/data/repositories/push_registration_repository.dart';
@@ -32,7 +33,7 @@ class _Online implements ConnectivityService {
   Future<bool> isOnline() async => true;
 }
 
-Widget _buildApp({PushViewModel? push}) {
+Widget _buildApp({PushViewModel? push, bool showDemoHint = true}) {
   final storage = InMemoryTokenStorage();
   final repository = MockAuthRepository(storage, delay: Duration.zero);
   final session = SessionViewModel(repository);
@@ -82,8 +83,9 @@ Widget _buildApp({PushViewModel? push}) {
       ),
       createTransferDetail: (id, initial) =>
           TraspasoDetalleViewModel(traspasos, id: id, initial: initial),
+      createHelp: () => AyudaViewModel(version: '1.0.0'),
     ),
-    showDemoHint: true,
+    showDemoHint: showDemoHint,
   );
 }
 
@@ -141,8 +143,8 @@ void main() {
     await tester.enterText(find.byType(TextField).at(1), 'demo1234');
     await tester.tap(find.text('Iniciar sesión'));
     await tester.pumpAndSettle();
-    expect(find.text('Empleado'), findsOneWidget);
-    expect(find.text('Zacatlán'), findsOneWidget);
+    expect(find.text('Rol: Empleado'), findsOneWidget);
+    expect(find.text('Sucursal: Zacatlán'), findsOneWidget);
     expect(find.text('Buscar prendas'), findsOneWidget);
     expect(find.text('Escanear código'), findsOneWidget);
     expect(find.text('Mis solicitudes'), findsOneWidget);
@@ -168,6 +170,11 @@ void main() {
     await tester.tap(find.text('Jeans skinny azul'));
     await tester.pumpAndSettle();
     expect(find.text('Ficha de prenda'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Tu sucursal'),
+      300,
+      scrollable: find.byType(Scrollable).last,
+    );
     expect(find.text('Tu sucursal'), findsOneWidget,
         reason: 'la sucursal del usuario aparece destacada');
     expect(find.text('Zacatlán'), findsWidgets);
@@ -230,6 +237,15 @@ void main() {
 
     await tester.tap(find.text('Listo'));
     await tester.pumpAndSettle();
+    // La tabla se construye al desplazar: se baja la lista de la ficha.
+    await tester.drag(
+      find.descendant(
+        of: find.byType(RefreshIndicator),
+        matching: find.byType(Scrollable),
+      ).first,
+      const Offset(0, -400),
+    );
+    await tester.pumpAndSettle();
     expect(find.text('3 · Disponible'), findsWidgets,
         reason: 'la ficha se actualiza con la existencia que devolvió la API');
   });
@@ -265,6 +281,88 @@ void main() {
     await tester.tap(find.text('Continuar'));
     await tester.pumpAndSettle();
     expect(find.text('¿Confirmas la venta?'), findsNothing);
+  });
+
+  group('Datos de ejemplo', () {
+    testWidgets('la compilación de entrega no muestra los usuarios ni la contraseña de ejemplo', (tester) async {
+      _phoneSize(tester);
+      await tester.pumpWidget(_buildApp(showDemoHint: false));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Usuarios de ejemplo'), findsNothing);
+      expect(find.textContaining('demo1234'), findsNothing);
+    });
+
+    testWidgets('con datos de ejemplo se muestra la pista del modo de prueba', (tester) async {
+      _phoneSize(tester);
+      await tester.pumpWidget(_buildApp());
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Usuarios de ejemplo'), findsOneWidget);
+    });
+  });
+
+  group('Texto ampliado', () {
+    for (final scale in [1.5, 2.0]) {
+      testWidgets('la búsqueda y la ficha no se desbordan con el texto al ${(scale * 100).round()} %', (tester) async {
+        _phoneSize(tester);
+        tester.platformDispatcher.textScaleFactorTestValue = scale;
+        addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+
+        // Cada pantalla se comprueba ya asentada; la excepción pendiente se
+        // toma después de cada paso para saber en cuál ocurrió.
+        final found = <String>[];
+        void check(String screen) {
+          final error = tester.takeException();
+          if (error != null) found.add('$screen: ${error.toString().split(' ').take(8).join(' ')}');
+        }
+
+        await tester.pumpWidget(_buildApp());
+        await tester.pumpAndSettle();
+        check('inicio de sesión');
+        await tester.enterText(find.byType(TextField).at(0), 'demo.vendedor');
+        await tester.enterText(find.byType(TextField).at(1), 'demo1234');
+        await tester.ensureVisible(find.text('Iniciar sesión'));
+        await tester.tap(find.text('Iniciar sesión'));
+        await tester.pumpAndSettle();
+        check('pantalla principal');
+        await tester.scrollUntilVisible(
+          find.text('Buscar prendas'),
+          200,
+          scrollable: find.byType(Scrollable).first,
+        );
+        await tester.ensureVisible(find.text('Buscar prendas'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Buscar prendas'));
+        await tester.pumpAndSettle();
+        check('búsqueda');
+        await tester.tap(find.text('Blusa floral manga corta'));
+        await tester.pumpAndSettle();
+        check('ficha');
+        await tester.scrollUntilVisible(
+          find.text('Descontar piezas'),
+          300,
+          scrollable: find.byType(Scrollable).last,
+        );
+        check('matriz de existencias');
+        expect(found, isEmpty, reason: found.join(' / '));
+      });
+    }
+  });
+
+  group('Ayuda', () {
+    testWidgets('desde el inicio se abre la ayuda con la versión y se puede volver', (tester) async {
+      _phoneSize(tester);
+      await _signIn(tester);
+      await tester.ensureVisible(find.text('Ayuda'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Ayuda'));
+      await tester.pumpAndSettle();
+      expect(find.text('Buscar una prenda'), findsOneWidget);
+      expect(find.text('Versión 1.0.0'), findsOneWidget);
+
+      await tester.tap(find.byTooltip('Volver'));
+      await tester.pumpAndSettle();
+      expect(find.text('Buscar prendas'), findsOneWidget);
+    });
   });
 
   group('Traspasos', () {
@@ -338,6 +436,8 @@ void main() {
     testWidgets('un traspaso rechazado indica quién lo rechazó, no "Aprobó"', (tester) async {
       _phoneSize(tester);
       await _signIn(tester);
+      await tester.ensureVisible(find.text('Mis solicitudes'));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Mis solicitudes'));
       await tester.pumpAndSettle();
       await tester.tap(find.textContaining('Falda plisada rosa'));
@@ -356,6 +456,8 @@ void main() {
     testWidgets('"Mis solicitudes" muestra las del usuario, filtra y abre el detalle', (tester) async {
       _phoneSize(tester);
       await _signIn(tester);
+      await tester.ensureVisible(find.text('Mis solicitudes'));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Mis solicitudes'));
       await tester.pumpAndSettle();
       expect(find.text('Mis solicitudes'), findsOneWidget);
@@ -388,6 +490,8 @@ void main() {
     testWidgets('ve los traspasos de su sucursal en solo lectura, con la leyenda de la web', (tester) async {
       _phoneSize(tester);
       await _signIn(tester, user: 'demo.encargado');
+      await tester.ensureVisible(find.text('Traspasos de mi sucursal'));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Traspasos de mi sucursal'));
       await tester.pumpAndSettle();
       expect(find.text('Traspasos de mi sucursal'), findsOneWidget);
@@ -533,6 +637,8 @@ void main() {
     Future<void> openScanner(WidgetTester tester) async {
       _phoneSize(tester);
       await _signIn(tester);
+      await tester.ensureVisible(find.text('Escanear código'));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Escanear código'));
       await tester.pumpAndSettle();
     }

@@ -109,7 +109,7 @@ class _BranchBlock extends StatelessWidget {
                       vertical: 3,
                     ),
                     decoration: BoxDecoration(
-                      color: AppColors.pink,
+                      color: AppColors.pinkText,
                       borderRadius: BorderRadius.circular(20),
                     ),
                     child: const Text(

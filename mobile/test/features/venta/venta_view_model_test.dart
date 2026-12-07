@@ -212,6 +212,32 @@ void main() {
       expect(vm.canSubmit, isTrue);
     });
 
+    test('si la conexión se pierde al enviar, avisa que no se sabe si se descontó', () async {
+      inventario.failure = CatalogFailureType.network;
+      vm.setQuantity('1');
+      vm.confirm();
+      await vm.submit();
+
+      expect(vm.status, VentaStatus.error);
+      expect(vm.errorMessage, contains('No pudimos confirmar'));
+      expect(vm.errorMessage, contains('existencia'));
+      expect(inventario.sales.length, 1);
+    });
+
+    test('tras un resultado incierto no se reenvía solo: el reintento es decisión de la persona', () async {
+      inventario.failure = CatalogFailureType.network;
+      vm.setQuantity('1');
+      vm.confirm();
+      await vm.submit();
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+      expect(inventario.sales.length, 1, reason: 'no hay reintentos automáticos');
+
+      inventario.failure = null;
+      await vm.submit();
+      expect(inventario.sales.length, 2);
+      expect(vm.status, VentaStatus.done);
+    });
+
     test('un 403 avisa que no tiene permiso', () async {
       inventario.failure = CatalogFailureType.forbidden;
       vm.setQuantity('1');

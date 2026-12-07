@@ -27,6 +27,7 @@ import '../../data/services/mobile_scanner_service.dart';
 import '../../features/escaner/escaner_view_model.dart';
 import '../../data/models/prenda_ficha.dart';
 import '../../data/models/transfer.dart';
+import '../../features/ayuda/ayuda_view_model.dart';
 import '../../features/notificaciones/notificaciones_view_model.dart';
 import '../../features/notificaciones/push_view_model.dart';
 import '../../data/repositories/push_registration_repository.dart';
@@ -177,6 +178,9 @@ void registerDependencies(
         getIt<PushRegistrationRepository>(),
         getIt<PushPromptStore>(),
       ),
+    )
+    ..registerFactory<AyudaViewModel>(
+      () => AyudaViewModel(version: AppConfig.appVersion),
     )
     ..registerLazySingleton<NotificacionesViewModel>(
       () => NotificacionesViewModel(getIt<NotificacionRepository>()),

@@ -26,10 +26,20 @@ class AdminNoticeView extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      const Icon(
-                        Icons.laptop_chromebook,
-                        size: 48,
-                        color: AppColors.pink,
+                      Center(
+                        child: Container(
+                          width: 88,
+                          height: 88,
+                          decoration: BoxDecoration(
+                            color: AppColors.pinkSoft.withValues(alpha: 0.35),
+                            shape: BoxShape.circle,
+                          ),
+                          child: const Icon(
+                            Icons.laptop_chromebook,
+                            size: 44,
+                            color: AppColors.pinkText,
+                          ),
+                        ),
                       ),
                       const SizedBox(height: 16),
                       const Text(

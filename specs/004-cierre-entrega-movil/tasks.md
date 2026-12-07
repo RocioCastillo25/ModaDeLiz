@@ -10,7 +10,7 @@
 
 **Propósito**: establecer una línea base antes de cambiar los flujos ya existentes.
 
-- [ ] T001 Ejecutar y registrar la línea base de `flutter analyze` y `flutter test` desde `mobile/`; guardar comandos, resultados y versión Flutter en `docs/evidencia/sprint-4-movil/linea-base.md`.
+- [X] T001 Ejecutar y registrar la línea base de `flutter analyze` y `flutter test` desde `mobile/`; guardar comandos, resultados y versión Flutter en `docs/evidencia/sprint-4-movil/linea-base.md`.
 - [ ] T002 [P] Confirmar y registrar con los responsables de infraestructura y API la IP estable de la computadora, los puertos de la API y de Keycloak, el firewall abierto y `ALLOWED_ISSUERS` con `http://<IP>:<puerto>/realms/checklizz`; actualizar únicamente `specs/004-cierre-entrega-movil/contracts/entorno-entrega.md` con datos no secretos, o marcar el bloqueo si aún no están disponibles.
 - [ ] T003 [P] Acordar con el equipo quién compila el APK de depuración y cómo se copia a los teléfonos (cable USB o transferencia directa), y cómo se habilita la instalación de orígenes desconocidos; sin llaves ni firma. La documentación del procedimiento queda centralizada en T033.
 
@@ -20,10 +20,10 @@
 
 **Propósito**: preparar verificación común y manejo seguro antes de validar historias sobre el servicio real.
 
-- [ ] T004 Añadir cobertura de configuración de entrega/mocks en `mobile/test/core/app_config_test.dart` o en la ubicación de prueba de configuración existente; comprobar que con `USE_MOCK=false` se rechazan URLs de API/Keycloak vacías o de marcador y que se aceptan direcciones `http://` y `https://`.
-- [ ] T005 Implementar una validación de configuración de entrega en `mobile/lib/core/config/app_config.dart` y el punto de arranque correspondiente para que una compilación con `USE_MOCK=false` no pueda arrancar con URLs de API o Keycloak vacías o de marcador (`.invalid`); **aceptar direcciones `http://` y `https://`** (la entrega local usa HTTP con la IP de la computadora) y no bloquear HTTP; conservar el uso de mocks en pruebas y desarrollo.
-- [ ] T006 [P] Añadir pruebas de regresión para configuración y selección de repositorios en `mobile/test/core/service_locator_test.dart` y `mobile/test/core/app_config_test.dart`, incluidas configuraciones de entrega inválidas y una dirección HTTP válida.
-- [ ] T007 [P] Crear el esqueleto de registro de aceptación, con dispositivo, versión, rol, red, resultado y referencia a evidencia sin credenciales ni datos personales, en `docs/evidencia/sprint-4-movil/plantilla-aceptacion.md`.
+- [X] T004 Añadir cobertura de configuración de entrega/mocks en `mobile/test/core/app_config_test.dart` o en la ubicación de prueba de configuración existente; comprobar que con `USE_MOCK=false` se rechazan URLs de API/Keycloak vacías o de marcador y que se aceptan direcciones `http://` y `https://`.
+- [X] T005 Implementar una validación de configuración de entrega en `mobile/lib/core/config/app_config.dart` y el punto de arranque correspondiente para que una compilación con `USE_MOCK=false` no pueda arrancar con URLs de API o Keycloak vacías o de marcador (`.invalid`); **aceptar direcciones `http://` y `https://`** (la entrega local usa HTTP con la IP de la computadora) y no bloquear HTTP; conservar el uso de mocks en pruebas y desarrollo.
+- [X] T006 [P] Añadir pruebas de regresión para configuración y selección de repositorios en `mobile/test/core/service_locator_test.dart` y `mobile/test/core/app_config_test.dart`, incluidas configuraciones de entrega inválidas y una dirección HTTP válida.
+- [X] T007 [P] Crear el esqueleto de registro de aceptación, con dispositivo, versión, rol, red, resultado y referencia a evidencia sin credenciales ni datos personales, en `docs/evidencia/sprint-4-movil/plantilla-aceptacion.md`.
 
 **Punto de control**: no validar ni entregar el APK real hasta resolver T002 y T003.
 
@@ -37,7 +37,7 @@
 
 ### Pruebas para la Historia 1
 
-- [ ] T008 [P] [US1] Añadir pruebas de selección del repositorio real con `USE_MOCK=false` y de no exposición de datos de demo en `mobile/test/core/service_locator_test.dart` y `mobile/test/app_test.dart`.
+- [X] T008 [P] [US1] Añadir pruebas de selección del repositorio real con `USE_MOCK=false` y de no exposición de datos de demo en `mobile/test/core/service_locator_test.dart` y `mobile/test/app_test.dart`.
 - [ ] T009 [US1] Con los recorridos de traspasos y avisos del Sprint 3 ya integrados en `develop`, ejecutar en Android la prueba de aceptación por rol contra la API y Keycloak locales (HTTP) para login, inventario, ficha, venta, traspaso y avisos; registrar resultados en `docs/evidencia/sprint-4-movil/aceptacion-sistema-real.md`.
 - [ ] T010 [US1] Verificar que un cambio confirmado se ve tras una nueva consulta y que una respuesta 403 informa falta de permiso conservando la sesión; registrar evidencia y cualquier defecto en el informe de T009.
 
@@ -58,13 +58,13 @@
 
 ### Pruebas para la Historia 2
 
-- [ ] T013 [P] [US2] Ampliar pruebas del cliente HTTP e interceptor para desconexión, timeout (10 s de conexión y 15 s de recepción), 401, 403 y errores de servicio en `mobile/test/core/auth_interceptor_test.dart` y las pruebas de `ApiClient` existentes (crear `mobile/test/core/api_client_test.dart` si no existe).
-- [ ] T014 [P] [US2] Añadir pruebas de ViewModel para respuesta de existencia insuficiente, reintento seguro y ausencia de repetición de venta/traspaso inciertos en `mobile/test/features/venta/venta_view_model_test.dart` y las pruebas de traspasos existentes.
+- [X] T013 [P] [US2] Ampliar pruebas del cliente HTTP e interceptor para desconexión, timeout (10 s de conexión y 15 s de recepción), 401, 403 y errores de servicio en `mobile/test/core/auth_interceptor_test.dart` y las pruebas de `ApiClient` existentes (crear `mobile/test/core/api_client_test.dart` si no existe).
+- [X] T014 [P] [US2] Añadir pruebas de ViewModel para respuesta de existencia insuficiente, reintento seguro y ausencia de repetición de venta/traspaso inciertos en `mobile/test/features/venta/venta_view_model_test.dart` y las pruebas de traspasos existentes.
 
 ### Implementación para la Historia 2
 
-- [ ] T015 [US2] Corregir el mapeo de excepciones y mensajes en español para desconexión, timeout, indisponibilidad, 401, 403 y 409 en `mobile/lib/core/network/` y `mobile/lib/features/` donde falte; 403 no debe cerrar sesión.
-- [ ] T016 [US2] Ajustar estados de error, reintento y contexto efímero no sensible en los ViewModels afectados bajo `mobile/lib/features/`; no reintentar automáticamente ninguna mutación cuyo resultado sea incierto.
+- [X] T015 [US2] Corregir el mapeo de excepciones y mensajes en español para desconexión, timeout, indisponibilidad, 401, 403 y 409 en `mobile/lib/core/network/` y `mobile/lib/features/` donde falte; 403 no debe cerrar sesión.
+- [X] T016 [US2] Ajustar estados de error, reintento y contexto efímero no sensible en los ViewModels afectados bajo `mobile/lib/features/`; no reintentar automáticamente ninguna mutación cuyo resultado sea incierto.
 - [ ] T017 [US2] Ejecutar la matriz manual de fallas definida en `specs/004-cierre-entrega-movil/quickstart.md` en el dispositivo Android acordado y documentar resultados en `docs/evidencia/sprint-4-movil/errores-y-sesion.md`.
 
 **Punto de control**: cada error debe distinguirse sin detalles técnicos; la sesión solo se termina cuando corresponde y no se duplican escrituras.
@@ -79,13 +79,13 @@
 
 ### Pruebas para la Historia 3
 
-- [ ] T018 [P] [US3] Añadir pruebas de widget para imagen cargando/fallida y para escalado de texto en los widgets de `mobile/lib/shared/` y `mobile/lib/features/ficha_prenda/`, ubicándolas en `mobile/test/shared/` y `mobile/test/features/ficha_prenda/`.
-- [ ] T019 [P] [US3] Añadir o completar pruebas de los estados de búsqueda/escáner ante código desconocido, permiso de cámara denegado y listas extensas en `mobile/test/features/busqueda/` y `mobile/test/features/escaner/`.
+- [X] T018 [P] [US3] Añadir pruebas de widget para imagen cargando/fallida y para escalado de texto en los widgets de `mobile/lib/shared/` y `mobile/lib/features/ficha_prenda/`, ubicándolas en `mobile/test/shared/` y `mobile/test/features/ficha_prenda/`.
+- [X] T019 [P] [US3] Añadir o completar pruebas de los estados de búsqueda/escáner ante código desconocido, permiso de cámara denegado y listas extensas en `mobile/test/features/busqueda/` y `mobile/test/features/escaner/`.
 
 ### Implementación para la Historia 3
 
-- [ ] T020 [US3] Corregir hallazgos de desbordamiento o pérdida de legibilidad con tamaño de texto ampliado en `mobile/lib/features/busqueda/`, `mobile/lib/features/ficha_prenda/` y `mobile/lib/features/escaner/`, manteniendo los patrones accesibles existentes.
-- [ ] T021 [US3] Corregir fallos de fluidez o estados visuales de carga/error de imagen en `mobile/lib/shared/prenda_image.dart` y las pantallas afectadas, sin añadir caché ni dependencias salvo justificación aprobada.
+- [X] T020 [US3] Corregir hallazgos de desbordamiento o pérdida de legibilidad con tamaño de texto ampliado en `mobile/lib/features/busqueda/`, `mobile/lib/features/ficha_prenda/` y `mobile/lib/features/escaner/`, manteniendo los patrones accesibles existentes.
+- [X] T021 [US3] Corregir fallos de fluidez o estados visuales de carga/error de imagen en `mobile/lib/shared/prenda_image.dart` y las pantallas afectadas, sin añadir caché ni dependencias salvo justificación aprobada.
 - [ ] T022 [US3] En Wi-Fi estable y Android representativo identificado, medir 20 operaciones de búsqueda/apertura; verificar que al menos 19 muestran contenido utilizable o error recuperable en 5 segundos o menos y que la interfaz sigue interactiva. Guardar dispositivo, red y tiempos en `docs/evidencia/sprint-4-movil/rendimiento-accesibilidad.md`.
 
 **Punto de control**: imágenes fallidas no bloquean la ficha; texto ampliado y preferencia de reducir movimiento se respetan.
@@ -100,13 +100,13 @@
 
 ### Pruebas para la Historia 4
 
-- [ ] T023 [P] [US4] Añadir pruebas de clasificación en `mobile/test/data/stock_item_test.dart` para cero, cantidad positiva igual al umbral, por debajo y por encima; añadir prueba de widget de etiqueta/semántica en `mobile/test/shared/stock_badge_test.dart`.
-- [ ] T024 [US4] Verificar con respuesta real del servicio que `umbral_alerta` se mapea correctamente y registrar si se usa el fallback existente de 2 en `docs/evidencia/sprint-4-movil/stock-bajo.md`.
+- [X] T023 [P] [US4] Añadir pruebas de clasificación en `mobile/test/data/stock_item_test.dart` para cero, cantidad positiva igual al umbral, por debajo y por encima; añadir prueba de widget de etiqueta/semántica en `mobile/test/shared/stock_badge_test.dart`.
+- [X] T024 [US4] Verificar con respuesta real del servicio que `umbral_alerta` se mapea correctamente y registrar si se usa el fallback existente de 2 en `docs/evidencia/sprint-4-movil/stock-bajo.md`.
 
 ### Implementación para la Historia 4
 
-- [ ] T025 [US4] Corregir, si T024 encuentra discrepancia, el mapeo de `Prenda.alertThreshold` desde `umbral_alerta` y su fallback en `mobile/lib/data/dto/prenda_dto.dart` y `mobile/lib/data/models/prenda.dart`; la clasificación usa `StockItem.quantity` conforme a `data-model.md` y no establece una regla distinta de la informada por el sistema.
-- [ ] T026 [US4] Integrar o ajustar `StockBadge` en la ficha y matriz de existencias en `mobile/lib/features/ficha_prenda/ficha_view.dart`, `mobile/lib/features/ficha_prenda/matriz_existencias.dart` y `mobile/lib/shared/stock_badge.dart`, mostrando señal textual/semántica solo cuando corresponda.
+- [X] T025 [US4] Corregir, si T024 encuentra discrepancia, el mapeo de `Prenda.alertThreshold` desde `umbral_alerta` y su fallback en `mobile/lib/data/dto/prenda_dto.dart` y `mobile/lib/data/models/prenda.dart`; la clasificación usa `StockItem.quantity` conforme a `data-model.md` y no establece una regla distinta de la informada por el sistema.
+- [X] T026 [US4] Integrar o ajustar `StockBadge` en la ficha y matriz de existencias en `mobile/lib/features/ficha_prenda/ficha_view.dart`, `mobile/lib/features/ficha_prenda/matriz_existencias.dart` y `mobile/lib/shared/stock_badge.dart`, mostrando señal textual/semántica solo cuando corresponda.
 
 **Punto de control**: cantidad cero muestra “Agotado”; cantidad positiva igual o menor al umbral muestra señal de stock bajo; superior al umbral no la muestra.
 
@@ -120,14 +120,14 @@
 
 ### Pruebas para la Historia 5
 
-- [ ] T027 [P] [US5] Añadir pruebas de widget para los cuatro temas de ayuda y la versión instalada en `mobile/test/features/ayuda/ayuda_view_test.dart`.
+- [X] T027 [P] [US5] Añadir pruebas de widget para los cuatro temas de ayuda y la versión instalada en `mobile/test/features/ayuda/ayuda_view_test.dart`.
 - [ ] T028 [US5] Verificar en dispositivos Android acordados que el APK instalado muestra la versión, usa el sistema real, se conecta a la IP local y completa el arranque/login; registrar versión, build y hash sin datos sensibles en `docs/evidencia/sprint-4-movil/entrega-android.md`.
 - [ ] T029 [US5] Realizar cinco intentos independientes del recorrido principal, uno por cada persona de prueba no participante; verificar que al menos cuatro se completan sin ayuda. La dueña revisa el flujo y registra aceptación o hallazgos en `docs/evidencia/sprint-4-movil/aceptacion-duena.md`.
 
 ### Implementación para la Historia 5
 
-- [ ] T030 [US5] Crear la feature de ayuda con View y `AyudaViewModel` (`ChangeNotifier`) en `mobile/lib/features/ayuda/`, registrar el ViewModel mediante `get_it` en `mobile/lib/core/di/service_locator.dart`, y cubrir búsqueda, escaneo, descuento, solicitud de traspaso y versión. Obtener la versión de `String.fromEnvironment('APP_VERSION')`, con el mismo valor que `--build-name` y sin añadir dependencias.
-- [ ] T031 [US5] Añadir acceso a Ayuda desde la navegación existente en `mobile/lib/features/home/` y registrar/integrar la ruta mediante el mecanismo de navegación existente en `mobile/lib/`.
+- [X] T030 [US5] Crear la feature de ayuda con View y `AyudaViewModel` (`ChangeNotifier`) en `mobile/lib/features/ayuda/`, registrar el ViewModel mediante `get_it` en `mobile/lib/core/di/service_locator.dart`, y cubrir búsqueda, escaneo, descuento, solicitud de traspaso y versión. Obtener la versión de `String.fromEnvironment('APP_VERSION')`, con el mismo valor que `--build-name` y sin añadir dependencias.
+- [X] T031 [US5] Añadir acceso a Ayuda desde la navegación existente en `mobile/lib/features/home/` y registrar/integrar la ruta mediante el mecanismo de navegación existente en `mobile/lib/`.
 - [ ] T032 [US5] Confirmar que `mobile/android/app/src/debug/AndroidManifest.xml` mantiene `usesCleartextTraffic` y que el APK de depuración se conecta por HTTP a la IP local; no cambiar la firma ni crear keystore.
 - [ ] T033 [US5] Actualizar `mobile/README.md` con pasos de compilación de depuración usando `APP_VERSION` igual a `--build-name`, `USE_MOCK=false` y las URL `http://<IP>`; documentar iPhone como pendiente de Mac y la entrega directa del APK.
 - [ ] T034 [US5] Compilar el APK de depuración, verificar versión, hash, instalación y arranque; entregarlo de forma directa. Registrar en `docs/evidencia/sprint-4-movil/entrega-android.md` versión, hash, instrucciones y la IP/puertos usados (dato no secreto), nunca contraseñas ni tokens.
@@ -144,9 +144,9 @@
 - [ ] T036 Verificar que una modificación confirmada del mismo inventario se ve desde otra sesión con permiso sobre la sucursal afectada, y que dos ventas concurrentes de la última pieza sobre ese mismo inventario no dejan existencia negativa. Registrar el resultado del sistema y ambos clientes en `docs/evidencia/sprint-4-movil/concurrencia-inventario.md`; si no puede probarse, dejarlo bloqueado, sin simular aprobación.
 - [ ] T037 [P] Completar la matriz de criterios SC-001–SC-009, incluidos los tiempos de 20 operaciones y los cinco intentos de usabilidad, los dispositivos cubiertos, límites conocidos y pendiente iPhone en `docs/evidencia/sprint-4-movil/cierre.md`.
 - [ ] T038 Ejecutar de principio a fin `specs/004-cierre-entrega-movil/quickstart.md`, actualizar la documentación que diverja y confirmar que no se incorporaron secretos, cuentas personales ni URL con credenciales al repositorio.
-- [ ] T039 [P] Añadir pruebas para estados de carga, contenido vacío, contenido disponible y error en las pantallas que consultan información; verificar ViewModels/widgets afectados en `mobile/test/features/` y registrar cualquier excepción de flujo en `docs/evidencia/sprint-4-movil/estados-pantalla.md`.
+- [X] T039 [P] Añadir pruebas para estados de carga, contenido vacío, contenido disponible y error en las pantallas que consultan información; verificar ViewModels/widgets afectados en `mobile/test/features/` y registrar cualquier excepción de flujo en `docs/evidencia/sprint-4-movil/estados-pantalla.md`.
 - [ ] T040 [P] Si Firebase y el envío push están disponibles, verificar recepción y apertura de una notificación push en Android; si no, documentar el bloqueo y comprobar que avisos internos siguen funcionando. Registrar el resultado en `docs/evidencia/sprint-4-movil/push.md` sin tokens ni datos sensibles.
-- [ ] T041 [P] Añadir prueba unitaria de `AyudaViewModel` sin interfaz en `mobile/test/features/ayuda/ayuda_view_model_test.dart`; comprobar contenido de ayuda y versión configurada.
+- [X] T041 [P] Añadir prueba unitaria de `AyudaViewModel` sin interfaz en `mobile/test/features/ayuda/ayuda_view_model_test.dart`; comprobar contenido de ayuda y versión configurada.
 
 ---
 

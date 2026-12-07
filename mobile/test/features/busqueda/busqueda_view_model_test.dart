@@ -176,6 +176,25 @@ void main() {
       expect(vm.hasMore, isFalse);
     });
 
+    test('con 500 resultados se recorren por bloques sin perder ninguno', () async {
+      prendas.fixed = _manyPrendas(500);
+      await vm.search();
+      expect(vm.visibleResults, hasLength(20), reason: 'no se pinta todo de golpe');
+
+      var blocks = 1;
+      while (vm.hasMore) {
+        vm.loadMore();
+        blocks++;
+      }
+      expect(blocks, 25);
+      expect(vm.visibleResults, hasLength(500));
+      expect(vm.visibleResults.map((p) => p.id).toSet(), hasLength(500),
+          reason: 'sin repetidos');
+
+      vm.loadMore();
+      expect(vm.visibleResults, hasLength(500), reason: 'al final ya no hay más');
+    });
+
     test('una búsqueda nueva vuelve al primer bloque', () async {
       prendas.fixed = _manyPrendas(45);
       await vm.search();

@@ -274,7 +274,7 @@ class _EscanerViewState extends State<EscanerView> {
       label: const Text('Escribir el código a mano'),
       style: TextButton.styleFrom(
         minimumSize: const Size.fromHeight(48),
-        foregroundColor: AppColors.pink,
+        foregroundColor: AppColors.pinkText,
       ),
     );
   }
