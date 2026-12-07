@@ -3,8 +3,9 @@
 App móvil de **Moda de Lizz** para que empleados y gerentes consulten el inventario de las
 5 sucursales, descuenten piezas y soliciten traspasos. Está hecha con Flutter y Dart.
 
-**Estado actual (Sprint 1):** base del proyecto e inicio de sesión. Las secciones de búsqueda,
-escáner y traspasos aparecen como "próximamente".
+**Estado actual (Sprint 4, cierre y entrega):** inicio de sesión, búsqueda y ficha de prendas,
+escáner de códigos, descuento por venta, solicitud de traspasos, avisos dentro de la app y ayuda.
+Las notificaciones push del teléfono quedan fuera de esta entrega: los avisos se ven dentro de la app.
 
 ## Requisitos
 
@@ -20,7 +21,7 @@ flutter pub get
 flutter run --dart-define=USE_MOCK=true
 ```
 
-Contra Keycloak y la API real (contrato en `docs/openapi.yaml`):
+Contra Keycloak y la API reales (contrato en `docs/openapi.yaml`). Para el emulador:
 
 ```text
 flutter run --dart-define=USE_MOCK=false ^
@@ -58,14 +59,38 @@ flutter test
 
 Los ViewModels se prueban sin interfaz y con repositorios simulados.
 
-## Generar el APK de prueba
+## Generar el APK
+
+La entrega es **local**: el sistema corre con Docker Compose en una computadora de la tienda y la
+app se conecta por HTTP a la IP de esa computadora. Por eso el APK de entrega es de **depuración**
+(el único que acepta HTTP) y no se firma ni se crea ninguna llave.
+
+APK de entrega contra el sistema real (usa la IP y los puertos que confirme infraestructura):
 
 ```text
-flutter build apk --release --dart-define=USE_MOCK=true
+flutter build apk --debug ^
+  --build-name=1.0.0 --build-number=1 ^
+  --dart-define=APP_VERSION=1.0.0 ^
+  --dart-define=USE_MOCK=false ^
+  --dart-define=API_BASE_URL=http://<IP>:<puerto>/api/v1 ^
+  --dart-define=KEYCLOAK_BASE_URL=http://<IP>:<puerto>
 ```
 
-El archivo queda en `build/app/outputs/flutter-apk/app-release.apk`. La firma de producción
-queda fuera del Sprint 1: el APK sirve para instalar y probar.
+- `APP_VERSION` debe ser igual a `--build-name`: es la versión que se ve en la pantalla de ayuda.
+- Con `USE_MOCK=false`, si falta la dirección de la API o de Keycloak la app lo avisa al abrir, en
+  lugar de fallar en silencio.
+- Con datos de ejemplo (para demostrar sin el sistema): `--dart-define=USE_MOCK=true`.
+- El archivo queda en `build/app/outputs/flutter-apk/app-debug.apk`.
+
+**Instalación:** se entrega el archivo de forma directa (cable USB o transferencia) y se habilita la
+instalación de orígenes desconocidos en el teléfono. Con adb:
+`adb install -r app-debug.apk`.
+
+**iPhone:** queda pendiente hasta contar con una Mac para compilar y probar. La app es de código
+único y no se ha compilado para iOS.
+
+**Para publicar en internet** haría falta HTTPS y un APK de producción firmado; está fuera del
+alcance de esta entrega.
 
 ## Arquitectura
 
@@ -77,7 +102,7 @@ lib/
 ├── main.dart, app.dart
 ├── core/        # config, di, network, security, theme
 ├── data/        # models, dto, repositories, services
-├── features/    # auth, home (y las secciones de los siguientes sprints)
+├── features/    # auth, home, busqueda, ficha_prenda, escaner, venta, traspasos, notificaciones, ayuda
 └── shared/      # widgets reutilizables
 ```
 
@@ -94,5 +119,6 @@ tocar pantallas ni ViewModels.
 
 ## Documentación
 
-La especificación, el plan y las tareas del sprint están en `specs/001-base-app-movil-login/`.
+La especificación, el plan y las tareas de cada sprint están en `specs/` (una carpeta por sprint).
+La propuesta de diseño y su verificación están en `docs/diseno-app-movil.md`.
 Las reglas del proyecto están en `docs/reglas.md`.
