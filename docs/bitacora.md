@@ -101,8 +101,8 @@ Registro del avance por sprint: qué se hizo, quién lo hizo, en qué Pull Reque
 | 2 dic | **Web:** menú lateral por secciones con contador de traspasos | RocioCastillo25 | #57 |
 | 3 dic | **Web:** campana de avisos de traspasos | RocioCastillo25 | #59 |
 | 3 dic | Restos de un conflicto del PR #59 que impedían compilar | kar5788-S | #65 |
-| 4 dic | App: traspasos y avisos en el teléfono | MonicaItzel25 | #66 (en revisión) |
-| 4 dic | API: registro de teléfonos y avisos push de traspasos | kar5788-S | #67 (en revisión) |
+| 4 dic | App: traspasos y avisos en el teléfono | MonicaItzel25 | #66 (fusionado el 6 dic) |
+| 4 dic | API: registro de teléfonos y avisos push de traspasos | kar5788-S | #67 (fusionado el 4 dic) |
 
 **Problemas y cómo se resolvieron:**
 
@@ -111,7 +111,7 @@ Registro del avance por sprint: qué se hizo, quién lo hizo, en qué Pull Reque
 - Al fusionar #59 quedaron marcas de conflicto en el código y la web dejó de compilar; se corrigió en #65. Acuerdo: correr `npm run build` antes de aprobar un PR que resolvió conflictos.
 - El contador de traspasos del menú no bajaba al actuar desde el detalle; se corrigió en #57.
 
-**Pendiente del sprint:** revisar y fusionar #66 y #67. El flujo de traspasos con la API real ya se probó el 4 de diciembre (P-04).
+**Cierre del sprint:** #67 se fusionó el 4 de diciembre y #66 el 6 de diciembre. El flujo de traspasos con la API real se probó el 4 de diciembre (P-04). Etiqueta `v0.3.0` el 6 de diciembre.
 
 ## Sprint 4 · Reportes, auditoría y entrega (7 al 10 de diciembre)
 
@@ -130,17 +130,22 @@ Las funciones de la web de este sprint se adelantaron y ya están en `develop`.
 | 4 dic | Pruebas de aceptación, esta bitácora, documento técnico y manual de uso actualizados para la `v1.0.0` | RocioCastillo25 | #68 |
 | 4 dic | Pruebas con el sistema completo: venta simultánea, traspaso con avisos, reportes, alta con foto y CSV, y gerente creado en la web | RocioCastillo25 | #68 |
 | 4 dic | **Web:** barra de la carga inicial más compacta | RocioCastillo25 | #68 |
-| 4 dic | **API:** historial limitado a la sucursal del gerente y alerta de stock bajo corregida (en revisión) | kar5788-S | #70 |
-| 4 dic | **API:** `POST /inventario/entradas` para sumar sin perder ventas simultáneas (en revisión) | kar5788-S | #71 |
+| 4 dic | **API:** historial limitado a la sucursal del gerente y alerta de stock bajo corregida | kar5788-S | #70 |
+| 4 dic | **API:** `POST /inventario/entradas` para sumar sin perder ventas simultáneas | kar5788-S | #71 |
 | 4 dic | Decisión del equipo: la entrega es **local** (Docker Compose en la computadora de la tienda); se quitan dominio y Cloudflare Tunnel de los pendientes | Equipo | #68 |
 | 6 dic | Decisión del equipo: la entrega móvil usa **solo avisos dentro de la app**; el push con Firebase queda pendiente (el servidor ya está listo) y se activa si el profe lo pide | Equipo | — |
+| 6 dic | **App:** plan de cierre del Sprint 4 | MonicaItzel25 | #72 |
+| 6 dic | **App:** validación de la configuración de entrega, señal de «Stock bajo», pantalla de Ayuda y aviso cuando no se sabe si una venta o traspaso se registró | MonicaItzel25 | #73 |
+| 6 dic | Etiquetas y releases `v0.2.0` (cierre del Sprint 2, #49) y `v0.3.0` (cierre del Sprint 3, #66) | RocioCastillo25 | — |
 
 **Pruebas al 4 de diciembre:** web 112 de 112 y compila; API 120 de 120 con base de datos; app 253 de 253. Sistema completo: P-01 a P-06 y P-08 cumplen; P-00 y P-07 parciales. Detalle en `docs/pruebas-aceptacion.md`.
+
+**Pruebas al 6 de diciembre:** web 120 de 120; app 450 en verde según el PR #73.
 
 **Por hacer:**
 
 - Prueba en Chrome, Edge y Firefox con cada rol (`docs/pruebas-aceptacion.md`, sección 6); P-00 desde cero y P-07 en un teléfono.
-- Revisar y fusionar #66, #67, #70 y #71.
+- Traspasos y avisos de la app con la API real (MOV-05).
 - App en la tienda: la versión *release* de Android no permite HTTP; instalar la de depuración o habilitar HTTP hacia la IP local.
 - Presentación final y demostración con firma de la dueña.
 - Versión `v1.0.0`: PR `develop` → `main`, CHANGELOG, etiqueta y APK; cerrar el issue #20.

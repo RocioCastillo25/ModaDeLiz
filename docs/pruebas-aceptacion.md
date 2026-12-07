@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Versión del sistema | `v1.0.0` (candidata, `develop` al 4 de diciembre de 2026) |
+| Versión del sistema | `v1.0.0` (candidata, `develop` al 6 de diciembre de 2026, `a3f7e21`) |
 | Fecha de ejecución | 4 de diciembre de 2026 (la primera corrida fue el 27 de noviembre, con `v0.1.0`). Pruebas de integración con Docker: 3 de diciembre, sobre `develop` `24ad637` (PR #69), y 4 de diciembre (P-02, P-04, P-05, P-07, P-08) |
 | Responsable | Integrante 4 (RocioCastillo25) · proceso y documentación |
 | Evidencia | `docs/evidencia/entrega/` (salidas de pruebas) · `entrega/integracion-3-dic/` y `entrega/sistema-completo-4-dic/` (sistema completo) · `sprint-1/` y `sprint-2/` (app) · `sprint-3/web/` y `sprint-4/web/` (web) |
@@ -26,14 +26,14 @@ Las pruebas de la web usan el **repositorio simulado** (`mockRepository.js`), qu
 
 | Componente | Comando | Pruebas | Resultado | Evidencia |
 |---|---|---|---|---|
-| Página web | `cd web && npm test` | 112 (23 grupos) | **112 pasan**, 0 fallan | `evidencia/entrega/pruebas-web.txt`, `evidencia/entrega/integracion-3-dic/pruebas-web.txt` |
+| Página web | `cd web && npm test` | 120 (24 grupos) | **120 pasan**, 0 fallan (6 dic) | `evidencia/entrega/pruebas-web-6-dic.txt` |
 | Página web (compilación) | `cd web && npm run build` | — | Compila sin errores | `evidencia/entrega/build-web.txt` |
 | API | `cd api && npm test` con PostgreSQL | 120 | **120 pasan**, 0 fallan, 0 omitidas | `evidencia/entrega/integracion-3-dic/pruebas-api.txt` |
-| App móvil | `cd mobile && flutter test` | 253 | **253 pasan** | `evidencia/entrega/integracion-3-dic/pruebas-app.txt` |
+| App móvil | `cd mobile && flutter test` | 253 (3 dic) · 450 (6 dic, según el PR #73) | **253 pasan** el 3 dic; el 6 dic el PR #73 reporta 450 en verde y `flutter analyze` sin problemas | `evidencia/entrega/integracion-3-dic/pruebas-app.txt` · PR #73 |
 
-> Las pruebas de servicios de la API (traspasos, notificaciones, reportes, fotos, historial) necesitan PostgreSQL y se omiten solas sin base de datos. El 3 de diciembre se corrieron dentro de la imagen de la API con una base temporal creada con `infra/postgres/init`: pasaron las 120, ninguna omitida (P-03). Estas cifras no incluyen los PR #66 y #67.
+> Las pruebas de servicios de la API (traspasos, notificaciones, reportes, fotos, historial) necesitan PostgreSQL y se omiten solas sin base de datos. El 3 de diciembre se corrieron dentro de la imagen de la API con una base temporal creada con `infra/postgres/init`: pasaron las 120, ninguna omitida (P-03). Las cifras de la API son del 3 de diciembre; no incluyen los PR #67, #70 y #71, que agregan sus propias pruebas.
 >
-> Avance desde el 27 de noviembre: la web pasó de 19 a 112 pruebas y la app de 191 a 253.
+> Avance desde el 27 de noviembre: la web pasó de 19 a 120 pruebas y la app de 191 a 450.
 
 ---
 
@@ -58,7 +58,7 @@ Las pruebas de la web usan el **repositorio simulado** (`mockRepository.js`), qu
 | MOV-02 | Ficha de prenda con existencias | Muestra la existencia en las 5 sucursales, destaca la propia y marca agotado o bajo con ícono y texto | Automática (Flutter) + manual | ✅ Aceptada | `sprint-2/06`, `07-*.png`, PR #46 |
 | MOV-03 | Escaneo de código de barras | Al escanear una etiqueta abre la ficha; un código desconocido muestra un aviso; sin permiso de cámara se ofrece la búsqueda manual | Automática (Flutter) + manual con cámara real | ✅ Aceptada | `sprint-2/16` a `25-escaner-*`, PR #49 |
 | MOV-04 | Descuento de stock por venta | El empleado descuenta piezas solo de su sucursal; la existencia nunca queda negativa; un doble toque no descuenta dos veces | Automática (Flutter) + manual + sistema completo | ✅ Aceptada | `sprint-2/09` a `15-*.png`, PR #49; venta simultánea con la base real (P-02) · `evidencia/entrega/sistema-completo-4-dic/resultados.txt` |
-| MOV-05 | Solicitud de traspasos desde la app | El empleado pide piezas a otra sucursal y ve el estado de su solicitud | Código en PR #66 | 🔵 En revisión | PR #66 (traspasos y avisos en la app) y PR #67 (avisos push en la API) |
+| MOV-05 | Solicitud de traspasos desde la app | El empleado pide piezas a otra sucursal y ve el estado de su solicitud | Automática (Flutter) + manual con datos de ejemplo | 🟡 Parcial | PR #66 (fusionado el 6 dic): solicitud, «Mis solicitudes», detalle y avisos dentro de la app probados en un teléfono con datos de ejemplo · `evidencia/sprint-3/`. Falta probarlo con la API real. La entrega usa solo avisos dentro de la app; el push queda aplazado |
 
 ## 3. Página web
 
@@ -86,12 +86,12 @@ Las pruebas de la web usan el **repositorio simulado** (`mockRepository.js`), qu
 | ID | Requerimiento | Criterio de aceptación | Tipo de prueba | Resultado | Evidencia |
 |---|---|---|---|---|---|
 | RF-06 | Solicitud de traspasos | No se piden más piezas de las que tiene el origen; los estados siguen `SOLICITADO → APROBADO/RECHAZADO → EN_CAMINO → RECIBIDO`; al recibir se mueve el stock | Automática con BD ✔ (P-03) + sistema completo | ✅ Aceptada | `evidencia/entrega/integracion-3-dic/pruebas-api.txt`; flujo completo con stock movido y permisos por paso (P-04) · `evidencia/entrega/sistema-completo-4-dic/resultados.txt` |
-| RF-07 | Notificaciones | Quien solicitó recibe aviso en cada cambio de estado; cada usuario solo ve y marca los suyos | Automática con BD ✔ (P-03) + sistema completo | ✅ Aceptada | P-04: quien solicitó recibe *aprobado* y *en camino*; el origen ve la solicitud en la campana; el empleado no ve avisos ajenos · `evidencia/entrega/sistema-completo-4-dic/resultados.txt`. El push al teléfono llega con el PR #67 |
+| RF-07 | Notificaciones | Quien solicitó recibe aviso en cada cambio de estado; cada usuario solo ve y marca los suyos | Automática con BD ✔ (P-03) + sistema completo | ✅ Aceptada | P-04: quien solicitó recibe *aprobado* y *en camino*; el origen ve la solicitud en la campana; el empleado no ve avisos ajenos · `evidencia/entrega/sistema-completo-4-dic/resultados.txt`. El servidor ya puede enviar push (#67), pero la entrega usa solo avisos dentro de la app |
 | RF-13 | Stock bajo | El reporte lista las prendas en o por debajo del umbral | Automática: dominio y servicio con BD ✔ + sistema completo | ✅ Aceptada | `evidencia/entrega/integracion-3-dic/pruebas-api.txt`; en el sistema completo la administradora obtiene 6 renglones y el gerente 3 (solo su sucursal) · `carga-y-sistema.txt` |
 | RF-14 | Más vendidos | Solo la administradora consulta las prendas más vendidas por sucursal y periodo | Automática con BD ✔ + sistema completo | ✅ Aceptada | La administradora recibe 200; gerente y empleado, 403 · `evidencia/entrega/integracion-3-dic/carga-y-sistema.txt` |
 | RF-15 | Reporte de existencias | Se descarga en PDF y Excel; el gerente solo obtiene su sucursal | Automática con BD ✔ + sistema completo | ✅ Aceptada | PDF y Excel válidos para administradora y gerente; el gerente recibe solo su sucursal · `evidencia/entrega/integracion-3-dic/carga-y-sistema.txt`. Los archivos se abrieron en P-05 |
 | — | Foto de prenda | Solo JPG, PNG o WebP de hasta 5 MB, reconocidos por su contenido; no se puede salir de la carpeta de fotos | Automática (dominio y middleware) | ✅ Aceptada | `pruebas-api.txt` (`fotos.dominio`, `subirFoto.middleware`) |
-| — | Historial por sucursal | Un gerente solo consulta el historial de existencias de su sucursal | Revisión de código | ⏳ Pendiente | `GET /inventario/{id}/historial` no revisa la sucursal (Integrante 1) |
+| — | Historial por sucursal | Un gerente solo consulta el historial de existencias de su sucursal | Automática con BD | ✅ Aceptada | PR #70: el gerente recibe 403 en el historial de otra sucursal · `api/test/inventario.historial.test.js` |
 
 ## 5. Requerimientos no funcionales y reglas de negocio
 
@@ -102,7 +102,7 @@ Las pruebas de la web usan el **repositorio simulado** (`mockRepository.js`), qu
 | — | Despliegue con Docker | `docker compose up -d --build` levanta PostgreSQL, Keycloak, API y web; `/health` responde `ok` | Manual | 🟡 Parcial | `/health` responde 200 tras reconstruir API y web (P-00); falta levantar desde cero, sin volúmenes previos |
 | RNF-03 | Carga concurrente | 30 usuarios consultan al mismo tiempo sin errores | Automática (`carga.js`, 2 corridas de 600 consultas) | ✅ Aceptada | 0 errores; p95 de 952 ms y 589 ms · `evidencia/entrega/integracion-3-dic/README.md` |
 | — | Secretos fuera del repositorio | Solo se versiona `.env.example`; `.env` está en `.gitignore` | Revisión | ✅ Aceptada | `.gitignore` |
-| — | Proceso GitFlow | Todo cambio entra a `develop` por Pull Request revisado por otra persona; las versiones se publican en `main` con etiqueta | Revisión del historial | ✅ Aceptada | PR #1 a #65; etiqueta `v0.1.0` |
+| — | Proceso GitFlow | Todo cambio entra a `develop` por Pull Request revisado por otra persona; las versiones se publican en `main` con etiqueta | Revisión del historial | ✅ Aceptada | PR #1 a #73; etiqueta y release `v0.1.0` en `main`; `v0.2.0` y `v0.3.0` marcan el cierre de los sprints 2 y 3 en `develop` (6 dic) |
 
 ## 6. Prueba en navegadores
 
@@ -144,10 +144,11 @@ Se ejecutan con Docker, idealmente antes o durante la demostración con la dueñ
 
 | Hallazgo | Responsable | Dónde |
 |---|---|---|
-| La alerta de la barra superior dice «5 con stock bajo, 1 agotada(s)» mientras el inicio dice 4 y 1: cuenta las agotadas dentro de stock bajo | kar5788-S | PR #56 (alerta de stock bajo) |
-| `GET /inventario/{id}/historial` no revisa la sucursal del gerente | kar5788-S | API |
-| Traspasos y avisos en la app móvil, y avisos push | MonicaItzel25, kar5788-S | PR #66, #67 |
+| Traspasos y avisos de la app con la API real (MOV-05) | MonicaItzel25 | PR #66 |
+| Prueba en Chrome, Edge y Firefox (sección 6) | Equipo | Sección 6 |
 | Pruebas con el sistema completo (sección 7): falta P-00 desde cero (sin volúmenes) y ver en un teléfono lo de P-07. HTTPS no aplica: la entrega es local | Equipo | PR #69, `sistema-completo-4-dic/` |
+
+Resueltos el 4 y 6 de diciembre: la alerta de stock bajo ya no cuenta las agotadas y el historial se limita a la sucursal del gerente (#70); traspasos y avisos de la app fusionados (#66) y push de la API listo (#67), aplazado en la entrega.
 
 ## Aceptación de la dueña (Product Owner)
 
