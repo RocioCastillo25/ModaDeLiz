@@ -513,4 +513,15 @@ Se tomaron como referencia dos imágenes de la carpeta `ejemplos/` (una app de r
 
 **No se adoptó:** la barra inferior con botón central (repetiría los accesos de la pantalla principal) ni la selección de tallas y colores con chips (la ficha muestra la existencia por sucursal, no es un selector).
 
-**Verificación:** 457 pruebas pasan y el análisis no reporta problemas. Se revisaron la pantalla principal, la búsqueda, la ficha y el inicio de sesión en el Realme RMX3890. El contador de la hoja de venta solo está cubierto por pruebas; falta verlo en el teléfono.
+**Verificación:** 457 pruebas pasan y el análisis no reporta problemas. Se revisaron la pantalla principal, la búsqueda, la ficha y el inicio de sesión en el Realme RMX3890. También se comprobó en el teléfono el contador de la hoja de venta: con dos toques en "+" la cantidad pasa a 2 y se habilita "Continuar".
+
+## 12. Barra inferior, registro y contraseñas (wireframes 1.jpg y 2.jpg)
+
+- **Barra inferior de vidrio** (estilo 02 de `2.jpg`): se probó y se retiró; sus accesos pasaron al menú lateral. Contenía: Buscar, Escanear, Solicitudes y Ayuda (y Sucursal para el gerente). Cada botón mide al menos 56 px de alto, lleva ícono y etiqueta corta, y la letra ampliada se limita a 130 % solo dentro de la barra. El nombre completo de cada acceso queda como ayuda emergente y para lectores de pantalla.
+- **Inicio de sesión** (`1.jpg`): enlaces «¿Olvidaste tu contraseña?» y «Solicitar una cuenta».
+- **Solicitar una cuenta** no crea la cuenta: envía una solicitud que la administradora aprueba en la web (regla XIII.5).
+- **Olvidé mi contraseña** avisa a la administradora; la respuesta es la misma exista o no el usuario.
+- **Cambiar contraseña**: con indicadores de requisitos (8 caracteres, una mayúscula, un número) que usan ícono además del color. Si la cuenta tiene contraseña temporal, es obligatorio y solo se puede cerrar sesión. Al terminar se cierra la sesión.
+- Funciona con repositorio simulado (`demo.temporal` para probar). El contrato propuesto para la API está en `docs/propuesta-contrasenas.md`.
+- **Menú lateral** (ícono ☰ en la pantalla principal): contiene las secciones, «Cambiar contraseña» y «Cerrar sesión». Sustituye al botón de cerrar sesión que estaba en el cuerpo de la pantalla.
+- **Pantalla principal sin barra inferior:** tras el buscador muestra «Mis últimas solicitudes» (3 más recientes con su estado) y «Avisos recientes» (3 sin leer), cada una con «Ver todas/todos». Las filas miden al menos 56 px y cada tarjeta maneja cargando, vacío y error con reintento.
