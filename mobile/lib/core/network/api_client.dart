@@ -25,11 +25,30 @@ class ApiClient {
 
   final Dio _dio;
 
+  /// Dirección base de la API con la que se hacen las peticiones.
+  String get baseUrl => _dio.options.baseUrl;
+
   /// Envía un POST con JSON y devuelve el cuerpo. Lanza [ApiException] si falla.
   Future<Map<String, dynamic>> post(String path, {Object? data}) async {
     final body = await _send(
       () => _dio.post<Map<String, dynamic>>(path, data: data),
     );
+    return body ?? <String, dynamic>{};
+  }
+
+  /// Envía un PATCH con JSON opcional y devuelve el cuerpo. Lanza
+  /// [ApiException] si falla.
+  Future<Map<String, dynamic>> patch(String path, {Object? data}) async {
+    final body = await _send(
+      () => _dio.patch<Map<String, dynamic>>(path, data: data),
+    );
+    return body ?? <String, dynamic>{};
+  }
+
+  /// Envía un DELETE y devuelve el cuerpo (vacío si no hay). Lanza
+  /// [ApiException] si falla.
+  Future<Map<String, dynamic>> delete(String path) async {
+    final body = await _send(() => _dio.delete<Map<String, dynamic>>(path));
     return body ?? <String, dynamic>{};
   }
 

@@ -9,6 +9,7 @@ const prendas = require('../services/prendasService');
 const inventario = require('../services/inventarioService');
 const traspasos = require('../services/traspasosService');
 const notificaciones = require('../services/notificacionesService');
+const dispositivos = require('../services/dispositivosService');
 const reportes = require('../services/reportesService');
 const fotos = require('../services/fotosService');
 const { subirFoto } = require('../middlewares/subirFoto');
@@ -106,7 +107,7 @@ router.get('/inventario', wrap(async (req, res) => {
   res.json(await inventario.list(q));
 }));
 router.get('/inventario/:id/historial', requireRole('administrador', 'gerente'), wrap(async (req, res) =>
-  res.json(await inventario.historial(id.parse(req.params.id)))));
+  res.json(await inventario.historial(req.user, id.parse(req.params.id)))));
 
 const existencia = z.object({
   idPrenda: id, idSucursal: id,
@@ -115,6 +116,10 @@ const existencia = z.object({
 });
 router.put('/inventario', requireRole('administrador', 'gerente'), wrap(async (req, res) =>
   res.json(await inventario.fijarExistencia(req.user, existencia.parse(req.body)))));
+
+const entrada = existencia.extend({ cantidad: z.number().int().positive().max(100000) });
+router.post('/inventario/entradas', requireRole('administrador', 'gerente'), wrap(async (req, res) =>
+  res.status(201).json(await inventario.sumarExistencia(req.user, entrada.parse(req.body)))));
 
 // ---------- Ventas (descuento de stock) ----------
 router.post('/ventas', requireRole('administrador', 'gerente', 'empleado'), wrap(async (req, res) => {
@@ -160,6 +165,18 @@ router.post('/notificaciones/marcar-leidas', wrap(async (req, res) =>
   res.json(await notificaciones.marcarTodasLeidas(req.user))));
 router.patch('/notificaciones/:id/leida', wrap(async (req, res) =>
   res.json(await notificaciones.marcarLeida(req.user, id.parse(req.params.id)))));
+
+// ---------- Dispositivos (telefonos que reciben las notificaciones push) ----------
+const tokenDispositivo = z.string().min(1).max(512);
+router.post('/dispositivos', wrap(async (req, res) => {
+  const datos = z.object({ token: tokenDispositivo, plataforma: z.enum(['android']) }).parse(req.body);
+  await dispositivos.registrar(req.user, datos);
+  res.status(204).end();
+}));
+router.delete('/dispositivos/:token', wrap(async (req, res) => {
+  await dispositivos.darDeBaja(req.user, tokenDispositivo.parse(req.params.token));
+  res.status(204).end();
+}));
 
 // ---------- Reportes (JSON, PDF o Excel segun ?formato=) ----------
 const formato = z.enum(FORMATOS).default('json');

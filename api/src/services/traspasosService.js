@@ -5,12 +5,24 @@ const notificaciones = require('../repositories/notificacionesRepository');
 const prendasRepo = require('../repositories/prendasRepository');
 const sucursalesRepo = require('../repositories/sucursalesRepository');
 const inventarioRepo = require('../repositories/inventarioRepository');
+const push = require('./pushService');
 const {
   detalleDuplicado, puedeVer, transicionValida, puedeCambiarEstado, mensajeAviso, TIPO_AVISO,
 } = require('../domain/traspasos');
 const { AppError, notFound, forbidden, conflict } = require('../errors');
 
 const invalido = (msg) => new AppError(400, 'DATOS_INVALIDOS', msg);
+
+/**
+ * Corre `fn(db, avisos)` en una transaccion y, solo si se confirmo, manda al telefono los avisos
+ * que dejo en la lista. No se espera la respuesta: el push no debe frenar ni tumbar el traspaso.
+ */
+async function conAvisos(fn) {
+  const avisos = [];
+  const resultado = await withTransaction((db) => fn(db, avisos));
+  push.enviarAvisos(avisos);
+  return resultado;
+}
 
 /**
  * Al recibir: por cada renglon resta del origen y suma al destino, con auditoria `traspaso`.
@@ -77,7 +89,7 @@ module.exports = {
     const sucursalDestino = await sucursalesRepo.findById(destino);
     if (!sucursalDestino) throw notFound('Sucursal de destino');
 
-    return withTransaction(async (db) => {
+    return conAvisos(async (db, avisos) => {
       // Se valida la disponibilidad en el origen y se guarda talla/color tal como estan en el inventario
       const items = [];
       for (const it of detalle) {
@@ -103,7 +115,7 @@ module.exports = {
       const mensaje = `Nueva solicitud de traspaso #${id} de ${sucursalDestino.nombre}: ${piezas} pieza(s)`;
       for (const g of await notificaciones.gerentesActivos(idSucursalOrigen, db)) {
         if (g.id !== user.id) {
-          await notificaciones.crear({ idUsuario: g.id, idTraspaso: id, tipo: 'TRASPASO_SOLICITADO', mensaje }, db);
+          avisos.push(await notificaciones.crear({ idUsuario: g.id, idTraspaso: id, tipo: 'TRASPASO_SOLICITADO', mensaje }, db));
         }
       }
 
@@ -128,7 +140,7 @@ module.exports = {
    * Al pasar a RECIBIDO mueve el stock en la misma transaccion. Avisa al solicitante.
    */
   async cambiarEstado(user, idTraspaso, nuevoEstado) {
-    return withTransaction(async (db) => {
+    return conAvisos(async (db, avisos) => {
       const traspaso = await repo.bloquear(idTraspaso, db);
       if (!traspaso) throw notFound('Traspaso');
       if (!puedeVer(user, traspaso)) throw forbidden('No puedes ver este traspaso');
@@ -146,12 +158,12 @@ module.exports = {
 
       // Aviso al solicitante (si el mismo hizo el cambio, ya lo sabe)
       if (traspaso.usuario_solicita !== user.id) {
-        await notificaciones.crear({
+        avisos.push(await notificaciones.crear({
           idUsuario: traspaso.usuario_solicita,
           idTraspaso,
           tipo: TIPO_AVISO[nuevoEstado],
           mensaje: mensajeAviso(idTraspaso, nuevoEstado),
-        }, db);
+        }, db));
       }
 
       return repo.findById(idTraspaso, db);

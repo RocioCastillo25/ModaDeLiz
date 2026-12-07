@@ -229,11 +229,13 @@ class _DemoHint extends StatelessWidget {
             children: [
               Icon(Icons.science_outlined, color: AppColors.amber, size: 20),
               SizedBox(width: 8),
-              Text(
-                'MODO DE PRUEBA',
-                style: TextStyle(
-                  color: AppColors.amber,
-                  fontWeight: FontWeight.w700,
+              Expanded(
+                child: Text(
+                  'MODO DE PRUEBA',
+                  style: TextStyle(
+                    color: AppColors.amber,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
               ),
             ],

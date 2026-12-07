@@ -115,7 +115,7 @@ class _FiltrosSheetState extends State<FiltrosSheet> {
               onPressed: widget.onClear,
               style: TextButton.styleFrom(
                 minimumSize: const Size.fromHeight(48),
-                foregroundColor: AppColors.pink,
+                foregroundColor: AppColors.pinkText,
               ),
               child: const Text('Limpiar filtros'),
             ),

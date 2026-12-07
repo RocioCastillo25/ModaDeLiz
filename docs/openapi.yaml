@@ -23,6 +23,7 @@ tags:
   - name: Ventas
   - name: Traspasos
   - name: Reportes
+  - name: Dispositivos
 
 paths:
   /me:
@@ -112,8 +113,8 @@ paths:
         - { name: q, in: query, description: Texto en descripción o marca, schema: { type: string } }
         - { name: codigo, in: query, schema: { type: string } }
         - { name: categoria, in: query, schema: { type: string } }
-        - { name: talla, in: query, schema: { type: string } }
-        - { name: color, in: query, schema: { type: string } }
+        - { name: talla, in: query, description: 'Talla completa, sin distinguir mayúsculas (m encuentra M)', schema: { type: string } }
+        - { name: color, in: query, description: 'Color completo, sin distinguir mayúsculas; los acentos sí cuentan', schema: { type: string } }
         - { name: sucursalId, in: query, schema: { type: integer } }
       responses:
         '200': { description: Resultados, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/PrendaResumen' } } } } }
@@ -200,9 +201,40 @@ paths:
     get:
       tags: [Inventario]
       summary: Historial de auditoría de un registro de inventario
+      description: Administrador y gerente. El gerente solo consulta las existencias de su sucursal.
       x-estado: implementado
       responses:
         '200': { description: Movimientos }
+        '403': { description: La existencia es de otra sucursal o el rol no tiene permiso }
+        '404': { description: El registro de inventario no existe }
+
+  /inventario/entradas:
+    post:
+      tags: [Inventario]
+      summary: Suma piezas a la existencia (entrada de mercancía)
+      description: >-
+        Suma en una sola transacción con la fila bloqueada, para no perder ventas ni traspasos simultáneos.
+        Crea el registro si no existe (auditoría `alta`) o lo aumenta (`ajuste`). La talla y el color se
+        comparan sin distinguir mayúsculas. Gerente solo en su sucursal. Repetir la petición vuelve a sumar.
+      x-estado: implementado
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [idPrenda, idSucursal, talla, color, cantidad]
+              properties:
+                idPrenda: { type: integer }
+                idSucursal: { type: integer }
+                talla: { type: string }
+                color: { type: string }
+                cantidad: { type: integer, minimum: 1, maximum: 100000 }
+      responses:
+        '201': { description: 'Existencia resultante, con `cantidad_anterior`' }
+        '400': { description: Datos inválidos }
+        '403': { description: La sucursal no es la del gerente o el rol no tiene permiso }
+        '404': { description: La prenda o la sucursal no existe }
 
   /ventas:
     post:
@@ -354,6 +386,44 @@ paths:
       x-estado: implementado
       responses:
         '200': { description: Resultado, content: { application/json: { schema: { type: object, properties: { marcadas: { type: integer } } } } } }
+        '401': { $ref: '#/components/responses/NoAutenticado' }
+
+  /dispositivos:
+    post:
+      tags: [Dispositivos]
+      summary: Registra el teléfono para recibir notificaciones push (RF-07)
+      description: |
+        La app lo llama al iniciar sesión, con el token de Firebase Cloud Messaging. Si el token ya estaba
+        a nombre de otro usuario (otra cuenta en el mismo teléfono), pasa al usuario autenticado.
+        Con el teléfono registrado, cada aviso de traspaso se envía además como push, con
+        `notification` (título y texto) y `data`: `idTraspaso` e `idNotificacion` (FCM los entrega como texto).
+      x-estado: implementado
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [token, plataforma]
+              properties:
+                token: { type: string, minLength: 1, maxLength: 512 }
+                plataforma: { type: string, enum: [android] }
+      responses:
+        '204': { description: Registrado }
+        '400': { $ref: '#/components/responses/DatosInvalidos' }
+        '401': { $ref: '#/components/responses/NoAutenticado' }
+
+  /dispositivos/{token}:
+    parameters:
+      - { name: token, in: path, required: true, schema: { type: string, maxLength: 512 }, description: Codificado para URL }
+    delete:
+      tags: [Dispositivos]
+      summary: Da de baja el teléfono (al cerrar sesión)
+      description: Idempotente. Solo borra un teléfono del usuario autenticado; con uno ajeno o desconocido responde igual y no cambia nada.
+      x-estado: implementado
+      responses:
+        '204': { description: Sin teléfono registrado con ese token para este usuario }
+        '400': { $ref: '#/components/responses/DatosInvalidos' }
         '401': { $ref: '#/components/responses/NoAutenticado' }
 
   /reportes/existencias:

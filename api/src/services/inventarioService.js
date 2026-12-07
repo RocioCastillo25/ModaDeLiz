@@ -15,7 +15,11 @@ function verificarSucursal(user, idSucursal) {
 module.exports = {
   list: (filtros) => repo.list(filtros),
 
-  async historial(id) {
+  /** Auditoria de una existencia: el gerente solo consulta las de su sucursal. */
+  async historial(user, id) {
+    const fila = await repo.findById(id);
+    if (!fila) throw notFound('Registro de inventario');
+    verificarSucursal(user, fila.id_sucursal);
     return repo.historial(id);
   },
 
@@ -38,6 +42,28 @@ module.exports = {
       const actualizado = await repo.setCantidad(actual.id, cantidad, db);
       await repo.registrarAuditoria({ idInventario: actual.id, tipo: 'ajuste', anterior: actual.cantidad, nueva: cantidad, idUsuario: user.id }, db);
       return actualizado;
+    });
+  },
+
+  /**
+   * Entrada de mercancia (WEB-02): suma piezas a lo que ya hay, en una sola transaccion y con la fila
+   * bloqueada, para que una venta o un traspaso al mismo tiempo no se pierdan. Si no existe, la crea.
+   * Devuelve la existencia resultante y `cantidad_anterior`.
+   */
+  async sumarExistencia(user, { idPrenda, idSucursal, talla, color, cantidad }) {
+    verificarSucursal(user, idSucursal);
+    if (!(await prendasRepo.findById(idPrenda))) throw notFound('Prenda');
+    if (!(await sucursalesRepo.findById(idSucursal))) throw notFound('Sucursal');
+
+    return withTransaction(async (db) => {
+      await repo.bloquearEntradas({ idPrenda, idSucursal }, db);
+      const actual = await repo.lockByClaveSinMayusculas({ idPrenda, idSucursal, talla, color }, db);
+      const anterior = actual ? actual.cantidad : 0;
+      const fila = actual
+        ? await repo.setCantidad(actual.id, anterior + cantidad, db)
+        : await repo.insert({ idPrenda, idSucursal, talla, color, cantidad }, db);
+      await repo.registrarAuditoria({ idInventario: fila.id, tipo: actual ? 'ajuste' : 'alta', anterior, nueva: fila.cantidad, idUsuario: user.id }, db);
+      return { ...fila, cantidad_anterior: anterior };
     });
   },
 

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/theme/app_colors.dart';
 import '../../data/models/prenda.dart';
+import '../../data/models/prenda_ficha.dart';
 import '../../shared/error_message.dart';
 import '../../shared/glass_card.dart';
 import '../../shared/gradient_background.dart';
@@ -18,18 +19,29 @@ class FichaView extends StatefulWidget {
     required this.viewModel,
     this.prendaId,
     this.barcode,
+    this.initial,
     this.onSell,
+    this.onRequestTransfer,
   }) : assert(
-         prendaId != null || barcode != null,
-         'Se necesita un identificador o un código de barras',
+         prendaId != null || barcode != null || initial != null,
+         'Se necesita un identificador, un código de barras o una ficha',
        );
 
   final FichaViewModel viewModel;
   final int? prendaId;
   final String? barcode;
 
+  /// Ficha ya consultada (la del escáner): se muestra sin pedirla otra vez.
+  final PrendaFicha? initial;
+
   /// Abre el descuento de piezas. Si es `null`, la acción no se ofrece.
-  final Future<void> Function(FichaViewModel viewModel)? onSell;
+  final Future<void> Function(BuildContext context, FichaViewModel viewModel)?
+  onSell;
+
+  /// Abre la solicitud de traspaso. Si es `null`, se muestra el botón
+  /// deshabilitado como "Próximamente".
+  final Future<void> Function(BuildContext context, FichaViewModel viewModel)?
+  onRequestTransfer;
 
   @override
   State<FichaView> createState() => _FichaViewState();
@@ -42,7 +54,9 @@ class _FichaViewState extends State<FichaView> {
   void initState() {
     super.initState();
     _vm.addListener(_showRefreshError);
-    if (widget.prendaId != null) {
+    if (widget.initial != null) {
+      _vm.showLoaded(widget.initial!);
+    } else if (widget.prendaId != null) {
       _vm.load(widget.prendaId!);
     } else {
       _vm.loadByBarcode(widget.barcode!);
@@ -132,37 +146,58 @@ class _FichaViewState extends State<FichaView> {
   Widget _buildData() {
     final ficha = _vm.ficha!;
     final prenda = ficha.prenda;
-    return RefreshIndicator(
-      color: AppColors.pink,
-      onRefresh: _vm.refresh,
-      child: ListView(
-        physics: const AlwaysScrollableScrollPhysics(),
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+    final actions = Padding(
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          GlassCard(child: _Summary(prenda: prenda, total: ficha.totalStock)),
-          const SizedBox(height: 16),
-          const Text(
-            'Existencia por sucursal',
-            style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
-          ),
-          const SizedBox(height: 8),
-          MatrizExistencias(
-            stock: ficha.stock,
-            ownBranchId: _vm.ownBranchId,
-            levelOf: _vm.levelOf,
-          ),
-          const SizedBox(height: 8),
           if (widget.onSell != null && _vm.canSell) ...[
             PrimaryButton(
               label: 'Descontar piezas',
-              onPressed: () => widget.onSell!(_vm),
+              onPressed: () => widget.onSell!(context, _vm),
             ),
             const SizedBox(height: 12),
           ],
-          // El traspaso llega en el Sprint 3.
-          const _TransferPlaceholder(),
+          if (widget.onRequestTransfer != null)
+            _TransferButton(
+              enabled: _vm.canRequestTransfer,
+              onPressed: () => widget.onRequestTransfer!(context, _vm),
+            )
+          else
+            const _TransferPlaceholder(),
         ],
       ),
+    );
+    return Column(
+      children: [
+        Expanded(
+          child: RefreshIndicator(
+            color: AppColors.pink,
+            onRefresh: _vm.refresh,
+            child: ListView(
+              physics: const AlwaysScrollableScrollPhysics(),
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+              children: [
+                GlassCard(child: _Summary(prenda: prenda, total: ficha.totalStock)),
+                const SizedBox(height: 16),
+                const Text(
+                  'Existencia por sucursal',
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
+                ),
+                const SizedBox(height: 8),
+                MatrizExistencias(
+                  stock: ficha.stock,
+                  ownBranchId: _vm.ownBranchId,
+                  levelOf: _vm.levelOf,
+                ),
+              ],
+            ),
+          ),
+        ),
+        // Las acciones quedan fijas al pie para alcanzarlas con una mano.
+        actions,
+      ],
     );
   }
 }
@@ -191,7 +226,12 @@ class _Summary extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Center(child: PrendaImage(url: prenda.photoUrl, size: 160, radius: 20)),
+        PrendaImage(
+          url: prenda.photoUrl,
+          size: 220,
+          width: double.infinity,
+          radius: 20,
+        ),
         const SizedBox(height: 12),
         Text(
           prenda.description,
@@ -233,6 +273,43 @@ class _Summary extends StatelessWidget {
                 ],
               ),
             ),
+      ],
+    );
+  }
+}
+
+/// Botón "Solicitar traspaso". Si ninguna otra sucursal tiene piezas, queda
+/// deshabilitado y lo explica.
+class _TransferButton extends StatelessWidget {
+  const _TransferButton({required this.enabled, required this.onPressed});
+
+  final bool enabled;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        OutlinedButton.icon(
+          onPressed: enabled ? onPressed : null,
+          icon: const Icon(Icons.swap_horiz),
+          label: const Text('Solicitar traspaso'),
+          style: OutlinedButton.styleFrom(
+            minimumSize: const Size.fromHeight(56),
+            foregroundColor: AppColors.pinkText,
+            side: const BorderSide(color: AppColors.pinkText, width: 1.5),
+          ),
+        ),
+        if (!enabled)
+          const Padding(
+            padding: EdgeInsets.only(top: 6),
+            child: Text(
+              'Ninguna otra sucursal tiene piezas de esta prenda.',
+              textAlign: TextAlign.center,
+              style: TextStyle(color: AppColors.textSecondary),
+            ),
+          ),
       ],
     );
   }

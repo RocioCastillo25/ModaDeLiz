@@ -58,9 +58,9 @@ class AppTheme {
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
           minimumSize: const Size.fromHeight(56),
-          foregroundColor: AppColors.pink,
+          foregroundColor: AppColors.pinkText,
           backgroundColor: AppColors.glass,
-          side: const BorderSide(color: AppColors.pink, width: 1.5),
+          side: const BorderSide(color: AppColors.pinkText, width: 1.5),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
           textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
         ),
@@ -68,7 +68,7 @@ class AppTheme {
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
           minimumSize: const Size(48, 48),
-          foregroundColor: AppColors.pink,
+          foregroundColor: AppColors.pinkText,
         ),
       ),
       snackBarTheme: const SnackBarThemeData(

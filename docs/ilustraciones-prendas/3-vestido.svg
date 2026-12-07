@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000"><defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff7fa"/><stop offset="1" stop-color="#fbe3ee"/></linearGradient><radialGradient id="sombra"><stop offset="0" stop-color="#b9789a" stop-opacity=".28"/><stop offset="1" stop-color="#b9789a" stop-opacity="0"/></radialGradient><pattern id="flores" width="110" height="110" patternUnits="userSpaceOnUse">
+<rect width="110" height="110" fill="#f3a6c2"/>
+<g transform="translate(28 30)"><g fill="#fff6f9"><circle cx="0" cy="-11" r="8"/><circle cx="10" cy="-3" r="8"/><circle cx="6" cy="9" r="8"/><circle cx="-6" cy="9" r="8"/><circle cx="-10" cy="-3" r="8"/></g><circle r="5.5" fill="#f2c14e"/></g>
+<g transform="translate(82 78) scale(.75)"><g fill="#c94f7c"><circle cx="0" cy="-11" r="8"/><circle cx="10" cy="-3" r="8"/><circle cx="6" cy="9" r="8"/><circle cx="-6" cy="9" r="8"/><circle cx="-10" cy="-3" r="8"/></g><circle r="5.5" fill="#fff1c9"/></g>
+<path d="M50 50 q10 -14 22 -4 q-10 12 -22 4 Z M60 92 q-12 -10 -2 -22 q12 8 2 22 Z" fill="#6aa37a"/>
+</pattern></defs>
+<rect width="800" height="1000" fill="url(#bg)"/>
+<ellipse cx="400" cy="925" rx="260" ry="28" fill="url(#sombra)"/>
+<path d="M318 160 L346 160 Q400 232 454 160 L482 160 L506 300 L472 430 Q560 650 610 905 Q400 940 190 905 Q240 650 328 430 L294 300 Z" fill="url(#flores)" stroke="#c4547f" stroke-width="4" stroke-linejoin="round"/>
+<path d="M328 430 Q400 448 472 430" fill="none" stroke="#c4547f" stroke-width="10"/>
+<path d="M346 160 Q400 232 454 160" fill="none" stroke="#c4547f" stroke-width="4"/>
+<path d="M372 450 Q330 700 300 915 M428 450 Q470 700 500 915 M400 452 L400 925" fill="none" stroke="#c4547f" stroke-width="3" opacity=".35"/>
+<path d="M194 900 Q400 936 606 900" fill="none" stroke="#c4547f" stroke-width="3" stroke-dasharray="7 6"/>
+</svg>
