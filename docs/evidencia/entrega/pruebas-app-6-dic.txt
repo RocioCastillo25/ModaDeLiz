@@ -1,0 +1,8 @@
+Flutter 3.50.2 (stable) · Dart 3.14.2 · 6 de diciembre de 2026 · develop a3f7e21
+
+== flutter analyze
+32 avisos de tipo info (deprecated_member_use: package:flutter/material.dart, obsoleto desde Flutter 3.47); 0 errores, 0 warnings.
+
+== flutter test
+00:22 +457: All tests passed!
+
