@@ -291,14 +291,23 @@ class _InfoRow extends StatelessWidget {
         children: [
           Icon(icon, color: AppColors.pink),
           const SizedBox(width: 12),
-          Text(
-            '$label: ',
-            style: const TextStyle(color: AppColors.textSecondary, fontSize: 16),
-          ),
+          // Etiqueta y valor van en un solo texto para que, con la letra muy
+          // ampliada, se parta por palabras en lugar de desbordarse.
           Expanded(
-            child: Text(
-              value,
-              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+            child: Text.rich(
+              TextSpan(
+                children: [
+                  TextSpan(
+                    text: '$label: ',
+                    style: const TextStyle(color: AppColors.textSecondary),
+                  ),
+                  TextSpan(
+                    text: value,
+                    style: const TextStyle(fontWeight: FontWeight.w600),
+                  ),
+                ],
+              ),
+              style: const TextStyle(fontSize: 16),
             ),
           ),
         ],

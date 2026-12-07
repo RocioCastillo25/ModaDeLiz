@@ -143,8 +143,8 @@ void main() {
     await tester.enterText(find.byType(TextField).at(1), 'demo1234');
     await tester.tap(find.text('Iniciar sesión'));
     await tester.pumpAndSettle();
-    expect(find.text('Empleado'), findsOneWidget);
-    expect(find.text('Zacatlán'), findsOneWidget);
+    expect(find.text('Rol: Empleado'), findsOneWidget);
+    expect(find.text('Sucursal: Zacatlán'), findsOneWidget);
     expect(find.text('Buscar prendas'), findsOneWidget);
     expect(find.text('Escanear código'), findsOneWidget);
     expect(find.text('Mis solicitudes'), findsOneWidget);
@@ -284,6 +284,54 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.textContaining('Usuarios de ejemplo'), findsOneWidget);
     });
+  });
+
+  group('Texto ampliado', () {
+    for (final scale in [1.5, 2.0]) {
+      testWidgets('la búsqueda y la ficha no se desbordan con el texto al ${(scale * 100).round()} %', (tester) async {
+        _phoneSize(tester);
+        tester.platformDispatcher.textScaleFactorTestValue = scale;
+        addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+
+        // Cada pantalla se comprueba ya asentada; la excepción pendiente se
+        // toma después de cada paso para saber en cuál ocurrió.
+        final found = <String>[];
+        void check(String screen) {
+          final error = tester.takeException();
+          if (error != null) found.add('$screen: ${error.toString().split(' ').take(8).join(' ')}');
+        }
+
+        await tester.pumpWidget(_buildApp());
+        await tester.pumpAndSettle();
+        check('inicio de sesión');
+        await tester.enterText(find.byType(TextField).at(0), 'demo.vendedor');
+        await tester.enterText(find.byType(TextField).at(1), 'demo1234');
+        await tester.ensureVisible(find.text('Iniciar sesión'));
+        await tester.tap(find.text('Iniciar sesión'));
+        await tester.pumpAndSettle();
+        check('pantalla principal');
+        await tester.scrollUntilVisible(
+          find.text('Buscar prendas'),
+          200,
+          scrollable: find.byType(Scrollable).first,
+        );
+        await tester.ensureVisible(find.text('Buscar prendas'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Buscar prendas'));
+        await tester.pumpAndSettle();
+        check('búsqueda');
+        await tester.tap(find.text('Blusa floral manga corta'));
+        await tester.pumpAndSettle();
+        check('ficha');
+        await tester.scrollUntilVisible(
+          find.text('Descontar piezas'),
+          300,
+          scrollable: find.byType(Scrollable).last,
+        );
+        check('matriz de existencias');
+        expect(found, isEmpty, reason: found.join(' / '));
+      });
+    }
   });
 
   group('Ayuda', () {

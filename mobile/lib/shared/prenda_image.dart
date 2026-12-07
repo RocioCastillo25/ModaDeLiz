@@ -41,8 +41,10 @@ class PrendaImage extends StatelessWidget {
                 width: size,
                 height: size,
                 fit: BoxFit.cover,
-                loadingBuilder: (context, child, progress) =>
-                    progress == null ? child : placeholder,
+                // Hasta que llega el primer cuadro (incluso antes del primer
+                // byte, con conexión lenta) se ve el marcador, no un hueco.
+                frameBuilder: (context, child, frame, loadedSynchronously) =>
+                    (loadedSynchronously || frame != null) ? child : placeholder,
                 errorBuilder: (context, error, stack) => placeholder,
               ),
       ),
