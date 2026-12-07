@@ -26,6 +26,10 @@ import 'package:checklizz/features/home/home_view_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:checklizz/data/repositories/mock_account_repository.dart';
+import 'package:checklizz/features/cuenta/change_password_view_model.dart';
+import 'package:checklizz/features/cuenta/forgot_password_view_model.dart';
+import 'package:checklizz/features/cuenta/request_account_view_model.dart';
 import 'helpers/fake_barcode_scanner_service.dart';
 
 class _Online implements ConnectivityService {
@@ -84,6 +88,19 @@ Widget _buildApp({PushViewModel? push, bool showDemoHint = true}) {
       createTransferDetail: (id, initial) =>
           TraspasoDetalleViewModel(traspasos, id: id, initial: initial),
       createHelp: () => AyudaViewModel(version: '1.0.0'),
+      createChangePassword: () => ChangePasswordViewModel(
+        MockAccountRepository(delay: Duration.zero),
+        _Online(),
+        session,
+      ),
+      createForgotPassword: () => ForgotPasswordViewModel(
+        MockAccountRepository(delay: Duration.zero),
+        _Online(),
+      ),
+      createRequestAccount: () => RequestAccountViewModel(
+        MockAccountRepository(delay: Duration.zero),
+        _Online(),
+      ),
     ),
     showDemoHint: showDemoHint,
   );
@@ -97,6 +114,13 @@ void _phoneSize(WidgetTester tester) {
   tester.view.physicalSize = const Size(1080, 2200);
   tester.view.devicePixelRatio = 2.75;
   addTearDown(tester.view.reset);
+}
+
+/// Abre el menú lateral y toca una sección.
+Future<void> _openFromMenu(WidgetTester tester, String title) async {
+  await tester.tap(find.byTooltip('Abrir menú'));
+  await tester.pumpAndSettle();
+  await tester.tap(find.text(title));
 }
 
 Future<void> _signIn(
@@ -145,6 +169,9 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Rol: Empleado'), findsOneWidget);
     expect(find.text('Sucursal: Zacatlán'), findsOneWidget);
+    expect(find.text('Mis últimas solicitudes'), findsOneWidget);
+    await tester.tap(find.byTooltip('Abrir menú'));
+    await tester.pumpAndSettle();
     expect(find.text('Buscar prendas'), findsOneWidget);
     expect(find.text('Escanear código'), findsOneWidget);
     expect(find.text('Mis solicitudes'), findsOneWidget);
@@ -157,7 +184,7 @@ void main() {
     _phoneSize(tester);
     await _signIn(tester);
 
-    await tester.tap(find.text('Buscar prendas'));
+    await _openFromMenu(tester, 'Buscar prendas');
     await tester.pumpAndSettle();
     expect(find.text('Blusa floral manga corta'), findsOneWidget);
     expect(find.text('Jeans skinny azul'), findsOneWidget);
@@ -201,7 +228,7 @@ void main() {
   Future<void> openSaleSheet(WidgetTester tester) async {
     _phoneSize(tester);
     await _signIn(tester);
-    await tester.tap(find.text('Buscar prendas'));
+    await _openFromMenu(tester, 'Buscar prendas');
     await tester.pumpAndSettle();
     await tester.tap(find.text('Blusa floral manga corta'));
     await tester.pumpAndSettle();
@@ -324,14 +351,7 @@ void main() {
         await tester.tap(find.text('Iniciar sesión'));
         await tester.pumpAndSettle();
         check('pantalla principal');
-        await tester.scrollUntilVisible(
-          find.text('Buscar prendas'),
-          200,
-          scrollable: find.byType(Scrollable).first,
-        );
-        await tester.ensureVisible(find.text('Buscar prendas'));
-        await tester.pumpAndSettle();
-        await tester.tap(find.text('Buscar prendas'));
+        await _openFromMenu(tester, 'Buscar prendas');
         await tester.pumpAndSettle();
         check('búsqueda');
         await tester.tap(find.text('Blusa floral manga corta'));
@@ -352,16 +372,15 @@ void main() {
     testWidgets('desde el inicio se abre la ayuda con la versión y se puede volver', (tester) async {
       _phoneSize(tester);
       await _signIn(tester);
-      await tester.ensureVisible(find.text('Ayuda'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Ayuda'));
+      await _openFromMenu(tester, 'Ayuda');
       await tester.pumpAndSettle();
       expect(find.text('Buscar una prenda'), findsOneWidget);
       expect(find.text('Versión 1.0.0'), findsOneWidget);
 
       await tester.tap(find.byTooltip('Volver'));
       await tester.pumpAndSettle();
-      expect(find.text('Buscar prendas'), findsOneWidget);
+      expect(find.byTooltip('Abrir menú'), findsOneWidget);
     });
   });
 
@@ -369,7 +388,7 @@ void main() {
     Future<void> openRequestSheet(WidgetTester tester) async {
       _phoneSize(tester);
       await _signIn(tester);
-      await tester.tap(find.text('Buscar prendas'));
+      await _openFromMenu(tester, 'Buscar prendas');
       await tester.pumpAndSettle();
       await tester.tap(find.text('Blusa floral manga corta'));
       await tester.pumpAndSettle();
@@ -436,9 +455,8 @@ void main() {
     testWidgets('un traspaso rechazado indica quién lo rechazó, no "Aprobó"', (tester) async {
       _phoneSize(tester);
       await _signIn(tester);
-      await tester.ensureVisible(find.text('Mis solicitudes'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Mis solicitudes'));
+      await _openFromMenu(tester, 'Mis solicitudes');
       await tester.pumpAndSettle();
       await tester.tap(find.textContaining('Falda plisada rosa'));
       await tester.pumpAndSettle();
@@ -456,9 +474,8 @@ void main() {
     testWidgets('"Mis solicitudes" muestra las del usuario, filtra y abre el detalle', (tester) async {
       _phoneSize(tester);
       await _signIn(tester);
-      await tester.ensureVisible(find.text('Mis solicitudes'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Mis solicitudes'));
+      await _openFromMenu(tester, 'Mis solicitudes');
       await tester.pumpAndSettle();
       expect(find.text('Mis solicitudes'), findsOneWidget);
       expect(find.text('Blusa floral manga corta'), findsOneWidget);
@@ -490,9 +507,8 @@ void main() {
     testWidgets('ve los traspasos de su sucursal en solo lectura, con la leyenda de la web', (tester) async {
       _phoneSize(tester);
       await _signIn(tester, user: 'demo.encargado');
-      await tester.ensureVisible(find.text('Traspasos de mi sucursal'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Traspasos de mi sucursal'));
+      await _openFromMenu(tester, 'Traspasos de mi sucursal');
       await tester.pumpAndSettle();
       expect(find.text('Traspasos de mi sucursal'), findsOneWidget);
       expect(find.text('Blusa floral manga corta'), findsWidgets);
@@ -508,6 +524,8 @@ void main() {
     testWidgets('el empleado no ve el acceso de la sucursal', (tester) async {
       _phoneSize(tester);
       await _signIn(tester);
+      await tester.tap(find.byTooltip('Abrir menú'));
+      await tester.pumpAndSettle();
       expect(find.text('Traspasos de mi sucursal'), findsNothing);
     });
   });
@@ -565,6 +583,8 @@ void main() {
       await tester.pumpAndSettle();
       expect(registration.tokens, isNotEmpty);
 
+      await tester.tap(find.byTooltip('Abrir menú'));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Cerrar sesión'));
       await tester.pumpAndSettle();
       expect(registration.tokens, isEmpty);
@@ -580,7 +600,7 @@ void main() {
       );
       await _signIn(tester, push: noPush);
       expect(find.text('Avisos en tu teléfono'), findsNothing);
-      expect(find.text('Mis solicitudes'), findsOneWidget);
+      expect(find.byTooltip('Abrir menú'), findsOneWidget);
     });
   });
 
@@ -620,6 +640,8 @@ void main() {
     testWidgets('al cerrar sesión se limpia el indicador', (tester) async {
       _phoneSize(tester);
       await _signIn(tester);
+      await tester.tap(find.byTooltip('Abrir menú'));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Cerrar sesión'));
       await tester.pumpAndSettle();
       expect(find.text('Iniciar sesión'), findsOneWidget);
@@ -637,9 +659,8 @@ void main() {
     Future<void> openScanner(WidgetTester tester) async {
       _phoneSize(tester);
       await _signIn(tester);
-      await tester.ensureVisible(find.text('Escanear código'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Escanear código'));
+      await _openFromMenu(tester, 'Escanear código');
       await tester.pumpAndSettle();
     }
 
@@ -708,7 +729,7 @@ void main() {
   testWidgets('una búsqueda sin resultados muestra un mensaje claro', (tester) async {
     _phoneSize(tester);
     await _signIn(tester);
-    await tester.tap(find.text('Buscar prendas'));
+    await _openFromMenu(tester, 'Buscar prendas');
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField).first, 'abrigo de piel');
     await tester.pump(const Duration(milliseconds: 600));
@@ -719,7 +740,7 @@ void main() {
   testWidgets('un 403 en una pantalla del catálogo avisa sin cerrar la sesión', (tester) async {
     _phoneSize(tester);
     await _signIn(tester);
-    await tester.tap(find.text('Buscar prendas'));
+    await _openFromMenu(tester, 'Buscar prendas');
     await tester.pumpAndSettle();
 
     final gate = tester.widget<SessionGate>(
@@ -737,7 +758,7 @@ void main() {
   testWidgets('al cerrar sesión se cierran las pantallas abiertas', (tester) async {
     _phoneSize(tester);
     await _signIn(tester);
-    await tester.tap(find.text('Buscar prendas'));
+    await _openFromMenu(tester, 'Buscar prendas');
     await tester.pumpAndSettle();
     expect(find.text('Buscar prendas'), findsWidgets);
     // Simula que la sesión terminó mientras la búsqueda estaba abierta.
@@ -759,5 +780,166 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.textContaining('incorrectos'), findsOneWidget);
     expect(find.text('Cerrar sesión'), findsNothing);
+  });
+  testWidgets('la pantalla principal muestra los últimos traspasos y los avisos', (tester) async {
+    _phoneSize(tester);
+    await _signIn(tester);
+    expect(find.text('Mis últimas solicitudes'), findsOneWidget);
+    await tester.drag(find.byType(Scrollable).first, const Offset(0, -400));
+    await tester.pumpAndSettle();
+    expect(find.text('Avisos recientes'), findsOneWidget);
+    expect(find.text('Ver todas'), findsOneWidget);
+    expect(find.text('Ver todos'), findsOneWidget);
+  });
+
+  group('Cuenta y contraseña', () {
+    testWidgets('si olvidó su contraseña, avisa a la administradora y vuelve', (tester) async {
+      _phoneSize(tester);
+      await tester.pumpWidget(_buildApp());
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text('¿Olvidaste tu contraseña?'));
+      await tester.tap(find.text('¿Olvidaste tu contraseña?'));
+      await tester.pumpAndSettle();
+      expect(find.text('Olvidé mi contraseña'), findsOneWidget);
+
+      await tester.tap(find.text('Avisar a la administradora'));
+      await tester.pumpAndSettle();
+      expect(find.text('Escribe tu usuario'), findsOneWidget,
+          reason: 'sin usuario no se envía el aviso');
+
+      await tester.enterText(find.byType(TextField), 'demo.vendedor');
+      await tester.tap(find.text('Avisar a la administradora'));
+      await tester.pumpAndSettle();
+      expect(find.text('Aviso enviado'), findsOneWidget);
+      expect(find.textContaining('Si tu usuario existe'), findsOneWidget,
+          reason: 'no se revela si el usuario existe');
+
+      await tester.tap(find.text('Volver al inicio de sesión'));
+      await tester.pumpAndSettle();
+      expect(find.text('Iniciar sesión'), findsOneWidget);
+    });
+
+    testWidgets('se puede solicitar una cuenta y la administradora la aprueba después', (tester) async {
+      _phoneSize(tester);
+      await tester.pumpWidget(_buildApp());
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text('Solicitar una cuenta'));
+      await tester.tap(find.text('Solicitar una cuenta'));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Enviar solicitud'));
+      await tester.pumpAndSettle();
+      expect(find.text('Escribe tu nombre'), findsOneWidget);
+      expect(find.text('Escribe un correo válido'), findsOneWidget);
+      expect(find.text('Elige tu sucursal'), findsOneWidget);
+
+      await tester.enterText(find.byType(TextField).at(0), 'Rosa Díaz');
+      await tester.enterText(find.byType(TextField).at(1), 'rosa@correo.com');
+      await tester.tap(find.byType(DropdownButtonFormField<String>));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Zacatlán').last);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Enviar solicitud'));
+      await tester.pumpAndSettle();
+      expect(find.text('Solicitud enviada'), findsOneWidget);
+    });
+
+    testWidgets('con contraseña temporal solo se puede cambiarla o cerrar sesión', (tester) async {
+      _phoneSize(tester);
+      await _signIn(tester, user: 'demo.temporal');
+      expect(find.text('Cambiar contraseña'), findsWidgets);
+      expect(find.text('Contraseña temporal'), findsOneWidget);
+      expect(find.byTooltip('Abrir menú'), findsNothing,
+          reason: 'no se abre el inventario hasta cambiarla');
+      expect(find.byTooltip('Volver'), findsNothing);
+
+      await tester.enterText(find.byType(TextField).at(0), 'demo1234');
+      await tester.enterText(find.byType(TextField).at(1), 'Nueva1234');
+      await tester.enterText(find.byType(TextField).at(2), 'Nueva1234');
+      await tester.pump();
+      await tester.ensureVisible(find.text('Cambiar contraseña').last);
+      await tester.tap(find.text('Cambiar contraseña').last);
+      await tester.pumpAndSettle();
+      expect(find.text('Iniciar sesión'), findsOneWidget);
+      expect(find.text('Tu contraseña se actualizó. Inicia sesión con la nueva.'),
+          findsOneWidget);
+    });
+
+    testWidgets('en el cambio obligatorio se puede cerrar sesión', (tester) async {
+      _phoneSize(tester);
+      await _signIn(tester, user: 'demo.temporal');
+      await tester.ensureVisible(find.text('Cerrar sesión'));
+      await tester.tap(find.text('Cerrar sesión'));
+      await tester.pumpAndSettle();
+      expect(find.text('Iniciar sesión'), findsOneWidget);
+    });
+
+    testWidgets('desde la pantalla principal se cambia la contraseña', (tester) async {
+      _phoneSize(tester);
+      await _signIn(tester);
+      await tester.tap(find.byTooltip('Abrir menú'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Cambiar contraseña'));
+      await tester.pumpAndSettle();
+      expect(find.text('Contraseña actual'), findsOneWidget);
+
+      await tester.enterText(find.byType(TextField).at(0), 'clave-equivocada');
+      await tester.enterText(find.byType(TextField).at(1), 'Nueva1234');
+      await tester.enterText(find.byType(TextField).at(2), 'Nueva1234');
+      await tester.tap(find.text('Cambiar contraseña').last);
+      await tester.pumpAndSettle();
+      expect(find.text('La contraseña no es correcta'), findsOneWidget,
+          reason: 'sigue con la sesión iniciada para corregirla');
+
+      await tester.enterText(find.byType(TextField).at(0), 'demo1234');
+      await tester.tap(find.text('Cambiar contraseña').last);
+      await tester.pumpAndSettle();
+      expect(find.text('Iniciar sesión'), findsOneWidget);
+    });
+
+    testWidgets('los requisitos de la contraseña se marcan mientras se escribe', (tester) async {
+      _phoneSize(tester);
+      await _signIn(tester);
+      await tester.tap(find.byTooltip('Abrir menú'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Cambiar contraseña'));
+      await tester.pumpAndSettle();
+      expect(find.byIcon(Icons.check_circle), findsNothing);
+      await tester.enterText(find.byType(TextField).at(1), 'Abcdefg1');
+      await tester.pump();
+      expect(find.byIcon(Icons.check_circle), findsNWidgets(3),
+          reason: 'cumple las tres reglas, con ícono además del color');
+    });
+
+    testWidgets('las pantallas de cuenta no se desbordan con la letra al 200 %', (tester) async {
+      _phoneSize(tester);
+      tester.platformDispatcher.textScaleFactorTestValue = 2.0;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+
+      await tester.pumpWidget(_buildApp());
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull, reason: 'inicio de sesión');
+
+      await tester.ensureVisible(find.text('¿Olvidaste tu contraseña?'));
+      await tester.tap(find.text('¿Olvidaste tu contraseña?'));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull, reason: 'olvidé mi contraseña');
+      await tester.tap(find.byTooltip('Volver'));
+      await tester.pumpAndSettle();
+
+      await tester.ensureVisible(find.text('Solicitar una cuenta'));
+      await tester.tap(find.text('Solicitar una cuenta'));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull, reason: 'solicitar una cuenta');
+      await tester.tap(find.byTooltip('Volver'));
+      await tester.pumpAndSettle();
+
+      await tester.enterText(find.byType(TextField).at(0), 'demo.temporal');
+      await tester.enterText(find.byType(TextField).at(1), 'demo1234');
+      await tester.ensureVisible(find.text('Iniciar sesión'));
+      await tester.tap(find.text('Iniciar sesión'));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull, reason: 'cambio obligatorio');
+    });
   });
 }

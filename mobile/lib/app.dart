@@ -10,6 +10,12 @@ import 'features/auth/login_view.dart';
 import 'features/auth/login_view_model.dart';
 import 'features/auth/session_view_model.dart';
 import 'features/busqueda/busqueda_view.dart';
+import 'features/cuenta/change_password_view.dart';
+import 'features/cuenta/change_password_view_model.dart';
+import 'features/cuenta/forgot_password_view.dart';
+import 'features/cuenta/forgot_password_view_model.dart';
+import 'features/cuenta/request_account_view.dart';
+import 'features/cuenta/request_account_view_model.dart';
 import 'features/busqueda/busqueda_view_model.dart';
 import 'features/ficha_prenda/ficha_view.dart';
 import 'features/ficha_prenda/ficha_view_model.dart';
@@ -50,7 +56,16 @@ class FeatureFactory {
     required this.createTransferList,
     required this.createTransferDetail,
     required this.createHelp,
+    this.createChangePassword,
+    this.createForgotPassword,
+    this.createRequestAccount,
   });
+
+  /// Crean los ViewModels de cuenta: cambio de contraseña, "Olvidé mi
+  /// contraseña" y "Solicitar una cuenta". Si faltan, esas opciones no se ofrecen.
+  final ChangePasswordViewModel Function()? createChangePassword;
+  final ForgotPasswordViewModel Function()? createForgotPassword;
+  final RequestAccountViewModel Function()? createRequestAccount;
 
   /// Crea el ViewModel de la ayuda.
   final AyudaViewModel Function() createHelp;
@@ -148,6 +163,12 @@ class SessionGate extends StatefulWidget {
 class _SessionGateState extends State<SessionGate> with WidgetsBindingObserver {
   bool _notificationsRunning = false;
 
+  /// ViewModel del cambio obligatorio de contraseña (cuenta con contraseña temporal).
+  ChangePasswordViewModel? _forcedChange;
+
+  /// ViewModel de los últimos traspasos propios de la pantalla principal.
+  MisSolicitudesViewModel? _recent;
+
   @override
   void initState() {
     super.initState();
@@ -243,8 +264,53 @@ class _SessionGateState extends State<SessionGate> with WidgetsBindingObserver {
   /// abiertas encima de la principal para volver al inicio de sesión.
   void _closeScreensWhenSignedOut() {
     if (widget.session.status == SessionStatus.unauthenticated && mounted) {
+      _forcedChange = null;
+      _recent?.dispose();
+      _recent = null;
       Navigator.of(context).popUntil((route) => route.isFirst);
     }
+  }
+
+  /// Abre "Olvidé mi contraseña" desde el inicio de sesión.
+  Future<void> _openForgotPassword(FeatureFactory features) async {
+    final vm = features.createForgotPassword!();
+    await Navigator.of(context).push<void>(
+      MaterialPageRoute(
+        builder: (context) => ForgotPasswordView(
+          viewModel: vm,
+          onBack: () => Navigator.of(context).maybePop(),
+        ),
+      ),
+    );
+    vm.dispose();
+  }
+
+  /// Abre "Solicitar una cuenta" desde el inicio de sesión.
+  Future<void> _openRequestAccount(FeatureFactory features) async {
+    final vm = features.createRequestAccount!();
+    await Navigator.of(context).push<void>(
+      MaterialPageRoute(
+        builder: (context) => RequestAccountView(
+          viewModel: vm,
+          onBack: () => Navigator.of(context).maybePop(),
+        ),
+      ),
+    );
+    vm.dispose();
+  }
+
+  /// Abre el cambio de contraseña voluntario desde la pantalla principal.
+  Future<void> _openChangePassword(FeatureFactory features) async {
+    final vm = features.createChangePassword!();
+    await Navigator.of(context).push<void>(
+      MaterialPageRoute(
+        builder: (context) => ChangePasswordView(
+          viewModel: vm,
+          onBack: () => Navigator.of(context).maybePop(),
+        ),
+      ),
+    );
+    vm.dispose();
   }
 
   void _openSection(HomeSectionId id) {
@@ -429,10 +495,40 @@ class _SessionGateState extends State<SessionGate> with WidgetsBindingObserver {
           case SessionStatus.restoring:
             screen = const _SplashView(key: ValueKey('splash'));
           case SessionStatus.authenticated:
+            final createChange = widget.features?.createChangePassword;
+            if (widget.session.session?.user.mustChangePassword == true &&
+                createChange != null) {
+              // Contraseña temporal: solo se puede cambiarla o cerrar sesión.
+              screen = ChangePasswordView(
+                key: const ValueKey('forced-change'),
+                viewModel: _forcedChange ??= createChange(),
+                forced: true,
+                onLogout: widget.session.logout,
+              );
+              break;
+            }
             screen = HomeView(
               key: const ValueKey('home'),
               viewModel: widget.home,
+              onChangePassword: createChange == null
+                  ? null
+                  : () => _openChangePassword(widget.features!),
               onOpenSection: _openSection,
+              recentTransfers: widget.features == null
+                  ? null
+                  : (_recent ??= widget.features!.createTransferList(
+                      TransferListMode.mine,
+                    )),
+              onOpenTransfer: widget.features == null
+                  ? null
+                  : (transfer) =>
+                        _openTransferDetail(widget.features!, transfer),
+              onOpenTransfers: widget.features == null
+                  ? null
+                  : () => _openTransfers(
+                      widget.features!,
+                      TransferListMode.mine,
+                    ),
               notifications: widget.notifications,
               push: widget.push,
               onOpenNotifications: widget.features == null
@@ -450,6 +546,14 @@ class _SessionGateState extends State<SessionGate> with WidgetsBindingObserver {
                     viewModel: widget.login,
                     notice: widget.session.notice,
                     showDemoHint: widget.showDemoHint,
+                    onForgotPassword:
+                        widget.features?.createForgotPassword == null
+                        ? null
+                        : () => _openForgotPassword(widget.features!),
+                    onRequestAccount:
+                        widget.features?.createRequestAccount == null
+                        ? null
+                        : () => _openRequestAccount(widget.features!),
                   );
         }
         return AnimatedSwitcher(
