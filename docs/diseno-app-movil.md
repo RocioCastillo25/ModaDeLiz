@@ -451,7 +451,7 @@ Capturas en `docs/evidencia/sprint-4-movil/diseno-p1/` (sin barra de estado):
 
 ### Pendiente de esa verificación
 
-- Los contrastes con el vidrio al 60 % sobre el degradado no se midieron con instrumento, solo a simple vista. Falta una prueba con brillo bajo y brillo alto.
+- Los contrastes con el vidrio al 60 % ya se midieron sobre los píxeles reales del teléfono (sección 10). Lo que no se puede medir con capturas es el efecto del brillo físico de la pantalla; eso solo se juzga a simple vista con luz fuerte.
 - No se aplicaron P2 (violeta de foco y cian), que quedan para después de la entrega.
 
 ---
@@ -469,3 +469,29 @@ Tras los cambios de color, se aplicó una primera pasada minimalista, solo visua
 **Verificación:** 457 pruebas pasan y el análisis no reporta problemas. En el Realme RMX3890 (Android 15) se revisó el inicio de sesión con logo, el estado de error ("Usuario o contraseña incorrectos…"), la pantalla principal con la sesión conservada al reabrir la app y el aviso de administrador. Capturas sin barra de estado en `docs/evidencia/sprint-4-movil/diseno-minimalista/`.
 
 **Sigue pendiente de la propuesta:** escalas nombradas de espaciado y tipografía (P2), violeta de foco y cian (P2), dirección de la web en el aviso de administrador y texto en la pantalla de arranque (P3).
+
+---
+
+## 10. Contraste medido sobre los píxeles reales del teléfono (6 de diciembre de 2026)
+
+Las capturas del Realme RMX3890 ya incluyen el vidrio al 60 % mezclado con el degradado. Se leyó el color de cada fondo en la captura y se calculó el contraste con el color de texto de la app (fórmula de WCAG 2.2). Los colores de fondo son los observados, no los teóricos.
+
+| Par | Contraste | Mínimo | Resultado |
+|---|---|---|---|
+| Texto principal sobre la tarjeta de bienvenida (`#FDE9F3`) | 13,98:1 | 4,5:1 | Cumple |
+| Texto principal sobre el fondo rosa de arriba (`#FFDBEB`) | 12,79:1 | 4,5:1 | Cumple |
+| Texto secundario sobre la tarjeta de bienvenida | 6,31:1 | 4,5:1 | Cumple |
+| Texto secundario sobre la tarjeta de sección (`#FDECF5`) | 6,44:1 | 4,5:1 | Cumple |
+| Texto secundario sobre el fondo rosa de arriba | 5,77:1 | 4,5:1 | Cumple |
+| Texto secundario sobre la tarjeta de inicio de sesión (`#FDF0F7`) | 6,61:1 | 4,5:1 | Cumple |
+| Ámbar sobre la tarjeta "Modo de prueba" (`#FDF2F7`) | 5,95:1 | 4,5:1 | Cumple |
+| Rosa de texto sobre el botón "Cerrar sesión" (`#FFFEFE`) | 5,97:1 | 4,5:1 | Cumple |
+| Rosa de texto sobre el fondo rosa de arriba | 4,74:1 | 4,5:1 | Cumple |
+| Blanco sobre el botón principal, extremo izquierdo (`#D02F85`) | 4,74:1 | 4,5:1 | Cumple |
+| Blanco sobre el botón principal, extremo derecho (`#B92270`) | 5,96:1 | 4,5:1 | Cumple |
+| Borde del campo (`#B86A97`) contra su relleno (`#FEF9FC`) | 3,64:1 | 3:1 | Cumple |
+| Borde del campo contra la tarjeta | 3,42:1 | 3:1 | Cumple |
+
+**Conclusión:** con el vidrio, los fondos reales quedan más claros que el rosa puro, así que los contrastes reales son iguales o mejores que los teóricos de la sección 3. El caso más ajustado es el rosa de texto sobre el fondo rosa de arriba (4,74:1); conviene no usarlo para texto pequeño sobre esa zona.
+
+**Límite de la medición:** una captura no refleja el brillo físico de la pantalla ni el reflejo del sol. Para eso hace falta mirar el teléfono con luz fuerte.
