@@ -1,5 +1,7 @@
 import 'package:get_it/get_it.dart';
 
+import '../../data/repositories/account_repository.dart';
+import '../../data/repositories/api_account_repository.dart';
 import '../../data/repositories/api_auth_repository.dart';
 import '../../data/repositories/api_catalog_repositories.dart';
 import '../../data/repositories/api_transfer_repositories.dart';
@@ -11,6 +13,7 @@ import '../../data/services/transfer_service.dart';
 import '../../data/repositories/auth_repository.dart';
 import '../../data/repositories/branch_repository.dart';
 import '../../data/repositories/inventario_repository.dart';
+import '../../data/repositories/mock_account_repository.dart';
 import '../../data/repositories/mock_auth_repository.dart';
 import '../../data/repositories/mock_catalog_repositories.dart';
 import '../../data/repositories/prenda_repository.dart';
@@ -28,6 +31,9 @@ import '../../features/escaner/escaner_view_model.dart';
 import '../../data/models/prenda_ficha.dart';
 import '../../data/models/transfer.dart';
 import '../../features/ayuda/ayuda_view_model.dart';
+import '../../features/cuenta/change_password_view_model.dart';
+import '../../features/cuenta/forgot_password_view_model.dart';
+import '../../features/cuenta/request_account_view_model.dart';
 import '../../features/notificaciones/notificaciones_view_model.dart';
 import '../../features/notificaciones/push_view_model.dart';
 import '../../data/repositories/push_registration_repository.dart';
@@ -127,6 +133,11 @@ void registerDependencies(
           ? MockNotificacionRepository(getIt<MockTransferStore>())
           : ApiNotificacionRepository(getIt<NotificationService>()),
     )
+    ..registerLazySingleton<AccountRepository>(
+      () => useMock
+          ? MockAccountRepository()
+          : ApiAccountRepository(getIt<ApiClient>()),
+    )
     // ViewModels.
     ..registerLazySingleton<SessionViewModel>(() {
       final viewModel = SessionViewModel(getIt<AuthRepository>());
@@ -177,6 +188,25 @@ void registerDependencies(
         getIt<PushService>(),
         getIt<PushRegistrationRepository>(),
         getIt<PushPromptStore>(),
+      ),
+    )
+    ..registerFactory<ChangePasswordViewModel>(
+      () => ChangePasswordViewModel(
+        getIt<AccountRepository>(),
+        getIt<ConnectivityService>(),
+        getIt<SessionViewModel>(),
+      ),
+    )
+    ..registerFactory<ForgotPasswordViewModel>(
+      () => ForgotPasswordViewModel(
+        getIt<AccountRepository>(),
+        getIt<ConnectivityService>(),
+      ),
+    )
+    ..registerFactory<RequestAccountViewModel>(
+      () => RequestAccountViewModel(
+        getIt<AccountRepository>(),
+        getIt<ConnectivityService>(),
       ),
     )
     ..registerFactory<AyudaViewModel>(

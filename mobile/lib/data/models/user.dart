@@ -8,6 +8,7 @@ class User {
     required this.name,
     required this.role,
     this.branch,
+    this.mustChangePassword = false,
   });
 
   final String id;
@@ -17,6 +18,10 @@ class User {
   /// Sucursal asignada. Siempre viene de la respuesta de acceso, nunca de un
   /// campo editable. Es obligatoria para gerentes y empleados.
   final Branch? branch;
+
+  /// `true` si la cuenta tiene una contraseña temporal y debe cambiarla antes
+  /// de usar la app. La API es quien lo decide; la app solo lo respeta.
+  final bool mustChangePassword;
 
   /// Crea un usuario a partir del JSON de la API.
   /// Lanza [FormatException] si falta un dato obligatorio, si el rol es
@@ -41,7 +46,13 @@ class User {
     if (role.requiresBranch && branch == null) {
       throw const FormatException('Usuario sin sucursal asignada');
     }
-    return User(id: id, name: name, role: role, branch: branch);
+    return User(
+      id: id,
+      name: name,
+      role: role,
+      branch: branch,
+      mustChangePassword: json['mustChangePassword'] == true,
+    );
   }
 
   Map<String, dynamic> toJson() => {
@@ -49,5 +60,6 @@ class User {
     'name': name,
     'role': role.code,
     if (branch != null) 'branch': branch!.toJson(),
+    if (mustChangePassword) 'mustChangePassword': true,
   };
 }
