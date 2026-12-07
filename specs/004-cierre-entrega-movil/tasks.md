@@ -79,13 +79,13 @@
 
 ### Pruebas para la Historia 3
 
-- [ ] T018 [P] [US3] Añadir pruebas de widget para imagen cargando/fallida y para escalado de texto en los widgets de `mobile/lib/shared/` y `mobile/lib/features/ficha_prenda/`, ubicándolas en `mobile/test/shared/` y `mobile/test/features/ficha_prenda/`.
+- [X] T018 [P] [US3] Añadir pruebas de widget para imagen cargando/fallida y para escalado de texto en los widgets de `mobile/lib/shared/` y `mobile/lib/features/ficha_prenda/`, ubicándolas en `mobile/test/shared/` y `mobile/test/features/ficha_prenda/`.
 - [ ] T019 [P] [US3] Añadir o completar pruebas de los estados de búsqueda/escáner ante código desconocido, permiso de cámara denegado y listas extensas en `mobile/test/features/busqueda/` y `mobile/test/features/escaner/`.
 
 ### Implementación para la Historia 3
 
-- [ ] T020 [US3] Corregir hallazgos de desbordamiento o pérdida de legibilidad con tamaño de texto ampliado en `mobile/lib/features/busqueda/`, `mobile/lib/features/ficha_prenda/` y `mobile/lib/features/escaner/`, manteniendo los patrones accesibles existentes.
-- [ ] T021 [US3] Corregir fallos de fluidez o estados visuales de carga/error de imagen en `mobile/lib/shared/prenda_image.dart` y las pantallas afectadas, sin añadir caché ni dependencias salvo justificación aprobada.
+- [X] T020 [US3] Corregir hallazgos de desbordamiento o pérdida de legibilidad con tamaño de texto ampliado en `mobile/lib/features/busqueda/`, `mobile/lib/features/ficha_prenda/` y `mobile/lib/features/escaner/`, manteniendo los patrones accesibles existentes.
+- [X] T021 [US3] Corregir fallos de fluidez o estados visuales de carga/error de imagen en `mobile/lib/shared/prenda_image.dart` y las pantallas afectadas, sin añadir caché ni dependencias salvo justificación aprobada.
 - [ ] T022 [US3] En Wi-Fi estable y Android representativo identificado, medir 20 operaciones de búsqueda/apertura; verificar que al menos 19 muestran contenido utilizable o error recuperable en 5 segundos o menos y que la interfaz sigue interactiva. Guardar dispositivo, red y tiempos en `docs/evidencia/sprint-4-movil/rendimiento-accesibilidad.md`.
 
 **Punto de control**: imágenes fallidas no bloquean la ficha; texto ampliado y preferencia de reducir movimiento se respetan.
