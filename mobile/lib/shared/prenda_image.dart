@@ -10,16 +10,23 @@ class PrendaImage extends StatelessWidget {
     required this.url,
     this.size = 64,
     this.radius = 14,
+    this.width,
   });
 
   final String? url;
+
+  /// Alto de la foto (y ancho, si no se indica otro).
   final double size;
+
+  /// Ancho de la foto; `double.infinity` la extiende a todo el espacio.
+  final double? width;
   final double radius;
 
   @override
   Widget build(BuildContext context) {
+    final w = width ?? size;
     final placeholder = Container(
-      width: size,
+      width: w,
       height: size,
       color: AppColors.pinkSoft.withValues(alpha: 0.35),
       child: Icon(
@@ -32,13 +39,13 @@ class PrendaImage extends StatelessWidget {
     return ClipRRect(
       borderRadius: BorderRadius.circular(radius),
       child: SizedBox(
-        width: size,
+        width: w,
         height: size,
         child: (address == null || address.isEmpty)
             ? placeholder
             : Image.network(
                 address,
-                width: size,
+                width: w,
                 height: size,
                 fit: BoxFit.cover,
                 // Hasta que llega el primer cuadro (incluso antes del primer

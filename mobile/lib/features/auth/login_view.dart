@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import '../../core/theme/app_colors.dart';
-import '../../shared/brand_logo.dart';
 import '../../shared/error_message.dart';
 import '../../shared/glass_card.dart';
 import '../../shared/gradient_background.dart';
@@ -96,15 +95,6 @@ class _LoginViewState extends State<LoginView> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        // Logo de la tienda: identidad de marca desde la primera pantalla.
-        const Align(
-          alignment: Alignment.center,
-          child: GlassCard(
-            padding: EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-            child: BrandLogo(height: 64),
-          ),
-        ),
-        const SizedBox(height: 20),
         ShaderMask(
           shaderCallback: (bounds) =>
               AppColors.primaryGradient.createShader(bounds),
@@ -112,7 +102,7 @@ class _LoginViewState extends State<LoginView> {
             'CheckLizz',
             textAlign: TextAlign.center,
             style: TextStyle(
-              fontSize: 40,
+              fontSize: 48,
               fontWeight: FontWeight.w800,
               color: AppColors.onPrimary,
             ),

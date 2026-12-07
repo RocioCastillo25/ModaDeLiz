@@ -230,13 +230,15 @@ class _BusquedaViewState extends State<BusquedaView> {
 
   Widget _buildList() {
     final items = _vm.visibleResults;
+    // Dos tarjetas por fila, como las prendas del ejemplo de diseño.
+    final rows = (items.length + 1) ~/ 2;
     return ListView.separated(
       controller: _scroll,
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
-      itemCount: items.length + (_vm.hasMore ? 1 : 0),
-      separatorBuilder: (context, index) => const SizedBox(height: 10),
+      itemCount: rows + (_vm.hasMore ? 1 : 0),
+      separatorBuilder: (context, index) => const SizedBox(height: 12),
       itemBuilder: (context, index) {
-        if (index >= items.length) {
+        if (index >= rows) {
           return const Padding(
             padding: EdgeInsets.all(12),
             child: Center(
@@ -244,16 +246,36 @@ class _BusquedaViewState extends State<BusquedaView> {
             ),
           );
         }
-        final prenda = items[index];
-        return _ResultTile(
-          prenda: prenda,
-          onTap: () => widget.onOpenFicha(prenda),
+        final first = items[index * 2];
+        final second = index * 2 + 1 < items.length ? items[index * 2 + 1] : null;
+        return IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Expanded(
+                child: _ResultTile(
+                  prenda: first,
+                  onTap: () => widget.onOpenFicha(first),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: second == null
+                    ? const SizedBox.shrink()
+                    : _ResultTile(
+                        prenda: second,
+                        onTap: () => widget.onOpenFicha(second),
+                      ),
+              ),
+            ],
+          ),
         );
       },
     );
   }
 }
 
+/// Tarjeta de una prenda: foto arriba, nombre, detalle y existencia.
 class _ResultTile extends StatelessWidget {
   const _ResultTile({required this.prenda, required this.onTap});
 
@@ -273,51 +295,47 @@ class _ResultTile extends StatelessWidget {
       child: Material(
         color: AppColors.glass,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(24),
           side: const BorderSide(color: AppColors.glassBorder, width: 1.5),
         ),
         child: InkWell(
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(24),
           onTap: onTap,
           child: Padding(
-            padding: const EdgeInsets.all(12),
-            child: Row(
+            padding: const EdgeInsets.all(10),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                PrendaImage(url: prenda.photoUrl, size: 64),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        prenda.description,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          fontSize: 17,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                      if (detail.isNotEmpty)
-                        Text(
-                          detail,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                            color: AppColors.textSecondary,
-                            fontSize: 14,
-                          ),
-                        ),
-                      const SizedBox(height: 6),
-                      StockBadge(
-                        quantity: prenda.totalStock,
-                        level: prenda.stockLevel,
-                        compact: true,
-                      ),
-                    ],
-                  ),
+                PrendaImage(
+                  url: prenda.photoUrl,
+                  size: 120,
+                  width: double.infinity,
+                  radius: 16,
                 ),
-                const Icon(Icons.chevron_right, color: AppColors.textSecondary),
+                const SizedBox(height: 10),
+                Text(
+                  prenda.description,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+                ),
+                if (detail.isNotEmpty)
+                  Text(
+                    detail,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      color: AppColors.textSecondary,
+                      fontSize: 13,
+                    ),
+                  ),
+                const Spacer(),
+                const SizedBox(height: 8),
+                StockBadge(
+                  quantity: prenda.totalStock,
+                  level: prenda.stockLevel,
+                  compact: true,
+                ),
               ],
             ),
           ),

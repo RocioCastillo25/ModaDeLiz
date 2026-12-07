@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import '../../core/theme/app_colors.dart';
-import '../../shared/brand_logo.dart';
 import '../../shared/glass_card.dart';
 import '../../shared/notification_badge.dart';
 import '../notificaciones/notificaciones_view_model.dart';
@@ -197,17 +196,22 @@ class _HomeViewState extends State<HomeView> {
     );
   }
 
+  Widget _tileAt(HomeViewModel vm, int index) {
+    final section = vm.sections[index];
+    return _SectionTile(
+      section: section,
+      onTap: widget.onOpenSection == null
+          ? null
+          : () => widget.onOpenSection!(section.id),
+    );
+  }
+
   Widget _buildScrollable(HomeViewModel vm) {
     return ListView(
       padding: const EdgeInsets.fromLTRB(24, 24, 24, 8),
       children: [
         Row(
           children: [
-            const GlassCard(
-              padding: EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-              child: BrandLogo(height: 44),
-            ),
-            const SizedBox(width: 12),
             // Se reduce solo si no cabe, para no cortarse en pantallas pequeñas.
             const Expanded(
               child: FittedBox(
@@ -255,18 +259,30 @@ class _HomeViewState extends State<HomeView> {
             ],
           ),
         ),
-        const SizedBox(height: 24),
+        const SizedBox(height: 20),
+        if (vm.sections.any((x) => x.id == HomeSectionId.search && x.enabled))
+          _SearchBar(onTap: () => widget.onOpenSection?.call(HomeSectionId.search)),
+        const SizedBox(height: 20),
         const Text(
           'Secciones',
           style: TextStyle(color: AppColors.textSecondary, fontSize: 16),
         ),
         const SizedBox(height: 8),
-        for (final section in vm.sections) ...[
-          _SectionTile(
-            section: section,
-            onTap: widget.onOpenSection == null
-                ? null
-                : () => widget.onOpenSection!(section.id),
+        // Cuadrícula de dos columnas, como en el ejemplo de diseño.
+        for (var i = 0; i < vm.sections.length; i += 2) ...[
+          IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Expanded(child: _tileAt(vm, i)),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: i + 1 < vm.sections.length
+                      ? _tileAt(vm, i + 1)
+                      : const SizedBox.shrink(),
+                ),
+              ],
+            ),
           ),
           const SizedBox(height: 12),
         ],
@@ -353,34 +369,77 @@ class _SectionTile extends StatelessWidget {
           borderRadius: BorderRadius.circular(24),
           onTap: section.enabled ? onTap : null,
           child: GlassCard(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 18),
-          child: Row(
-            children: [
-              Icon(_icon, color: AppColors.violet),
-              const SizedBox(width: 14),
-              Expanded(
-                child: Text(
-                  section.title,
-                  style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600),
-                ),
-              ),
-              if (hint == null && section.enabled)
-                const Icon(Icons.chevron_right, color: AppColors.textSecondary),
-              if (hint != null)
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 18),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                  width: 56,
+                  height: 56,
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(20),
-                    border: Border.all(color: AppColors.amber),
+                    color: AppColors.pinkSoft.withValues(alpha: 0.35),
+                    shape: BoxShape.circle,
                   ),
-                  child: Text(
-                    hint,
-                    style: const TextStyle(color: AppColors.amber, fontSize: 12),
-                  ),
+                  child: Icon(_icon, size: 28, color: AppColors.violet),
                 ),
-            ],
+                const SizedBox(height: 12),
+                Text(
+                  section.title,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+                ),
+                if (hint != null) ...[
+                  const SizedBox(height: 8),
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(20),
+                      border: Border.all(color: AppColors.amber),
+                    ),
+                    child: Text(
+                      hint,
+                      style: const TextStyle(color: AppColors.amber, fontSize: 12),
+                    ),
+                  ),
+                ],
+              ],
+            ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// Buscador en píldora: al tocarlo abre la búsqueda de prendas.
+class _SearchBar extends StatelessWidget {
+  const _SearchBar({required this.onTap});
+
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      label: 'Abrir la búsqueda de prendas',
+      button: true,
+      excludeSemantics: true,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(32),
+        onTap: onTap,
+        child: const GlassCard(
+          padding: EdgeInsets.symmetric(horizontal: 18, vertical: 16),
+          child: Row(
+            children: [
+              Icon(Icons.search, color: AppColors.pinkText),
+              SizedBox(width: 12),
+              Expanded(
+                child: Text(
+                  'Nombre, talla, color o código',
+                  style: TextStyle(color: AppColors.textSecondary, fontSize: 16),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

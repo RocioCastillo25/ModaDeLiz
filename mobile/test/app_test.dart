@@ -170,6 +170,11 @@ void main() {
     await tester.tap(find.text('Jeans skinny azul'));
     await tester.pumpAndSettle();
     expect(find.text('Ficha de prenda'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Tu sucursal'),
+      300,
+      scrollable: find.byType(Scrollable).last,
+    );
     expect(find.text('Tu sucursal'), findsOneWidget,
         reason: 'la sucursal del usuario aparece destacada');
     expect(find.text('Zacatlán'), findsWidgets);
@@ -231,6 +236,15 @@ void main() {
     expect(find.textContaining('ahora hay 3 piezas en Zacatlán'), findsOneWidget);
 
     await tester.tap(find.text('Listo'));
+    await tester.pumpAndSettle();
+    // La tabla se construye al desplazar: se baja la lista de la ficha.
+    await tester.drag(
+      find.descendant(
+        of: find.byType(RefreshIndicator),
+        matching: find.byType(Scrollable),
+      ).first,
+      const Offset(0, -400),
+    );
     await tester.pumpAndSettle();
     expect(find.text('3 · Disponible'), findsWidgets,
         reason: 'la ficha se actualiza con la existencia que devolvió la API');
@@ -338,6 +352,8 @@ void main() {
     testWidgets('desde el inicio se abre la ayuda con la versión y se puede volver', (tester) async {
       _phoneSize(tester);
       await _signIn(tester);
+      await tester.ensureVisible(find.text('Ayuda'));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Ayuda'));
       await tester.pumpAndSettle();
       expect(find.text('Buscar una prenda'), findsOneWidget);
@@ -420,6 +436,8 @@ void main() {
     testWidgets('un traspaso rechazado indica quién lo rechazó, no "Aprobó"', (tester) async {
       _phoneSize(tester);
       await _signIn(tester);
+      await tester.ensureVisible(find.text('Mis solicitudes'));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Mis solicitudes'));
       await tester.pumpAndSettle();
       await tester.tap(find.textContaining('Falda plisada rosa'));
@@ -438,6 +456,8 @@ void main() {
     testWidgets('"Mis solicitudes" muestra las del usuario, filtra y abre el detalle', (tester) async {
       _phoneSize(tester);
       await _signIn(tester);
+      await tester.ensureVisible(find.text('Mis solicitudes'));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Mis solicitudes'));
       await tester.pumpAndSettle();
       expect(find.text('Mis solicitudes'), findsOneWidget);
@@ -617,6 +637,8 @@ void main() {
     Future<void> openScanner(WidgetTester tester) async {
       _phoneSize(tester);
       await _signIn(tester);
+      await tester.ensureVisible(find.text('Escanear código'));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Escanear código'));
       await tester.pumpAndSettle();
     }

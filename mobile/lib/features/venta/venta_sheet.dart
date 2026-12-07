@@ -78,6 +78,14 @@ class _VentaSheetState extends State<VentaSheet> {
     }
   }
 
+  /// Suma o resta una pieza a la cantidad escrita (nunca baja de 1).
+  void _step(int delta) {
+    final current = int.tryParse(_quantity.text) ?? 0;
+    final next = (current + delta).clamp(1, 999999);
+    _quantity.text = '$next';
+    _vm.setQuantity('$next');
+  }
+
   List<Widget> _editing() {
     if (_vm.selected == null) {
       return [
@@ -108,8 +116,19 @@ class _VentaSheetState extends State<VentaSheet> {
         inputFormatters: [FilteringTextInputFormatter.digitsOnly],
         textInputAction: TextInputAction.done,
         onChanged: _vm.setQuantity,
+        textAlign: TextAlign.center,
         decoration: InputDecoration(
           labelText: 'Cantidad de piezas',
+          prefixIcon: IconButton(
+            tooltip: 'Quitar una pieza',
+            icon: const Icon(Icons.remove),
+            onPressed: () => _step(-1),
+          ),
+          suffixIcon: IconButton(
+            tooltip: 'Agregar una pieza',
+            icon: const Icon(Icons.add),
+            onPressed: () => _step(1),
+          ),
           errorText: _vm.quantityError,
           helperText: _vm.quantityWarning,
           helperStyle: const TextStyle(color: AppColors.amber),

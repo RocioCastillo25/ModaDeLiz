@@ -495,3 +495,22 @@ Las capturas del Realme RMX3890 ya incluyen el vidrio al 60 % mezclado con el de
 **Conclusión:** con el vidrio, los fondos reales quedan más claros que el rosa puro, así que los contrastes reales son iguales o mejores que los teóricos de la sección 3. El caso más ajustado es el rosa de texto sobre el fondo rosa de arriba (4,74:1); conviene no usarlo para texto pequeño sobre esa zona.
 
 **Límite de la medición:** una captura no refleja el brillo físico de la pantalla ni el reflejo del sol. Para eso hace falta mirar el teléfono con luz fuerte.
+
+---
+
+## 11. Adaptación de las imágenes de ejemplo (6 de diciembre de 2026)
+
+Se tomaron como referencia dos imágenes de la carpeta `ejemplos/` (una app de rifas en rosa pastel y una tienda de moda en lavanda). Se conservó la paleta rosa pastel y blanco de `docs/reglas.md`, y se descartó todo lo que no aplica: precios, carrito, pago, contadores de rifas y tarjetas de crédito. Solo cambia lo visual; no cambia la lógica ni las llamadas a la API.
+
+| Pantalla | Cambio |
+|---|---|
+| Principal | Buscador en píldora y accesos en cuadrícula de dos columnas, con el ícono en un círculo rosa suave. Sin logo: solo el nombre "CheckLizz" |
+| Inicio de sesión | Sin logo sobre el nombre de la app |
+| Resultados de búsqueda | Tarjetas de prenda en dos columnas, con la foto arriba, el nombre y la existencia |
+| Ficha de prenda | Foto a lo ancho y botones "Descontar piezas" y "Solicitar traspaso" fijos al pie |
+| Venta | Botones − y + junto a la cantidad (mínimo 1) |
+| Logo e ícono | Logo nuevo con transparencia (sin fondo). Ícono adaptativo de Android con el logo dentro de la zona segura |
+
+**No se adoptó:** la barra inferior con botón central (repetiría los accesos de la pantalla principal) ni la selección de tallas y colores con chips (la ficha muestra la existencia por sucursal, no es un selector).
+
+**Verificación:** 457 pruebas pasan y el análisis no reporta problemas. Se revisaron la pantalla principal, la búsqueda, la ficha y el inicio de sesión en el Realme RMX3890. El contador de la hoja de venta solo está cubierto por pruebas; falta verlo en el teléfono.
