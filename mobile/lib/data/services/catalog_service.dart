@@ -47,7 +47,8 @@ class CatalogService {
       '/ventas',
       data: {'idInventario': stockId, 'cantidad': quantity},
     );
-    return StockItemDto.fromJson(json);
+    // La API devuelve la fila de inventario sin el nombre de la sucursal.
+    return StockItemDto.fromJson(json, requireBranchName: false);
   }
 
   /// `GET /sucursales`.

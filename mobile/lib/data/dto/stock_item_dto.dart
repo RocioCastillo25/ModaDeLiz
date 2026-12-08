@@ -21,10 +21,20 @@ class StockItemDto {
 
   /// Crea el DTO desde el JSON. Si falta un dato, falla con
   /// [CatalogFailureType.server].
-  factory StockItemDto.fromJson(Map<String, dynamic> json) {
+  ///
+  /// La respuesta de una venta devuelve la fila de inventario sin el nombre de
+  /// la sucursal; en ese caso se pasa `requireBranchName: false` y el nombre
+  /// queda vacío para que quien llama lo complete.
+  factory StockItemDto.fromJson(
+    Map<String, dynamic> json, {
+    bool requireBranchName = true,
+  }) {
     final id = json['id'];
     final branchId = json['id_sucursal'];
-    final branchName = json['sucursal'];
+    final rawBranchName = json['sucursal'];
+    final String? branchName = rawBranchName is String
+        ? rawBranchName
+        : (requireBranchName ? null : '');
     final size = json['talla'];
     final color = json['color'];
     final quantity = json['cantidad'];
