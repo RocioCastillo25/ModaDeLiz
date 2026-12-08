@@ -81,6 +81,25 @@ export function accionesDisponibles(usuario, traspaso) {
     .map((estado) => ({ estado, ...ACCIONES[estado] }));
 }
 
+// Estados que todavía no terminan (en curso)
+export const ABIERTOS = ['SOLICITADO', 'APROBADO', 'EN_CAMINO'];
+
+// Vistas del filtro de estado que no son un estado de la API: se calculan en la página.
+export const VISTAS = {
+  accion: 'Esperan tu acción',
+  abiertos: 'En curso (sin cerrar)',
+};
+
+/** Estado que se pide a la API: las vistas traen todos y se filtran aquí. */
+export const estadoParaApi = (estado) => (estado in VISTAS ? '' : estado);
+
+/** Aplica la vista (accion o abiertos) a la lista; con un estado normal la deja igual. */
+export function filtrarPorVista(usuario, lista, estado) {
+  if (estado === 'accion') return lista.filter((t) => accionesDisponibles(usuario, t).length > 0);
+  if (estado === 'abiertos') return lista.filter((t) => ABIERTOS.includes(t.estado));
+  return lista;
+}
+
 export const totalPiezas = (traspaso) => (traspaso.detalle || []).reduce((suma, d) => suma + d.cantidad, 0);
 
 /** Qué falta para avanzar, para quien no puede actuar; null si el traspaso ya terminó. */

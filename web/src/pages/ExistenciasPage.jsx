@@ -88,7 +88,7 @@ export default function ExistenciasPage() {
       {filas.datos && visibles.length === 0 && <Vacio texto="No hay existencias con estos filtros." />}
       {filas.datos && visibles.length > 0 && (
         <div className="tabla-contenedor tarjeta">
-          <table>
+          <table className="tabla-existencias">
             <thead>
               <tr><th>Código</th><th>Prenda</th><th>Sucursal</th><th>Talla</th><th>Color</th><th className="num">Piezas</th><th><span className="oculto-visual">Historial</span></th></tr>
             </thead>

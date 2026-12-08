@@ -49,11 +49,11 @@ export default function InicioPage() {
       {r && (
         <>
           <div className="resumen">
-            <Link to="/traspasos" className={`tarjeta cifra enlace-cifra${r.porAtender.length ? ' atender' : ''}`}>
+            <Link to="/traspasos?estado=accion" className={`tarjeta cifra enlace-cifra${r.porAtender.length ? ' atender' : ''}`}>
               <span className="cifra-valor">{r.porAtender.length}</span>
               <span className="cifra-etiqueta">Traspasos esperan tu acción</span>
             </Link>
-            <Link to="/traspasos" className="tarjeta cifra enlace-cifra">
+            <Link to="/traspasos?estado=abiertos" className="tarjeta cifra enlace-cifra">
               <span className="cifra-valor">{r.enCurso.length}</span>
               <span className="cifra-etiqueta">Traspasos en curso</span>
             </Link>
@@ -71,7 +71,7 @@ export default function InicioPage() {
             <div className="tarjeta panel-inicio">
               <div className="panel-cabeza">
                 <h2>Traspasos que esperan tu acción</h2>
-                <Link to="/traspasos">Ver todos</Link>
+                <Link to="/traspasos?estado=accion">Ver todos</Link>
               </div>
               {r.porAtender.length === 0 ? (
                 <p className="texto-secundario panel-vacio">Nada pendiente. ¡Todo al día!</p>

@@ -1,6 +1,6 @@
 // Página de inicio: lo que la persona debe atender hoy, sin interfaz.
 // Junta traspasos (los que esperan su acción) y existencias (agotadas y con stock bajo).
-import { accionesDisponibles, totalPiezas } from './traspasos.js';
+import { ABIERTOS, accionesDisponibles, totalPiezas } from './traspasos.js';
 import { esAgotada, esBaja } from './existencias.js';
 
 /** "Buenos días" hasta las 12, "Buenas tardes" hasta las 19, luego "Buenas noches". */
@@ -26,7 +26,7 @@ export function resumenInicio({ usuario, traspasos = [], inventario = [] }) {
   const porAtender = traspasos
     .filter((t) => accionesDisponibles(usuario, t).length > 0)
     .sort((a, b) => a.fecha_solicitud.localeCompare(b.fecha_solicitud));
-  const enCurso = traspasos.filter((t) => ['SOLICITADO', 'APROBADO', 'EN_CAMINO'].includes(t.estado));
+  const enCurso = traspasos.filter((t) => ABIERTOS.includes(t.estado));
   const agotadas = inventario.filter(esAgotada);
   const bajas = inventario.filter(esBaja);
   const criticas = [...agotadas, ...bajas].sort((a, b) => a.cantidad - b.cantidad
