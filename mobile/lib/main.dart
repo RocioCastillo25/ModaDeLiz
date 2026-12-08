@@ -49,26 +49,40 @@ Future<void> main() async {
       home: getIt<HomeViewModel>(),
       notifications: getIt<NotificacionesViewModel>(),
       push: getIt<PushViewModel>(),
-      features: FeatureFactory(
-        createSearch: () => getIt<BusquedaViewModel>(),
-        createFicha: () => getIt<FichaViewModel>(),
-        createSale: (prendaId, options) =>
-            getIt<VentaViewModel>(param1: prendaId, param2: options),
-        createScannerService: () => getIt<BarcodeScannerService>(),
-        createScanner: (scanner) =>
-            getIt<EscanerViewModel>(param1: scanner),
-        createRequest: (ficha, ownBranchId) =>
-            getIt<SolicitudViewModel>(param1: ficha, param2: ownBranchId),
-        createTransferList: (mode) =>
-            getIt<MisSolicitudesViewModel>(param1: mode),
-        createTransferDetail: (id, initial) =>
-            getIt<TraspasoDetalleViewModel>(param1: id, param2: initial),
-        createHelp: () => getIt<AyudaViewModel>(),
-        createChangePassword: () => getIt<ChangePasswordViewModel>(),
-        createForgotPassword: () => getIt<ForgotPasswordViewModel>(),
-        createRequestAccount: () => getIt<RequestAccountViewModel>(),
-      ),
+      features: buildFeatures(getIt, useMock: AppConfig.useMock),
       showDemoHint: AppConfig.useMock,
     ),
+  );
+}
+
+/// Arma las pantallas que ofrece la app.
+///
+/// Las opciones de cuenta (cambiar y recuperar contraseña, solicitar cuenta)
+/// solo se ofrecen en modo de prueba: la API todavía no tiene esas rutas
+/// (ver `docs/propuesta-contrasenas.md`).
+FeatureFactory buildFeatures(GetIt getIt, {required bool useMock}) {
+  return FeatureFactory(
+    createSearch: () => getIt<BusquedaViewModel>(),
+    createFicha: () => getIt<FichaViewModel>(),
+    createSale: (prendaId, options) =>
+        getIt<VentaViewModel>(param1: prendaId, param2: options),
+    createScannerService: () => getIt<BarcodeScannerService>(),
+    createScanner: (scanner) => getIt<EscanerViewModel>(param1: scanner),
+    createRequest: (ficha, ownBranchId) =>
+        getIt<SolicitudViewModel>(param1: ficha, param2: ownBranchId),
+    createTransferList: (mode) =>
+        getIt<MisSolicitudesViewModel>(param1: mode),
+    createTransferDetail: (id, initial) =>
+        getIt<TraspasoDetalleViewModel>(param1: id, param2: initial),
+    createHelp: () => getIt<AyudaViewModel>(),
+    createChangePassword: useMock
+        ? () => getIt<ChangePasswordViewModel>()
+        : null,
+    createForgotPassword: useMock
+        ? () => getIt<ForgotPasswordViewModel>()
+        : null,
+    createRequestAccount: useMock
+        ? () => getIt<RequestAccountViewModel>()
+        : null,
   );
 }
