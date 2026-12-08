@@ -128,8 +128,8 @@
 
 - [X] T030 [US5] Crear la feature de ayuda con View y `AyudaViewModel` (`ChangeNotifier`) en `mobile/lib/features/ayuda/`, registrar el ViewModel mediante `get_it` en `mobile/lib/core/di/service_locator.dart`, y cubrir búsqueda, escaneo, descuento, solicitud de traspaso y versión. Obtener la versión de `String.fromEnvironment('APP_VERSION')`, con el mismo valor que `--build-name` y sin añadir dependencias.
 - [X] T031 [US5] Añadir acceso a Ayuda desde la navegación existente en `mobile/lib/features/home/` y registrar/integrar la ruta mediante el mecanismo de navegación existente en `mobile/lib/`.
-- [ ] T032 [US5] Confirmar que `mobile/android/app/src/debug/AndroidManifest.xml` mantiene `usesCleartextTraffic` y que el APK de depuración se conecta por HTTP a la IP local; no cambiar la firma ni crear keystore.
-- [ ] T033 [US5] Actualizar `mobile/README.md` con pasos de compilación de depuración usando `APP_VERSION` igual a `--build-name`, `USE_MOCK=false` y las URL `http://<IP>`; documentar iPhone como pendiente de Mac y la entrega directa del APK.
+- [ ] T032 [US5] Confirmar que `mobile/android/app/src/debug/AndroidManifest.xml` mantiene `usesCleartextTraffic` y que el APK de depuración se conecta por HTTP a la IP local; no cambiar la firma ni crear keystore. *(Manifiesto verificado el 6 de diciembre: `usesCleartextTraffic` sigue en `src/debug`. Falta la conexión HTTP real a la IP local, que se comprueba en T034.)*
+- [x] T033 [US5] Actualizar `mobile/README.md` con pasos de compilación de depuración usando `APP_VERSION` igual a `--build-name`, `USE_MOCK=false` y las URL `http://<IP>`; documentar iPhone como pendiente de Mac y la entrega directa del APK.
 - [ ] T034 [US5] Compilar el APK de depuración, verificar versión, hash, instalación y arranque; entregarlo de forma directa. Registrar en `docs/evidencia/sprint-4-movil/entrega-android.md` versión, hash, instrucciones y la IP/puertos usados (dato no secreto), nunca contraseñas ni tokens.
 
 **Punto de control**: T034 está bloqueada hasta completar T002 y T003. No entregar un build demo ni uno que apunte a otra dirección.
@@ -140,12 +140,12 @@
 
 **Propósito**: demostrar que los sprints anteriores siguen funcionando y consolidar evidencia de aceptación.
 
-- [ ] T035 [P] Ejecutar la regresión de login, búsqueda, escáner, ficha, venta, traspaso y avisos en `mobile/`; adjuntar resumen de `flutter analyze` y `flutter test` a `docs/evidencia/sprint-4-movil/regresion.md`.
+- [x] T035 [P] Ejecutar la regresión de login, búsqueda, escáner, ficha, venta, traspaso y avisos en `mobile/`; adjuntar resumen de `flutter analyze` y `flutter test` a `docs/evidencia/sprint-4-movil/regresion.md`.
 - [ ] T036 Verificar que una modificación confirmada del mismo inventario se ve desde otra sesión con permiso sobre la sucursal afectada, y que dos ventas concurrentes de la última pieza sobre ese mismo inventario no dejan existencia negativa. Registrar el resultado del sistema y ambos clientes en `docs/evidencia/sprint-4-movil/concurrencia-inventario.md`; si no puede probarse, dejarlo bloqueado, sin simular aprobación.
 - [ ] T037 [P] Completar la matriz de criterios SC-001–SC-009, incluidos los tiempos de 20 operaciones y los cinco intentos de usabilidad, los dispositivos cubiertos, límites conocidos y pendiente iPhone en `docs/evidencia/sprint-4-movil/cierre.md`.
 - [ ] T038 Ejecutar de principio a fin `specs/004-cierre-entrega-movil/quickstart.md`, actualizar la documentación que diverja y confirmar que no se incorporaron secretos, cuentas personales ni URL con credenciales al repositorio.
 - [X] T039 [P] Añadir pruebas para estados de carga, contenido vacío, contenido disponible y error en las pantallas que consultan información; verificar ViewModels/widgets afectados en `mobile/test/features/` y registrar cualquier excepción de flujo en `docs/evidencia/sprint-4-movil/estados-pantalla.md`.
-- [ ] T040 [P] Si Firebase y el envío push están disponibles, verificar recepción y apertura de una notificación push en Android; si no, documentar el bloqueo y comprobar que avisos internos siguen funcionando. Registrar el resultado en `docs/evidencia/sprint-4-movil/push.md` sin tokens ni datos sensibles.
+- [x] T040 [P] Si Firebase y el envío push están disponibles, verificar recepción y apertura de una notificación push en Android; si no, documentar el bloqueo y comprobar que avisos internos siguen funcionando. Registrar el resultado en `docs/evidencia/sprint-4-movil/push.md` sin tokens ni datos sensibles.
 - [X] T041 [P] Añadir prueba unitaria de `AyudaViewModel` sin interfaz en `mobile/test/features/ayuda/ayuda_view_model_test.dart`; comprobar contenido de ayuda y versión configurada.
 
 ---

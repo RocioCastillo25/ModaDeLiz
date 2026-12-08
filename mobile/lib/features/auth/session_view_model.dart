@@ -7,7 +7,7 @@ import '../../data/repositories/auth_repository.dart';
 enum SessionStatus { restoring, authenticated, unauthenticated }
 
 /// Avisos que se muestran al volver al inicio de sesión.
-enum SessionNotice { expired }
+enum SessionNotice { expired, passwordChanged }
 
 /// ViewModel de la sesión: decide si se muestra el inicio de sesión o la
 /// pantalla principal. No conoce widgets.
@@ -60,6 +60,17 @@ class SessionViewModel extends ChangeNotifier {
     } finally {
       _runCleanups();
       _notice = null;
+      _setUnauthenticated();
+    }
+  }
+
+  /// Tras cambiar la contraseña se cierra la sesión: se entra con la nueva.
+  Future<void> logoutAfterPasswordChange() async {
+    try {
+      await _repository.logout();
+    } finally {
+      _runCleanups();
+      _notice = SessionNotice.passwordChanged;
       _setUnauthenticated();
     }
   }

@@ -13,6 +13,9 @@ import 'features/ficha_prenda/ficha_view_model.dart';
 import 'data/services/barcode_scanner_service.dart';
 import 'features/escaner/escaner_view_model.dart';
 import 'features/ayuda/ayuda_view_model.dart';
+import 'features/cuenta/change_password_view_model.dart';
+import 'features/cuenta/forgot_password_view_model.dart';
+import 'features/cuenta/request_account_view_model.dart';
 import 'features/notificaciones/notificaciones_view_model.dart';
 import 'features/notificaciones/push_view_model.dart';
 import 'features/traspasos/mis_solicitudes_view_model.dart';
@@ -61,6 +64,9 @@ Future<void> main() async {
         createTransferDetail: (id, initial) =>
             getIt<TraspasoDetalleViewModel>(param1: id, param2: initial),
         createHelp: () => getIt<AyudaViewModel>(),
+        createChangePassword: () => getIt<ChangePasswordViewModel>(),
+        createForgotPassword: () => getIt<ForgotPasswordViewModel>(),
+        createRequestAccount: () => getIt<RequestAccountViewModel>(),
       ),
       showDemoHint: AppConfig.useMock,
     ),
