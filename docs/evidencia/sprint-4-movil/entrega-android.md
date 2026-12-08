@@ -38,7 +38,14 @@ flutter build apk --debug --build-name=1.0.0 --build-number=1 --dart-define=APP_
 | Instalar y abrir el APK | Empleado | Pasa | Arranca sin errores. |
 | Pantalla de inicio de sesión | Empleado | Pasa | No aparece "Modo de prueba". |
 | Iniciar sesión con el sistema real | Empleado | Pasa | Llega a la pantalla principal con nombre, rol y sucursal reales y su solicitud de traspaso. Primero falló; ver hallazgo 1. |
-| Buscar, escanear, ficha, descuento, traspaso, avisos y cierre de sesión | — | No probado | Pendiente en la ronda con la dueña. |
+| Buscar una prenda | Empleado | Pasa | «Jeans» filtra el catálogo real a «Jeans tiro alto». |
+| Abrir la ficha y ver existencias | Empleado | Pasa | Muestra la existencia por sucursal y marca «Tu sucursal». |
+| Descontar una pieza | Empleado | Pasa con el APK corregido | Con el APK anterior falló; ver hallazgo 3. Después: «Venta registrada, ahora hay 2 piezas en Huauchinango» y la ficha se actualiza. |
+| Ver la señal de existencia baja | Empleado | Pasa | «2 · Stock bajo» con ícono, no solo color. |
+| Solicitar un traspaso | Empleado | Pasa | Traspaso #1, de Ahuazotepec a Huauchinango, estado Solicitado; la API lo confirma. |
+| Ver avisos | Empleado | Pasa | Tras aprobarlo como administradora por la API, aparece «Tu solicitud de traspaso #1 fue aprobada». |
+| Escanear un código conocido y uno desconocido | — | No probado | Falta una etiqueta física. |
+| Gerente y administradora en el teléfono, cerrar sesión y sesión vencida | — | No probado | Los permisos de ambos roles solo se comprobaron por la API (la administradora lista usuarios, el gerente recibe 403). |
 
 ## Hallazgos
 
@@ -46,6 +53,7 @@ flutter build apk --debug --build-name=1.0.0 --build-number=1 --dart-define=APP_
 |---|---|---|---|
 | 1 | El primer inicio de sesión mostró "No pudimos iniciar sesión en este momento". Keycloak emite el token con la IP de la red como emisor y la API lo rechazaba (401, `TOKEN_INVALIDO`) porque esa dirección no estaba en `ALLOWED_ISSUERS`. | Bloqueante hasta corregirlo | Resuelto: se agregó `http://<IP>:8080/realms/checklizz` a `ALLOWED_ISSUERS` en el `.env` y se reinició la API (`docker compose up -d api`). |
 | 2 | Si cambia la IP de la computadora hay que actualizar `ALLOWED_ISSUERS` y volver a compilar el APK. | Menor | Pendiente: fijar la IP (reserva en el router) en la computadora de la tienda. |
+| 3 | Al confirmar una venta, la app mostró «No pudimos confirmar si se descontó» aunque la API sí descontó la pieza. `POST /ventas` devuelve la fila de inventario sin el nombre de la sucursal y la app lo trataba como error. | Bloqueante | Resuelto en el PR #79: la app acepta la respuesta y conserva el nombre de la sucursal. Se verificó en el teléfono con el APK corregido (hash `0BF19E554611B04BB4D1A5B25BCED2ECC108249940EBFFB1F802DC1C79623CA6`, compilado con el PR #76 y esta corrección; el APK final se vuelve a compilar con la IP de la tienda). |
 
 ## Pendiente para la entrega
 
