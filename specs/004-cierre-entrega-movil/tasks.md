@@ -121,7 +121,7 @@
 ### Pruebas para la Historia 5
 
 - [X] T027 [P] [US5] Añadir pruebas de widget para los cuatro temas de ayuda y la versión instalada en `mobile/test/features/ayuda/ayuda_view_test.dart`.
-- [ ] T028 [US5] Verificar en dispositivos Android acordados que el APK instalado muestra la versión, usa el sistema real, se conecta a la IP local y completa el arranque/login; registrar versión, build y hash sin datos sensibles en `docs/evidencia/sprint-4-movil/entrega-android.md`.
+- [ ] T028 [US5] Verificar en dispositivos Android acordados que el APK instalado muestra la versión, usa el sistema real, se conecta a la IP local y completa el arranque/login; registrar versión, build y hash sin datos sensibles en `docs/evidencia/sprint-4-movil/entrega-android.md`. *(Primera ronda registrada el 7 de diciembre en `entrega-android.md`: instalación y login real pasan; falta la ronda con la IP definitiva y la dueña.)*
 - [ ] T029 [US5] Realizar cinco intentos independientes del recorrido principal, uno por cada persona de prueba no participante; verificar que al menos cuatro se completan sin ayuda. La dueña revisa el flujo y registra aceptación o hallazgos en `docs/evidencia/sprint-4-movil/aceptacion-duena.md`.
 
 ### Implementación para la Historia 5
