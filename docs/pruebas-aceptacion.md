@@ -29,11 +29,11 @@ Las pruebas de la web usan el **repositorio simulado** (`mockRepository.js`), qu
 | Página web | `cd web && npm test` | 120 (24 grupos) | **120 pasan**, 0 fallan (6 dic) | `evidencia/entrega/pruebas-web-6-dic.txt` |
 | Página web (compilación) | `cd web && npm run build` | — | Compila sin errores | `evidencia/entrega/build-web.txt` |
 | API | `cd api && npm test` con PostgreSQL | 120 | **120 pasan**, 0 fallan, 0 omitidas | `evidencia/entrega/integracion-3-dic/pruebas-api.txt` |
-| App móvil | `cd mobile && flutter test` | 457 (6 dic) | **457 pasan** con Flutter 3.50.2; `flutter analyze` sin errores ni warnings (32 avisos *info* por `material.dart` obsoleto en esa versión) | `evidencia/entrega/pruebas-app-6-dic.txt` |
+| App móvil | `cd mobile && flutter test` | 488 (8 dic) | **488 pasan** con Flutter 3.47.2; `flutter analyze` sin ningún aviso (con la corrección de la venta, PR #79). El 6 de dic eran 457 · `pruebas-app-6-dic.txt` | `evidencia/entrega/pruebas-app-8-dic.txt` |
 
 > Las pruebas de servicios de la API (traspasos, notificaciones, reportes, fotos, historial) necesitan PostgreSQL y se omiten solas sin base de datos. El 3 de diciembre se corrieron dentro de la imagen de la API con una base temporal creada con `infra/postgres/init`: pasaron las 120, ninguna omitida (P-03). Las cifras de la API son del 3 de diciembre; no incluyen los PR #67, #70 y #71, que agregan sus propias pruebas.
 >
-> Avance desde el 27 de noviembre: la web pasó de 19 a 120 pruebas y la app de 191 a 457.
+> Avance desde el 27 de noviembre: la web pasó de 19 a 120 pruebas y la app de 191 a 488.
 
 ---
 
@@ -58,7 +58,7 @@ Las pruebas de la web usan el **repositorio simulado** (`mockRepository.js`), qu
 | MOV-02 | Ficha de prenda con existencias | Muestra la existencia en las 5 sucursales, destaca la propia y marca agotado o bajo con ícono y texto | Automática (Flutter) + manual | ✅ Aceptada | `sprint-2/06`, `07-*.png`, PR #46 |
 | MOV-03 | Escaneo de código de barras | Al escanear una etiqueta abre la ficha; un código desconocido muestra un aviso; sin permiso de cámara se ofrece la búsqueda manual | Automática (Flutter) + manual con cámara real | ✅ Aceptada | `sprint-2/16` a `25-escaner-*`, PR #49 |
 | MOV-04 | Descuento de stock por venta | El empleado descuenta piezas solo de su sucursal; la existencia nunca queda negativa; un doble toque no descuenta dos veces | Automática (Flutter) + manual + sistema completo | ✅ Aceptada | `sprint-2/09` a `15-*.png`, PR #49; venta simultánea con la base real (P-02) · `evidencia/entrega/sistema-completo-4-dic/resultados.txt` |
-| MOV-05 | Solicitud de traspasos desde la app | El empleado pide piezas a otra sucursal y ve el estado de su solicitud | Automática (Flutter) + manual con datos de ejemplo | 🟡 Parcial | PR #66 (fusionado el 6 dic): solicitud, «Mis solicitudes», detalle y avisos dentro de la app probados en un teléfono con datos de ejemplo · `evidencia/sprint-3/`. Falta probarlo con la API real. La entrega usa solo avisos dentro de la app; el push queda aplazado |
+| MOV-05 | Solicitud de traspasos desde la app | El empleado pide piezas a otra sucursal y ve el estado de su solicitud | Automática (Flutter) + manual con la API real | ✅ Aceptada en la app | PR #66: solicitud, «Mis solicitudes», detalle y avisos probados con datos de ejemplo · `evidencia/sprint-3/`. El 8 dic, en un teléfono con la API real: traspaso #1 de Ahuazotepec a Huauchinango en estado Solicitado y, al aprobarlo, el aviso «Tu solicitud de traspaso #1 fue aprobada» · `evidencia/sprint-4-movil/entrega-android.md`. Falta ver ese traspaso en la pantalla de la web (la API ya lo entrega a la administradora). La entrega usa solo avisos dentro de la app; el push queda aplazado |
 
 ## 3. Página web
 

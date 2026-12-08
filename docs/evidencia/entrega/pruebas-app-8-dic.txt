@@ -1,0 +1,9 @@
+Flutter 3.47.2 (stable) · 8 de diciembre de 2026 · develop 36e1224 + corrección de la venta (PR #79, 15dd16b)
+
+== flutter analyze
+No issues found!
+
+== flutter test
+00:16 +488: All tests passed!
+
+Incluye 2 pruebas nuevas: la respuesta real de POST /ventas (sin el nombre de la sucursal) en el servicio y en el ViewModel de la venta.

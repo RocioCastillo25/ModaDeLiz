@@ -38,13 +38,13 @@
 ### Pruebas para la Historia 1
 
 - [X] T008 [P] [US1] Añadir pruebas de selección del repositorio real con `USE_MOCK=false` y de no exposición de datos de demo en `mobile/test/core/service_locator_test.dart` y `mobile/test/app_test.dart`.
-- [ ] T009 [US1] Con los recorridos de traspasos y avisos del Sprint 3 ya integrados en `develop`, ejecutar en Android la prueba de aceptación por rol contra la API y Keycloak locales (HTTP) para login, inventario, ficha, venta, traspaso y avisos; registrar resultados en `docs/evidencia/sprint-4-movil/aceptacion-sistema-real.md`.
+- [ ] T009 [US1] Con los recorridos de traspasos y avisos del Sprint 3 ya integrados en `develop`, ejecutar en Android la prueba de aceptación por rol contra la API y Keycloak locales (HTTP) para login, inventario, ficha, venta, traspaso y avisos; registrar resultados en `docs/evidencia/sprint-4-movil/aceptacion-sistema-real.md`. *(Ronda parcial el 8 de diciembre con la API real en un teléfono: login, búsqueda, ficha, descuento, traspaso y avisos del empleado pasan; faltan escáner, gerente y administradora en el teléfono. Detalle en `docs/evidencia/sprint-4-movil/entrega-android.md`.)*
 - [ ] T010 [US1] Verificar que un cambio confirmado se ve tras una nueva consulta y que una respuesta 403 informa falta de permiso conservando la sesión; registrar evidencia y cualquier defecto en el informe de T009.
 
 ### Implementación para la Historia 1
 
-- [ ] T011 [US1] Corregir únicamente defectos móviles de configuración/consumo real necesarios para cumplir los escenarios, dentro de `mobile/lib/core/`, `mobile/lib/data/` o `mobile/lib/features/`; no modificar contratos ni servicios del servidor.
-- [ ] T012 [US1] Completar las pruebas fallidas de selección real, refresco de datos y conservación de sesión en `mobile/test/core/`, `mobile/test/data/` o las pruebas de feature correspondientes, sin duplicar reglas de autorización del servidor.
+- [x] T011 [US1] Corregir únicamente defectos móviles de configuración/consumo real necesarios para cumplir los escenarios, dentro de `mobile/lib/core/`, `mobile/lib/data/` o `mobile/lib/features/`; no modificar contratos ni servicios del servidor. *(Defecto corregido el 8 de diciembre: `POST /ventas` devuelve la existencia sin el nombre de la sucursal y la app lo trataba como error; PR #79.)*
+- [x] T012 [US1] Completar las pruebas fallidas de selección real, refresco de datos y conservación de sesión en `mobile/test/core/`, `mobile/test/data/` o las pruebas de feature correspondientes, sin duplicar reglas de autorización del servidor. *(Pruebas agregadas en el PR #79: respuesta real de la venta en el servicio y en el ViewModel; 488 pruebas pasan.)*
 
 **Punto de control**: los recorridos de ambos roles deben mostrar datos reales y las mutaciones confirmadas deben reflejarse al consultar de nuevo.
 
