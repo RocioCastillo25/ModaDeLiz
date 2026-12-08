@@ -46,11 +46,17 @@ La primera vez puede tardar varios minutos (descarga de imágenes y Keycloak imp
 
 **Si ya habías levantado el proyecto antes** (tu base de datos ya existe): los scripts de `infra/postgres/init/` solo corren la primera vez. Si la versión nueva trae un script que no tienes (por ejemplo `04_dispositivos.sql`), aplícalo a mano sin borrar datos:
 
-```bash
-docker exec -i checklizz-postgres psql -U checklizz -d checklizz < infra/postgres/init/04_dispositivos.sql
+En PowerShell:
+
+```powershell
+Get-Content infra/postgres/init/04_dispositivos.sql | docker exec -i checklizz-postgres psql -U checklizz -d checklizz
 ```
 
+En Git Bash también se puede usar `docker exec -i checklizz-postgres psql -U checklizz -d checklizz < infra/postgres/init/04_dispositivos.sql`.
+
 Con un `git clone` nuevo y volúmenes vacíos no hace falta: se aplican solos.
+
+**Si la computadora ya tenía el proyecto levantado**, clonar en otra carpeta no empieza de cero: Docker usa siempre el mismo nombre de proyecto (`checklizz`), así que el clon nuevo reutiliza los mismos contenedores y la misma base de datos. Para empezar de verdad desde cero hay que borrar antes lo anterior con `docker compose down -v` (**esto borra los datos**).
 
 ### Conectar un teléfono
 
@@ -75,3 +81,11 @@ El teléfono debe estar en la misma red wifi que la computadora.
 
 Para detener el sistema sin perder datos: `docker compose stop`. **No uses `docker compose down -v`**: borra la base de datos.
 
+## Flujo de trabajo (GitFlow)
+
+1. Parte siempre de `develop` actualizada (`git checkout develop && git pull origin develop`).
+2. Crea una rama descriptiva (`feature/...`, `fix/...`, `chore/...`, `docs/...`).
+3. Abre un Pull Request hacia `develop` usando la plantilla y pide al menos una revisión.
+4. Las versiones se publican fusionando `develop` en `main` y etiquetando (`v0.1.0`, `v0.2.0`, …).
+
+Commits en formato [Conventional Commits](https://www.conventionalcommits.org/es/) con la descripción en español.
