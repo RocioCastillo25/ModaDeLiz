@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>CheckLizz · Cartel</title>
+<style>
+  /* Paleta tomada de mobile/lib/core/theme/app_colors.dart */
+  :root {
+    --rosa-fondo: #FFD9EA;
+    --rosa: #D6338A;
+    --rosa-texto: #B8226F;
+    --rosa-suave: #F9A8D4;
+    --violeta: #7C5CE0;
+    --ciruela: #3A1030;
+    --ciruela-2: #6E4C62;
+    --vidrio: rgba(255, 255, 255, .62);
+    --vidrio-borde: rgba(255, 255, 255, .95);
+    --sombra: 0 10px 28px rgba(214, 51, 138, .16);
+  }
+  @page { size: 794px 1219px; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 794px; height: 1219px; }
+  body {
+    font-family: "Segoe UI", system-ui, sans-serif;
+    color: var(--ciruela);
+    background:
+      linear-gradient(rgba(214, 51, 138, .06) 1px, transparent 1px) 0 0 / 30px 30px,
+      linear-gradient(90deg, rgba(214, 51, 138, .06) 1px, transparent 1px) 0 0 / 30px 30px,
+      radial-gradient(ellipse 420px 300px at 50% 36%, rgba(249, 168, 212, .55), transparent 70%),
+      linear-gradient(180deg, var(--rosa-fondo) 0%, #FFEAF3 52%, #FFFFFF 100%);
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    overflow: hidden;
+  }
+  .cartel { height: 1219px; padding: 54px 52px 0; display: flex; flex-direction: column; }
+
+  /* Encabezado */
+  .encabezado { display: flex; justify-content: space-between; align-items: flex-start; height: 190px; }
+  h1 {
+    font-family: "Segoe UI Black", "Segoe UI", sans-serif; font-weight: 900;
+    font-size: 110px; line-height: .98; letter-spacing: -3px; color: var(--rosa);
+  }
+  .etiqueta {
+    display: inline-block; margin-top: 18px; padding: 13px 22px;
+    background: linear-gradient(90deg, #D12F86, #B8226F); color: #fff;
+    font-weight: 700; font-size: 20px; letter-spacing: 3px; border-radius: 6px;
+    box-shadow: 0 8px 18px rgba(184, 34, 111, .28);
+  }
+  .marca { display: flex; flex-direction: column; align-items: flex-end; gap: 16px; }
+  .logo {
+    width: 128px; height: 100px; display: grid; place-items: center;
+    background: var(--vidrio); border: 1.5px solid var(--vidrio-borde); border-radius: 24px; box-shadow: var(--sombra);
+  }
+  .logo img { width: 104px; }
+  .cliente {
+    padding: 6px 14px; white-space: nowrap; border: 1px solid rgba(184, 34, 111, .35); border-radius: 999px;
+    font-size: 11px; letter-spacing: 2px; color: var(--rosa-texto); background: rgba(255, 255, 255, .5);
+  }
+
+  /* Problema, ilustración y solución */
+  .medio { display: grid; grid-template-columns: 1fr 320px 1fr; align-items: start; height: 314px; margin-top: 4px; }
+  .medio h2 { font-size: 27px; font-weight: 700; color: var(--rosa-texto); margin-bottom: 12px; }
+  .medio p { font-size: 20px; line-height: 1.42; font-weight: 400; color: var(--ciruela); }
+  .col-izq { padding-top: 36px; padding-right: 6px; }
+  .col-der { padding-top: 36px; padding-left: 6px; }
+  .medio svg { width: 320px; height: 306px; display: block; }
+
+  h3 { font-size: 24px; font-weight: 700; color: var(--rosa-texto); margin-bottom: 14px; }
+
+  /* En números */
+  .numeros { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .dato {
+    background: var(--vidrio); border: 1.5px solid var(--vidrio-borde); border-radius: 14px; box-shadow: var(--sombra);
+    padding: 18px 12px 16px; text-align: center;
+  }
+  .dato .ico {
+    width: 38px; height: 38px; margin: 0 auto 10px; border-radius: 50%; display: grid; place-items: center;
+    border: 1.5px solid var(--rosa-suave); color: var(--rosa);
+  }
+  .dato .ico svg { width: 18px; height: 18px; }
+  .dato b { display: block; font-size: 46px; line-height: 1; font-weight: 800; letter-spacing: -1px; }
+  .dato span { display: block; margin-top: 8px; font-size: 14px; color: var(--ciruela-2); }
+  .dato.fuerte { background: linear-gradient(135deg, #D12F86, #B8226F); border-color: transparent; color: #fff; }
+  .dato.fuerte .ico { border-color: rgba(255, 255, 255, .85); color: #fff; }
+  .dato.fuerte span { color: rgba(255, 255, 255, .92); }
+
+  /* Hecho con */
+  .hecho { margin-top: 22px; }
+  .tecnologias { display: grid; grid-template-columns: repeat(7, 1fr); gap: 9px; }
+  .tec {
+    background: var(--vidrio); border: 1.5px solid var(--vidrio-borde); border-radius: 12px; box-shadow: var(--sombra);
+    padding: 14px 4px 12px; text-align: center;
+  }
+  .tec .punto { width: 10px; height: 10px; border-radius: 50%; margin: 0 auto 9px; }
+  .tec b { display: block; font-size: 14.5px; font-weight: 700; }
+  .tec span { display: block; margin-top: 3px; font-size: 11px; color: var(--ciruela-2); }
+
+  /* QR */
+  .enlaces { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 22px; }
+  .enlace {
+    display: flex; align-items: center; gap: 18px; padding: 16px;
+    background: var(--vidrio); border: 1.5px solid var(--vidrio-borde); border-radius: 16px; box-shadow: var(--sombra);
+  }
+  .qr { width: 124px; height: 124px; flex: none; padding: 9px; background: #fff; border-radius: 12px; box-shadow: inset 0 0 0 1px rgba(214, 51, 138, .18); }
+  .qr img { width: 100%; height: 100%; display: block; }
+  .enlace b { display: block; font-size: 21px; line-height: 1.2; font-weight: 700; }
+  .enlace span { display: block; margin-top: 8px; font-size: 12.5px; line-height: 1.35; color: var(--ciruela-2); }
+
+  /* Pie */
+  .pie { margin-top: auto; padding: 16px 0 28px; border-top: 1px solid rgba(184, 34, 111, .22); }
+  .pie .linea { font-size: 11.5px; font-weight: 700; letter-spacing: 2.4px; color: var(--rosa-texto); margin-bottom: 7px; }
+  .pie .nombres { font-size: 13px; line-height: 1.5; color: var(--ciruela-2); }
+</style>
+</head>
+<body>
+<main class="cartel">
+
+  <header class="encabezado">
+    <div>
+      <h1>CheckLizz</h1>
+      <div class="etiqueta">INVENTARIO Y TRASPASOS</div>
+    </div>
+    <div class="marca">
+      <div class="logo"><img src="logo.png" alt="Moda D' Liz"></div>
+      <div class="cliente">MODA DE LIZ · 5 SUCURSALES</div>
+    </div>
+  </header>
+
+  <section class="medio">
+    <div class="col-izq">
+      <h2>Problema</h2>
+      <p>El inventario de las 5 tiendas se llevaba en papel o de memoria, y los traspasos se pedían por WhatsApp.</p>
+    </div>
+
+    <!-- Las 5 sucursales conectadas a un solo inventario -->
+    <svg viewBox="0 0 350 335" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cinco sucursales conectadas a un inventario central">
+      <defs>
+        <radialGradient id="nucleo" cx="50%" cy="38%" r="70%">
+          <stop offset="0" stop-color="#F9A8D4"/><stop offset="1" stop-color="#D6338A"/>
+        </radialGradient>
+      </defs>
+      <!-- traspasos entre sucursales -->
+      <polygon points="175,62 275,135 237,252 113,252 75,135" fill="none" stroke="#7C5CE0" stroke-width="1.6" stroke-dasharray="2 7" stroke-linecap="round" opacity=".75"/>
+      <!-- enlaces al inventario central -->
+      <g stroke="#D6338A" stroke-width="1.6" opacity=".55">
+        <line x1="175" y1="165" x2="175" y2="62"/><line x1="175" y1="165" x2="275" y2="135"/>
+        <line x1="175" y1="165" x2="237" y2="252"/><line x1="175" y1="165" x2="113" y2="252"/>
+        <line x1="175" y1="165" x2="75" y2="135"/>
+      </g>
+      <!-- centro -->
+      <circle cx="175" cy="165" r="62" fill="rgba(255,255,255,.55)" stroke="#fff" stroke-width="2"/>
+      <circle cx="175" cy="165" r="46" fill="url(#nucleo)"/>
+      <g fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M175 143 L195 154 L195 176 L175 187 L155 176 L155 154 Z"/>
+        <path d="M155 154 L175 165 L195 154 M175 165 L175 187"/>
+      </g>
+      <!-- sucursales -->
+      <g fill="#fff" stroke="#D6338A" stroke-width="2.5">
+        <circle cx="175" cy="62" r="23" fill="#D6338A" stroke="#fff"/>
+        <circle cx="275" cy="135" r="20"/><circle cx="237" cy="252" r="20"/>
+        <circle cx="113" cy="252" r="20"/><circle cx="75" cy="135" r="20"/>
+      </g>
+      <g fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M165 63 L175 54 L185 63 M168 62 V72 H182 V62"/>
+      </g>
+      <g fill="none" stroke="#D6338A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M266 136 L275 128 L284 136 M269 135 V144 H281 V135"/>
+        <path d="M228 253 L237 245 L246 253 M231 252 V261 H243 V252"/>
+        <path d="M104 253 L113 245 L122 253 M107 252 V261 H119 V252"/>
+        <path d="M66 136 L75 128 L84 136 M69 135 V144 H81 V135"/>
+      </g>
+      <g font-family="Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#3A1030" text-anchor="middle" stroke="#FFE3F0" stroke-width="4" stroke-linejoin="round" paint-order="stroke">
+        <text x="175" y="26">Huauchinango</text>
+        <text x="275" y="172">Zacatlán</text>
+        <text x="237" y="289">Chignahuapan</text>
+        <text x="113" y="289">Ahuazotepec</text>
+        <text x="75" y="172">Xicotepec</text>
+      </g>
+          </svg>
+
+    <div class="col-der">
+      <h2>Solución</h2>
+      <p>CheckLizz junta el inventario de las 5 tiendas: se consulta, se vende y se pide a otra sucursal desde el celular o la web.</p>
+    </div>
+  </section>
+
+  <section>
+    <h3>En números</h3>
+    <div class="numeros">
+      <div class="dato">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 12 3l9 7M5 9v11h14V9M10 20v-6h4v6"/></svg></div>
+        <b>5</b><span>sucursales conectadas</span>
+      </div>
+      <div class="dato">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div>
+        <b>728</b><span>pruebas automáticas aprobadas</span>
+      </div>
+      <div class="dato fuerte">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></div>
+        <b>4</b><span>sprints de una semana</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="hecho">
+    <h3>Hecho con</h3>
+    <div class="tecnologias">
+      <div class="tec"><div class="punto" style="background:#0E8FA3"></div><b>Flutter</b><span>App móvil</span></div>
+      <div class="tec"><div class="punto" style="background:#7C5CE0"></div><b>React</b><span>Página web</span></div>
+      <div class="tec"><div class="punto" style="background:#D6338A"></div><b>Node.js</b><span>API REST</span></div>
+      <div class="tec"><div class="punto" style="background:#0E8FA3"></div><b>PostgreSQL</b><span>Base de datos</span></div>
+      <div class="tec"><div class="punto" style="background:#7C5CE0"></div><b>Keycloak</b><span>Acceso y roles</span></div>
+      <div class="tec"><div class="punto" style="background:#D6338A"></div><b>Docker</b><span>Contenedores</span></div>
+      <div class="tec"><div class="punto" style="background:#0E8FA3"></div><b>GitHub</b><span>GitFlow</span></div>
+    </div>
+  </section>
+
+  <section class="enlaces">
+    <div class="enlace">
+      <div class="qr"><img src="qr-proyecto.svg" alt="Código QR del repositorio"></div>
+      <div><b>Conoce el proyecto</b><span>Código de la app, la web y la API en GitHub</span></div>
+    </div>
+    <div class="enlace">
+      <div class="qr"><img src="qr-documento.svg" alt="Código QR del documento técnico"></div>
+      <div><b>Lee el documento técnico</b><span>Arquitectura, patrones y decisiones del sistema</span></div>
+    </div>
+  </section>
+
+  <footer class="pie">
+    <div class="linea">ISC · ITSH · DICIEMBRE 2026</div>
+    <div class="nombres">Karol Salvador Rodríguez González · Monica Itzel Oliver Ponce · Lesly Lora Rivera · Rocío Castillo Jiménez</div>
+  </footer>
+
+</main>
+</body>
+</html>

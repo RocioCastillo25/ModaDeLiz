@@ -5,9 +5,9 @@
 | | |
 |---|---|
 | Versión del documento | 2.0 (corresponde a la versión `v1.0.0` del sistema) |
-| Fecha | 4 de diciembre de 2026 (primera versión: 25 de noviembre, con `v0.1.0`) |
+| Fecha | 9 de diciembre de 2026 (primera versión: 25 de noviembre, con `v0.1.0`) |
 | Repositorio | https://github.com/RocioCastillo25/ModaDeLiz |
-| Metodología | Scrum, 4 sprints de una semana (16 de noviembre al 10 de diciembre de 2026) |
+| Metodología | Scrum, 4 sprints de una semana (16 de noviembre al 10 de diciembre de 2026). Comparación con Kanban y XP: [`metodologia-de-desarrollo.pdf`](metodologia-de-desarrollo.pdf) |
 
 ## Contenido
 
@@ -399,7 +399,7 @@ gitGraph
 
 ### 8.5 Versiones
 
-Se usa **versionado semántico** (`MAYOR.MENOR.PARCHE`). Mientras el sistema estuvo en construcción la versión mayor fue `0`: la `v0.1.0` (catálogo, carga inicial, búsqueda y ficha) se publicó al cerrar el Sprint 1. La entrega a la dueña es la **`v1.0.0`**, que se publica con una rama `release/v1.0.0`, un PR a `main` y la etiqueta sobre el commit de la fusión. Los cambios de cada versión se registran en `CHANGELOG.md` y en la *release* de GitHub; los pasos están en `docs/release-v1.0.0.md`.
+Se usa **versionado semántico** (`MAYOR.MENOR.PARCHE`). Mientras el sistema estuvo en construcción la versión mayor fue `0`: la `v0.1.0` (catálogo, carga inicial, búsqueda y ficha) se publicó al cerrar el Sprint 1. La entrega a la dueña es la **`v1.0.0`**, que se publica con una rama `release/v1.0.0`, un PR a `main` y la etiqueta sobre el commit de la fusión. Los cambios de cada versión se registran en `CHANGELOG.md` y en la *release* de GitHub.
 
 ---
 
@@ -485,15 +485,17 @@ cd mobile && flutter run                 # emulador o teléfono
 
 | Tema | Decisión o limitación | Siguiente paso propuesto |
 |---|---|---|
+| API en Node.js | La API usa Node.js 22 y Express, no Spring Boot. Cumple lo mismo que pide el curso para el backend: autenticación obligatoria en todas las rutas con JWT de Keycloak (OAuth 2.0 / OpenID Connect), roles verificados en el servidor, arquitectura en capas (rutas, servicios, repositorios), imagen de Docker y arranque con `docker compose up` | Si se requiere Spring Boot, el contrato `openapi.yaml` y las pruebas de la API sirven como especificación para reescribirla |
 | Datos simulados | App y web tienen un repositorio simulado para avanzar y hacer demostraciones sin la API | Se mantiene para pruebas y presentaciones |
-| Suma en la carga inicial | La API solo ofrece `PUT /inventario`, que **fija** la cantidad. Para sumar, la web lee la existencia y envía el total; no es atómico y una venta simultánea podría perderse | `POST /inventario/entradas`, que suma con la fila bloqueada: PR #71 en revisión |
+| Suma en la carga inicial | Resuelta: `POST /inventario/entradas` suma a la existencia con la fila bloqueada, y la carga inicial de la web lo usa en modo *Sumar* (PR #71). `PUT /inventario` sigue fijando la cantidad (modo *Reemplazar*) | Ninguno |
 | Foto de prenda | La edición usa `COALESCE`, así que una foto guardada se puede reemplazar pero no borrar | Permitir `null` explícito en `PUT /prendas/{id}` |
 | Búsqueda | `GET /prendas` devuelve como máximo 100 resultados, sin paginación | Agregar `limit` y `offset` |
 | Web en Docker | El servicio `web` corre el servidor de desarrollo de Vite, cómodo para la demostración pero no pensado para uso diario | Compilar con `npm run build` y servir `web/dist` con `nginx` |
-| Avisos en tiempo real | La API no empuja avisos a la web: la campana consulta el contador cada minuto | Push al teléfono con Firebase Cloud Messaging (PR #67, en revisión; opcional, se activa con `FIREBASE_SERVICE_ACCOUNT` y necesita internet). Para la web, *Server-Sent Events* |
-| Historial por sucursal | `GET /inventario/{id}/historial` no revisa la sucursal del gerente; la web solo muestra el enlace en su sucursal | Corregido en el PR #70 (en revisión): el gerente recibe 403 fuera de su sucursal |
-| Alerta de stock bajo | La alerta de la barra superior cuenta las agotadas dentro de «stock bajo», distinto del inicio y del reporte | Corregido en el PR #70 (en revisión) |
-| Traspasos en la app | La app móvil todavía no solicita traspasos ni muestra avisos | PR #66 en revisión |
+| Avisos en tiempo real | La API no empuja avisos a la web: la campana consulta el contador cada minuto | El servidor ya puede enviar push con Firebase Cloud Messaging (PR #67), pero es opcional: se activa con `FIREBASE_SERVICE_ACCOUNT` y necesita internet. La entrega usa solo avisos dentro de la app. Para la web, *Server-Sent Events* |
+| Historial por sucursal | Resuelto (PR #70): el gerente recibe 403 si pide el historial de otra sucursal | Ninguno |
+| Alerta de stock bajo | Resuelto (PR #70): la alerta de la barra superior ya no cuenta las agotadas dentro de «stock bajo» y coincide con el inicio y el reporte | Ninguno |
+| Traspasos en la app | Resuelto (PR #66): la app solicita traspasos, muestra «Mis solicitudes», el detalle y los avisos | Ninguno |
+| Opciones de contraseña en la app | Cambiar y recuperar contraseña y solicitar cuenta solo aparecen en modo de prueba, porque la API todavía no tiene esas rutas (ver [`propuesta-contrasenas.md`](propuesta-contrasenas.md)) | Agregar las rutas en la API y activarlas en la app |
 | Login móvil | Usa *password grant*, más simple pero menos recomendado que PKCE | Migrar a `flutter_appauth` con PKCE |
 | Entrega local por HTTP | El sistema se usa dentro de la red de la tienda, sin dominio ni HTTPS. La versión *release* de la app Android solo permite HTTP si se habilita (`usesCleartextTraffic` solo está en el manifiesto de depuración) | Para la entrega, instalar la app de depuración o habilitar HTTP hacia la IP de la tienda; si se publica en internet, poner HTTPS |
 
@@ -508,7 +510,8 @@ cd mobile && flutter run                 # emulador o teléfono
 - Insumos de cada sprint: [`docs/sprint-1.md`](sprint-1.md) a [`docs/sprint-4.md`](sprint-4.md)
 - Bitácora del proyecto: [`docs/bitacora.md`](bitacora.md) y bitácoras por sprint en [`docs/evidencia/`](evidencia/)
 - Manual de uso: `docs/manual-usuario.docx`
-- Guía de la versión de entrega: `docs/release-v1.0.0.md` y `CHANGELOG.md`
+- Cambios por versión: [`CHANGELOG.md`](../CHANGELOG.md)
+- Comparación de metodologías (Scrum, Kanban y XP): [`docs/metodologia-de-desarrollo.pdf`](metodologia-de-desarrollo.pdf)
 - Pruebas de aceptación por requerimiento: [`docs/pruebas-aceptacion.md`](pruebas-aceptacion.md)
 - README de la web: [`web/README.md`](../web/README.md)
 - Tablero: GitHub Projects, *CheckModaLiz* y *CheckLizz · Sprint 1*
