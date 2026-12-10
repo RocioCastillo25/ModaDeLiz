@@ -210,7 +210,22 @@ label.btn { display: inline-block; }
 .celda.corta { min-width: 70px; width: 80px; }
 .celda:disabled { background: transparent; border-color: transparent; color: var(--texto-2); }
 .celda-prenda { min-width: 160px; white-space: normal; font-size: .9rem; }
-.celda-estado { min-width: 200px; white-space: normal; }
+.celda-estado { white-space: nowrap; }
+.fila-error-detalle td { padding-top: 0; }
+.fila-error-detalle .error-campo { font-size: .85rem; color: var(--agotado-texto); }
+.celda-ruta { white-space: nowrap; }
+.celda-pendiente { white-space: normal; min-width: 105px; }
+/* Ventanas de ~1024 px: las celdas de captura se angostan para que la tabla quepa sin desplazarse */
+@media (max-width: 1180px) {
+  .celda { min-width: 88px; }
+  .celda.corta { min-width: 56px; width: 60px; }
+  .celda-prenda { min-width: 110px; }
+  .tabla-captura td { padding: .3rem .35rem; }
+  .tabla-captura th { white-space: normal; padding-inline: .35rem; }
+  .tabla-captura input.celda.mono { min-width: 118px; }
+  .tabla-captura select.celda { min-width: 128px; }
+  .tabla-existencias td:nth-child(2) { white-space: normal; min-width: 140px; }
+}
 .fila-ok { background: rgba(230, 246, 236, .6); }
 .fila-error { background: rgba(253, 226, 226, .45); }
 .btn-icono {
