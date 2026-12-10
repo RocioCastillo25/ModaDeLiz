@@ -79,7 +79,7 @@ Las pruebas de la web usan el **repositorio simulado** (`mockRepository.js`), qu
 | — | Gestión de usuarios | Solo la administradora entra; usuario y correo únicos; la sucursal es obligatoria para gerente y empleado; la administradora no puede desactivar su propia cuenta | Automática + manual | ✅ Aceptada | `pruebas-web.txt` (Usuarios), `sprint-4/web/09`, `10-*.jpg` · PR #58 |
 | — | Historial de movimientos (auditoría) | Cada existencia muestra altas, ventas, traspasos y ajustes con quién y cuándo; el historial termina en la cantidad actual | Automática + manual | ✅ Aceptada | `pruebas-web.txt` (Historial), `sprint-4/web/05-*.jpg` · PR #61 |
 | — | Página de inicio | Cifras de traspasos por atender, en curso, stock bajo y agotadas; cada cifra abre su pantalla con el filtro puesto | Automática + manual | ✅ Aceptada | `pruebas-web.txt` (Inicio), `sprint-4/web/01`, `02-*.jpg` · PR #62 |
-| — | Navegadores | La web funciona igual en Chrome, Edge y Firefox (ver lista de la sección 6) | Manual | ⏳ Pendiente | Sección 6 |
+| — | Navegadores | La web funciona igual en Chrome, Edge y Firefox (ver lista de la sección 6) | Manual (Chrome, Edge) + script en Firefox | ✅ Aceptada | Sección 6 · `evidencia/entrega/navegadores-10-dic/` |
 
 ## 4. API: traspasos, notificaciones y reportes
 
@@ -110,19 +110,19 @@ La web se usa desde la computadora de la tienda, así que se revisa en los tres 
 
 | # | Qué revisar | Chrome | Edge | Firefox |
 |---|---|---|---|---|
-| N-01 | Entrar como administradora y como gerente; el menú cambia según el rol | | | |
-| N-02 | Inicio: las cuatro cifras abren su pantalla con el filtro puesto | | | |
-| N-03 | Catálogo en tabla y en cuadrícula; búsqueda y filtros | | | |
-| N-04 | Alta de prenda con foto (JPG o PNG) y vista previa | | | |
-| N-05 | Existencias: filtros *Stock bajo* y *Agotadas*; al volver de una ficha se conservan | | | |
-| N-06 | Cargar inventario: pegar filas desde Excel y subir el CSV de la plantilla | | | |
-| N-07 | Traspasos: aprobar, marcar en camino y recibir; el contador del menú baja | | | |
-| N-08 | Campana de avisos: abrir, marcar como leído, ir al traspaso | | | |
-| N-09 | Reportes: ver los tres y descargar PDF y Excel (con la API real) | | | |
-| N-10 | Usuarios: alta con validación, editar, desactivar | | | |
-| N-11 | Ventana angosta (≈1280 px y ≈1024 px): nada se corta ni se encima | | | |
+| N-01 | Entrar como administradora y como gerente; el menú cambia según el rol | ✅ | ✅ | ✅ |
+| N-02 | Inicio: las cuatro cifras abren su pantalla con el filtro puesto | ✅ | ✅ | ✅ |
+| N-03 | Catálogo en tabla y en cuadrícula; búsqueda y filtros | ✅ | ✅ | ✅ |
+| N-04 | Alta de prenda con foto (JPG o PNG) y vista previa | ✅ | ✅ | ✅ |
+| N-05 | Existencias: filtros *Stock bajo* y *Agotadas*; al volver de una ficha se conservan | ✅ | ✅ | ✅ |
+| N-06 | Cargar inventario: pegar filas desde Excel y subir el CSV de la plantilla | ✅ | ✅ | ✅ |
+| N-07 | Traspasos: aprobar, marcar en camino y recibir; el contador del menú baja | ✅ | ✅ | ✅ |
+| N-08 | Campana de avisos: abrir, marcar como leído, ir al traspaso | ✅ | ✅ | ✅ |
+| N-09 | Reportes: ver los tres y descargar PDF y Excel (con la API real) | ✅ | ✅ | ✅ |
+| N-10 | Usuarios: alta con validación, editar, desactivar | ✅ | ✅ | ✅ |
+| N-11 | Ventana angosta (≈1280 px y ≈1024 px): nada se corta ni se encima | ✅ | ✅ | ✅ |
 
-Navegadores y versiones usados: Chrome ______ · Edge ______ · Firefox ______ · Fecha y quién: ______
+Navegadores y versiones usados: Chrome 158.0.8127.108 · Edge 158.0.4370.61 · Firefox 137.0.1 · Fecha y quién: 10 dic 2026 · RocioCastillo25 (Chrome y Edge a mano; Firefox con los scripts de `evidencia/entrega/navegadores-10-dic/`, N-09 con la API real)
 
 ## 7. Pruebas con el sistema completo
 
@@ -145,7 +145,6 @@ Se ejecutan con Docker, idealmente antes o durante la demostración con la dueñ
 | Hallazgo | Responsable | Dónde |
 |---|---|---|
 | Traspasos y avisos de la app con la API real (MOV-05) | MonicaItzel25 | PR #66 |
-| Prueba en Chrome, Edge y Firefox (sección 6) | Equipo | Sección 6 |
 | Pruebas con el sistema completo (sección 7): falta P-00 desde cero (sin volúmenes) y ver en un teléfono lo de P-07. HTTPS no aplica: la entrega es local | Equipo | PR #69, `sistema-completo-4-dic/` |
 
 Resueltos el 4 y 6 de diciembre: la alerta de stock bajo ya no cuenta las agotadas y el historial se limita a la sucursal del gerente (#70); traspasos y avisos de la app fusionados (#66) y push de la API listo (#67), aplazado en la entrega.

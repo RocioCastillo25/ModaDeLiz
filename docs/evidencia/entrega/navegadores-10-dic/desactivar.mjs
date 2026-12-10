@@ -1,0 +1,12 @@
+import { launch } from './ff.mjs';
+import { H } from './helpers.mjs';
+const b = await launch(); const h = H(b); const log = (...a) => console.log(...a);
+await b.go('http://localhost:5180/'); await h.click('button', 'administradora'); await b.sleep(1200);
+await h.click('nav a', 'Usuarios'); await b.sleep(900);
+const fila = () => h.call('() => [...document.querySelectorAll("main tbody tr")].find((t) => t.innerText.includes("Ana López"))?.innerText.replace(/\\s+/g, " ") ?? "(no está en la vista de activas)"');
+await h.call('() => { const tr = [...document.querySelectorAll("main tbody tr")].find((t) => t.innerText.includes("Ana López")); [...tr.querySelectorAll("button")].find((y) => y.textContent.includes("Desactivar")).click(); }'); await b.sleep(400);
+log(' antes de confirmar:', await fila());
+await h.call('() => { const tr = [...document.querySelectorAll("main tbody tr")].find((t) => t.innerText.includes("Ana López")); [...tr.querySelectorAll("button")].find((y) => y.textContent.trim() === "Sí").click(); }'); await b.sleep(1200);
+log(' después:', await fila(), '|', await h.call('() => [...document.querySelectorAll("main .mensaje")].map((m) => m.textContent).join(" | ")'));
+log(' cifras:', await h.call('() => [...document.querySelectorAll("main .cifra")].map((e) => e.innerText.replace(/\\n/g, " ")).join(" | ")'));
+await b.close();

@@ -1,0 +1,20 @@
+import { launch } from './ff.mjs';
+import { H } from './helpers.mjs';
+const b = await launch(); const h = H(b); const log = (...a) => console.log(...a);
+await b.go('http://localhost:5180/'); await h.click('button', 'administradora'); await b.sleep(1200);
+await h.click('nav a', 'Cargar o ajustar'); await b.sleep(800);
+log(' sintético:', await h.call(`() => { const inp = document.querySelector('input[aria-label="Código, fila 1"]');
+  let visto = null; inp.addEventListener('paste', (e) => { visto = JSON.stringify(e.clipboardData && e.clipboardData.getData('text')); }, { once: true });
+  const dt = new DataTransfer(); dt.setData('text/plain', 'a\\tb');
+  inp.dispatchEvent(new ClipboardEvent('paste', { clipboardData: dt, bubbles: true, cancelable: true })); return visto; }`));
+// Pegado real con el teclado: el texto se pone en el portapapeles desde fuera (Set-Clipboard).
+await h.call(`() => { document.querySelector('input[aria-label="Código, fila 1"]').focus(); }`);
+await b.send('input.performActions', { context: b.context, actions: [{ type: 'key', id: 'k', actions: [{ type: 'keyDown', value: '' }, { type: 'keyDown', value: 'v' }, { type: 'keyUp', value: 'v' }, { type: 'keyUp', value: '' }] }] });
+await b.sleep(800);
+log(' filas tras Ctrl+V:', await h.call('() => [...document.querySelectorAll("main tbody tr")].map((tr) => [...tr.querySelectorAll("input,select")].map((i) => i.tagName === "SELECT" ? i.options[i.selectedIndex]?.text : i.value).join("/")).join(" ; ")'));
+await b.shot('n06-pegado');
+log(' sumar', await h.click('main button', 'Sumar al inventario')); await b.sleep(1500);
+log(' mensajes:', await h.call('() => [...document.querySelectorAll("main .mensaje, main [role=alert], main [role=status]")].map((m) => m.textContent).join(" | ")'));
+log(' estado filas:', await h.call('() => [...document.querySelectorAll("main tbody tr")].map((tr) => tr.className + ":" + tr.innerText.replace(/\\s+/g, " ").slice(-60)).join(" ; ")'));
+await b.shot('n06-guardado');
+await b.close();
