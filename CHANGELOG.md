@@ -2,6 +2,74 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y [versionado semántico](https://semver.org/lang/es/).
 
+## [1.0.0] · 11 de diciembre de 2026
+
+Versión de entrega a la dueña de Moda de Lizz. Reúne lo de las versiones 0.1.0 a 0.3.0 y agrega el cierre de la app móvil: las 5 sucursales comparten un solo inventario; los empleados venden, escanean y piden traspasos desde la app, y la administradora y los gerentes controlan todo desde la web. Se instala en la computadora de la tienda con Docker Compose, sin dominio ni servicios externos.
+
+### App móvil
+- Al arrancar, una compilación que usa el sistema real revisa las direcciones de la API y de Keycloak; si faltan o no son válidas, muestra un aviso en lugar de abrir a medias. Acepta `http://` para la red local de la tienda (#73).
+- Señal de "Stock bajo" y "Agotado" con texto e ícono en la ficha, con la regla `cantidad <= umbral_alerta` (#73).
+- Pantalla de Ayuda con la versión de la app (`APP_VERSION`) (#73).
+- Si la conexión falla después de enviar una venta o un traspaso, la app avisa que no se sabe si se registró y pide revisar antes de reintentar; nunca lo reenvía sola (#73).
+- Sin desbordes con la letra al 150 % y al 200 %, mejor contraste, rediseño de inicio de sesión y pantalla principal, y logo e ícono nuevos (#73).
+- Pruebas de listas extensas y matriz de estados de pantalla (#73).
+
+### Documentación y proceso
+- Especificación, plan y tareas del Sprint 4 de la app (#72) y propuesta de sistema de diseño en `docs/diseno-app-movil.md` (#73).
+- Pruebas de aceptación y bitácora al 6 de diciembre (#74).
+
+### Limitaciones conocidas
+- Los avisos de traspasos se ven dentro de la app y en la campana de la web; el push al teléfono con Firebase no se activa en esta entrega (el servidor ya lo soporta, #67).
+- La versión *release* de Android no permite HTTP por defecto: en la tienda se instala la compilación de depuración o una con HTTP habilitado hacia la IP local.
+- Los avisos no llegan en tiempo real: la web consulta el contador cada minuto y la app cada 30 segundos.
+
+## [0.3.0] · 6 de diciembre de 2026
+
+Cierre del Sprint 3: traspasos y avisos en la app móvil, y la página web completa con traspasos, reportes, usuarios, avisos e historial.
+
+### App móvil
+- Solicitud de traspasos desde la ficha, con una o varias tallas y colores, confirmación y existencia vigente ante un 409 (#66).
+- "Mis solicitudes" con filtro por estado y detalle del traspaso en solo lectura (#66).
+- Avisos dentro de la app: campana con el número de no leídos, centro de avisos y "Marcar todo como leído" (#66).
+- Vista de solo lectura de los traspasos de la sucursal para el gerente (#66).
+- Fotos de las prendas y búsqueda de talla sin distinguir mayúsculas (#55).
+
+### Página web
+- Mesa de control de traspasos: aprobar, rechazar, marcar en camino y recibir; al recibir se mueve el inventario (RF-11) (#54).
+- Reportes de existencias, más vendidos y stock bajo en PDF y Excel, con alerta de stock bajo (RF-13, RF-14, RF-15) (#56, #70).
+- Gestión de usuarios para la administradora (#58).
+- Campana de avisos con las notificaciones de traspasos (RF-07) (#59, #65).
+- Historial de movimientos de cada existencia (#61).
+- Menú según el rol, menú lateral agrupado con contador de traspasos y página de inicio (#52, #57, #62).
+- Subida de la foto de la prenda, catálogo en cuadrícula, filtros que se conservan, temporadas con acentos y "Volver" según el origen (#53, #60).
+
+### API
+- Registro de teléfonos y envío de push de los avisos de traspaso (#67).
+- Suma de inventario con bloqueo de fila en `POST /inventario/entradas` (#71).
+- El historial se limita a la sucursal del gerente (#70).
+
+### Infraestructura
+- Servicio `web` en `docker compose` y arreglo del inicio de sesión (#50).
+- Entorno de desarrollo con Dev Container (#51).
+
+### Documentación y proceso
+- Evidencia de la web de los sprints 3 y 4 y de las pruebas de integración con Docker (#63, #69).
+- Pruebas de aceptación, bitácora, documento técnico y manual de usuario (#68).
+- `main` llevado a `develop` después de la v0.1.0 (#64).
+
+## [0.2.0] · 27 de noviembre de 2026
+
+Cierre del Sprint 2 de la app móvil: venta por pieza, escáner de códigos y navegación.
+
+### App móvil
+- Descuento de piezas por venta desde la ficha, solo de la sucursal del usuario, con confirmación y protección contra doble toque (#49).
+- Existencia insuficiente (409): la app consulta la ficha y muestra la existencia vigente sin descontar nada (#49).
+- Escáner de códigos con la cámara, con captura manual si se niega el permiso y linterna (#49).
+- Navegación desde la pantalla principal a búsqueda, escáner, ficha y venta (#49).
+
+### Documentación y proceso
+- Pruebas de aceptación, bitácora y presentación de cierre (#47).
+
 ## [0.1.0] · 27 de noviembre de 2026
 
 Primera versión entregable: fundamentos, inventario base, página web de catálogo e inventario y búsqueda en la app móvil.
@@ -40,4 +108,7 @@ Primera versión entregable: fundamentos, inventario base, página web de catál
 - Pantallas de traspasos y reportes en la web: pendientes (Sprints 3 y 4); la API ya los ofrece.
 - La suma en la carga inicial no es atómica (ver documento técnico, sección 10).
 
+[1.0.0]: https://github.com/RocioCastillo25/ModaDeLiz/releases/tag/v1.0.0
+[0.3.0]: https://github.com/RocioCastillo25/ModaDeLiz/releases/tag/v0.3.0
+[0.2.0]: https://github.com/RocioCastillo25/ModaDeLiz/releases/tag/v0.2.0
 [0.1.0]: https://github.com/RocioCastillo25/ModaDeLiz/releases/tag/v0.1.0
