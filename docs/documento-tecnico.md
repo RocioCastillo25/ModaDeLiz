@@ -399,7 +399,7 @@ gitGraph
 
 ### 8.5 Versiones
 
-Se usa **versionado semántico** (`MAYOR.MENOR.PARCHE`). Mientras el sistema estuvo en construcción la versión mayor fue `0`: la `v0.1.0` (catálogo, carga inicial, búsqueda y ficha) se publicó al cerrar el Sprint 1. La entrega a la dueña es la **`v1.0.0`**, que se publica con una rama `release/v1.0.0`, un PR a `main` y la etiqueta sobre el commit de la fusión. Los cambios de cada versión se registran en `CHANGELOG.md` y en la *release* de GitHub.
+Se usa **versionado semántico** (`MAYOR.MENOR.PARCHE`). Mientras el sistema estuvo en construcción la versión mayor fue `0`: la `v0.1.0` (catálogo, carga inicial, búsqueda y ficha) se publicó al cerrar el Sprint 1. La entrega a la dueña es la **`v1.0.0`**, que se publica con una rama `release/v1.0.0`, un PR a `main` y la etiqueta sobre el commit de la fusión. Los cambios de cada versión se registran en `CHANGELOG.md` y en la *release* de GitHub; los pasos están en [`release-v1.0.0.md`](release-v1.0.0.md).
 
 ---
 
@@ -510,7 +510,7 @@ cd mobile && flutter run                 # emulador o teléfono
 - Insumos de cada sprint: [`docs/sprint-1.md`](sprint-1.md) a [`docs/sprint-4.md`](sprint-4.md)
 - Bitácora del proyecto: [`docs/bitacora.md`](bitacora.md) y bitácoras por sprint en [`docs/evidencia/`](evidencia/)
 - Manual de uso: `docs/manual-usuario.docx`
-- Cambios por versión: [`CHANGELOG.md`](../CHANGELOG.md)
+- Guía de la versión de entrega: [`release-v1.0.0.md`](release-v1.0.0.md) y [`CHANGELOG.md`](../CHANGELOG.md)
 - Comparación de metodologías (Scrum, Kanban y XP): [`docs/metodologia-de-desarrollo.pdf`](metodologia-de-desarrollo.pdf)
 - Pruebas de aceptación por requerimiento: [`docs/pruebas-aceptacion.md`](pruebas-aceptacion.md)
 - README de la web: [`web/README.md`](../web/README.md)
