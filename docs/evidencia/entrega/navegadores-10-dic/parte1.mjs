@@ -1,4 +1,4 @@
-import { launch } from './ff.mjs';
+import { launch } from './driver.mjs';
 import { H } from './helpers.mjs';
 const b = await launch(); const h = H(b); const log = (...a) => console.log(...a);
 const menu = async (t) => { log(' menú', t, await h.click('nav a', t)); await b.sleep(700); };

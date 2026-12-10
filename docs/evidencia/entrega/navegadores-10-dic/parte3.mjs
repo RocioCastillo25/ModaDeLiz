@@ -1,4 +1,4 @@
-import { launch } from './ff.mjs';
+import { launch } from './driver.mjs';
 import { H } from './helpers.mjs';
 const b = await launch(); const h = H(b); const log = (...a) => console.log(...a);
 const t1 = async (n = 500) => (await h.text(n)).replace(/\n/g, ' · ');

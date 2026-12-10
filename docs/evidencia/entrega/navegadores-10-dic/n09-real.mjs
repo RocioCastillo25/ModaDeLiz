@@ -1,5 +1,5 @@
 // N-09 con la API real: entra por Keycloak con la cuenta de prueba del realm (sin imprimir la contraseña).
-import { launch } from './ff.mjs';
+import { launch } from './driver.mjs';
 import { H } from './helpers.mjs';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import path from 'node:path';
@@ -26,5 +26,5 @@ await b.sleep(2000);
 for (const f of readdirSync(DESC).filter((f) => !antes.has(f))) {
   const buf = readFileSync(path.join(DESC, f)); log(' descargado', f, statSync(path.join(DESC, f)).size, 'bytes, firma', JSON.stringify(buf.subarray(0, 4).toString('latin1')));
 }
-log(' Firefox', b.version);
+log(' Navegador', b.version);
 await b.close();

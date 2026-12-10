@@ -41,6 +41,7 @@ export async function launch({ width = 1440, height = 900, headless = !process.e
     },
     async viewport(w, h) { await send('browsingContext.setViewport', { context, viewport: { width: w, height: h } }); await b.sleep(400); },
     async shot(name) { const r = await send('browsingContext.captureScreenshot', { context, origin: 'viewport' }); writeFileSync(path.join(OUT, name + '.png'), Buffer.from(r.data, 'base64')); },
+    async paste() { await send('input.performActions', { context, actions: [{ type: 'key', id: 'k', actions: [{ type: 'keyDown', value: '' }, { type: 'keyDown', value: 'v' }, { type: 'keyUp', value: 'v' }, { type: 'keyUp', value: '' }] }] }); },
     sleep: (ms) => new Promise((r) => setTimeout(r, ms)),
     async close() { try { await send('browser.close'); } catch {} ws.close(); proc.kill(); },
   };

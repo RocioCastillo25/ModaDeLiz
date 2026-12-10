@@ -1,4 +1,4 @@
-import { launch } from './ff.mjs';
+import { launch } from './driver.mjs';
 import { H } from './helpers.mjs';
 const b = await launch(); const h = H(b); const log = (...a) => console.log(...a);
 await b.go('http://localhost:5180/'); await h.click('button', 'administradora'); await b.sleep(1200);
