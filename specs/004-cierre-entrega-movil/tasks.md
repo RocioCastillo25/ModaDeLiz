@@ -11,8 +11,8 @@
 **Propósito**: establecer una línea base antes de cambiar los flujos ya existentes.
 
 - [X] T001 Ejecutar y registrar la línea base de `flutter analyze` y `flutter test` desde `mobile/`; guardar comandos, resultados y versión Flutter en `docs/evidencia/sprint-4-movil/linea-base.md`.
-- [ ] T002 [P] Confirmar y registrar con los responsables de infraestructura y API la IP estable de la computadora, los puertos de la API y de Keycloak, el firewall abierto y `ALLOWED_ISSUERS` con `http://<IP>:<puerto>/realms/checklizz`; actualizar únicamente `specs/004-cierre-entrega-movil/contracts/entorno-entrega.md` con datos no secretos, o marcar el bloqueo si aún no están disponibles.
-- [ ] T003 [P] Acordar con el equipo quién compila el APK de depuración y cómo se copia a los teléfonos (cable USB o transferencia directa), y cómo se habilita la instalación de orígenes desconocidos; sin llaves ni firma. La documentación del procedimiento queda centralizada en T033.
+- [x] T002 [P] Confirmar y registrar con los responsables de infraestructura y API la IP estable de la computadora, los puertos de la API y de Keycloak, el firewall abierto y `ALLOWED_ISSUERS` con `http://<IP>:<puerto>/realms/checklizz`; actualizar únicamente `specs/004-cierre-entrega-movil/contracts/entorno-entrega.md` con datos no secretos, o marcar el bloqueo si aún no están disponibles. *(Entrega solo local: se usa la IP de la laptop de pruebas y `ALLOWED_ISSUERS` con esa IP; no hay computadora de tienda. 8 de diciembre.)*
+- [x] T003 [P] Acordar con el equipo quién compila el APK de depuración y cómo se copia a los teléfonos (cable USB o transferencia directa), y cómo se habilita la instalación de orígenes desconocidos; sin llaves ni firma. La documentación del procedimiento queda centralizada en T033. *(El APK lo compila la persona de la app móvil y se instala por cable USB con `adb`; sin llaves ni firma. 8 de diciembre.)*
 
 ---
 
@@ -122,15 +122,15 @@
 
 - [X] T027 [P] [US5] Añadir pruebas de widget para los cuatro temas de ayuda y la versión instalada en `mobile/test/features/ayuda/ayuda_view_test.dart`.
 - [ ] T028 [US5] Verificar en dispositivos Android acordados que el APK instalado muestra la versión, usa el sistema real, se conecta a la IP local y completa el arranque/login; registrar versión, build y hash sin datos sensibles en `docs/evidencia/sprint-4-movil/entrega-android.md`. *(Primera ronda registrada el 7 de diciembre en `entrega-android.md`: instalación y login real pasan; falta la ronda con la IP definitiva y la dueña.)*
-- [ ] T029 [US5] Realizar cinco intentos independientes del recorrido principal, uno por cada persona de prueba no participante; verificar que al menos cuatro se completan sin ayuda. La dueña revisa el flujo y registra aceptación o hallazgos en `docs/evidencia/sprint-4-movil/aceptacion-duena.md`.
+- [ ] T029 [US5] Realizar cinco intentos independientes del recorrido principal, uno por cada persona de prueba no participante; verificar que al menos cuatro se completan sin ayuda. La dueña revisa el flujo y registra aceptación o hallazgos en `docs/evidencia/sprint-4-movil/aceptacion-duena.md`. *(No se realiza: la entrega es solo local, sin personas de prueba ni aceptación de la dueña. 8 de diciembre.)*
 
 ### Implementación para la Historia 5
 
 - [X] T030 [US5] Crear la feature de ayuda con View y `AyudaViewModel` (`ChangeNotifier`) en `mobile/lib/features/ayuda/`, registrar el ViewModel mediante `get_it` en `mobile/lib/core/di/service_locator.dart`, y cubrir búsqueda, escaneo, descuento, solicitud de traspaso y versión. Obtener la versión de `String.fromEnvironment('APP_VERSION')`, con el mismo valor que `--build-name` y sin añadir dependencias.
 - [X] T031 [US5] Añadir acceso a Ayuda desde la navegación existente en `mobile/lib/features/home/` y registrar/integrar la ruta mediante el mecanismo de navegación existente en `mobile/lib/`.
-- [ ] T032 [US5] Confirmar que `mobile/android/app/src/debug/AndroidManifest.xml` mantiene `usesCleartextTraffic` y que el APK de depuración se conecta por HTTP a la IP local; no cambiar la firma ni crear keystore. *(Manifiesto verificado el 6 de diciembre: `usesCleartextTraffic` sigue en `src/debug`. Falta la conexión HTTP real a la IP local, que se comprueba en T034.)*
+- [x] T032 [US5] Confirmar que `mobile/android/app/src/debug/AndroidManifest.xml` mantiene `usesCleartextTraffic` y que el APK de depuración se conecta por HTTP a la IP local; no cambiar la firma ni crear keystore. *(Manifiesto verificado el 6 de diciembre: `usesCleartextTraffic` sigue en `src/debug`. Falta la conexión HTTP real a la IP local, que se comprueba en T034.)* *(Manifiesto verificado el 6 de diciembre; el 8 de diciembre el APK de depuración se conectó por HTTP a la IP local y completó el inicio de sesión.)*
 - [x] T033 [US5] Actualizar `mobile/README.md` con pasos de compilación de depuración usando `APP_VERSION` igual a `--build-name`, `USE_MOCK=false` y las URL `http://<IP>`; documentar iPhone como pendiente de Mac y la entrega directa del APK.
-- [ ] T034 [US5] Compilar el APK de depuración, verificar versión, hash, instalación y arranque; entregarlo de forma directa. Registrar en `docs/evidencia/sprint-4-movil/entrega-android.md` versión, hash, instrucciones y la IP/puertos usados (dato no secreto), nunca contraseñas ni tokens.
+- [x] T034 [US5] Compilar el APK de depuración, verificar versión, hash, instalación y arranque; entregarlo de forma directa. Registrar en `docs/evidencia/sprint-4-movil/entrega-android.md` versión, hash, instrucciones y la IP/puertos usados (dato no secreto), nunca contraseñas ni tokens. *(APK final del 8 de diciembre con hash y verificación en `docs/evidencia/sprint-4-movil/entrega-android.md`.)*
 
 **Punto de control**: T034 está bloqueada hasta completar T002 y T003. No entregar un build demo ni uno que apunte a otra dirección.
 
