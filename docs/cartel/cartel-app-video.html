@@ -2,137 +2,237 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<title>CheckLizz · Cartel de la app</title>
+<title>CheckLizz · Cartel del proyecto</title>
 <style>
-  /* Misma paleta y tamaño que cartel-checklizz.html */
+  /* Paleta de mobile/lib/core/theme/app_colors.dart. Formato A (1500 × 2121 px) para imprimir en A1 o A2. */
   :root {
     --rosa-fondo: #FFD9EA; --rosa: #D6338A; --rosa-texto: #B8226F; --rosa-suave: #F9A8D4;
     --violeta: #7C5CE0; --ciruela: #3A1030; --ciruela-2: #6E4C62;
-    --vidrio: rgba(255, 255, 255, .7); --vidrio-borde: rgba(255, 255, 255, .95);
-    --sombra: 0 10px 28px rgba(214, 51, 138, .16);
+    --sombra: 0 10px 26px rgba(214, 51, 138, .15);
   }
-  @page { size: 794px 1219px; margin: 0; }
+  @page { size: 1500px 2121px; margin: 0; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { width: 794px; height: 1219px; }
+  html, body { width: 1500px; height: 2121px; }
   body {
-    font-family: "Segoe UI", system-ui, sans-serif; color: var(--ciruela);
+    font-family: "Segoe UI", system-ui, sans-serif; color: var(--ciruela); font-size: 16px; line-height: 1.42;
     background:
-      radial-gradient(ellipse 460px 340px at 50% 30%, rgba(249, 168, 212, .6), transparent 70%),
-      linear-gradient(180deg, var(--rosa-fondo) 0%, #FFEAF3 55%, #FFFFFF 100%);
+      radial-gradient(ellipse 700px 380px at 50% 0%, rgba(249, 168, 212, .6), transparent 70%),
+      linear-gradient(180deg, var(--rosa-fondo) 0%, #FFEAF3 40%, #FFF6FA 100%);
     -webkit-print-color-adjust: exact; print-color-adjust: exact; overflow: hidden;
   }
-  .cartel { height: 1219px; padding: 40px 48px 0; display: flex; flex-direction: column; }
+  .cartel { height: 2121px; padding: 36px 52px 0; display: flex; flex-direction: column; gap: 22px; }
   .cartel > * { flex-shrink: 0; }
 
   /* Encabezado */
-  .encabezado { display: flex; justify-content: space-between; align-items: flex-start; }
-  h1 { font-family: "Segoe UI Black", "Segoe UI", sans-serif; font-weight: 900; font-size: 84px; line-height: .95; letter-spacing: -3px; color: var(--rosa); }
-  .etiqueta { display: inline-block; margin-top: 14px; padding: 11px 20px; background: linear-gradient(90deg, #D12F86, #B8226F); color: #fff;
-    font-weight: 700; font-size: 18px; letter-spacing: 3px; border-radius: 6px; box-shadow: 0 8px 18px rgba(184, 34, 111, .28); }
-  .lema { margin-top: 12px; font-size: 18px; color: var(--ciruela-2); max-width: 420px; line-height: 1.35; }
-  .logo { width: 168px; padding: 12px 16px; background: #fff; border-radius: 26px; box-shadow: var(--sombra); }
+  .encabezado { display: grid; grid-template-columns: 190px 1fr 190px; align-items: center; gap: 24px; }
+  .logo { background: #fff; border-radius: 24px; padding: 10px 12px; box-shadow: var(--sombra); }
   .logo img { width: 100%; display: block; }
+  .titulos { text-align: center; }
+  h1 { font-family: "Segoe UI Black", "Segoe UI", sans-serif; font-weight: 900; font-size: 96px; line-height: .95; letter-spacing: -3px; color: var(--rosa); }
+  .subtitulo { margin-top: 10px; font-size: 29px; font-weight: 600; color: var(--ciruela); }
+  .autores { margin-top: 10px; font-size: 18px; color: var(--ciruela-2); }
+  .escuela { display: inline-block; margin-top: 8px; padding: 6px 16px; border-radius: 6px; background: linear-gradient(90deg, #D12F86, #B8226F);
+    color: #fff; font-size: 16px; font-weight: 700; letter-spacing: 3px; }
+  .version { text-align: center; background: #fff; border-radius: 24px; padding: 18px 10px; box-shadow: var(--sombra); }
+  .version b { display: block; font-size: 50px; color: var(--rosa-texto); line-height: 1; }
+  .version span { font-size: 15px; color: var(--ciruela-2); letter-spacing: 1px; }
 
-  /* Pantallas */
-  .pantallas { position: relative; height: 316px; margin-top: 14px; }
-  .navegador { position: absolute; left: 118px; top: 14px; width: 580px; border-radius: 14px; overflow: hidden; background: #fff;
-    box-shadow: 0 18px 44px rgba(58, 16, 48, .2); }
-  .nav-barra { height: 24px; background: #fbe9f2; display: flex; align-items: center; gap: 6px; padding: 0 10px; }
-  .nav-barra i { width: 8px; height: 8px; border-radius: 50%; display: block; }
-  .navegador img { width: 580px; height: 262px; object-fit: cover; object-position: top left; display: block; }
-  .telefono { position: absolute; left: 0; top: 0; width: 150px; height: 316px; border-radius: 26px; background: #2b0f24; padding: 7px;
-    box-shadow: 0 20px 44px rgba(58, 16, 48, .35); }
-  .telefono img { width: 136px; height: 302px; object-fit: cover; object-position: top; border-radius: 20px; display: block; }
-  .nota { position: absolute; padding: 7px 13px; border-radius: 999px; background: #fff; font-size: 13px; font-weight: 700; color: var(--rosa-texto);
-    box-shadow: 0 6px 16px rgba(214, 51, 138, .18); white-space: nowrap; }
-  .nota b { color: var(--violeta); }
+  /* Tarjetas */
+  .fila { display: grid; gap: 22px; }
+  .flujo { column-count: 3; column-gap: 22px; margin-bottom: -22px; }
+  .flujo .tarjeta { break-inside: avoid; margin-bottom: 22px; }
+  .tarjeta { background: rgba(255, 255, 255, .78); border: 1.5px solid #fff; border-radius: 26px; padding: 24px 26px; box-shadow: var(--sombra); }
+  h2 { display: flex; align-items: center; gap: 10px; font-size: 27px; font-weight: 800; color: var(--rosa-texto); margin-bottom: 12px; }
+  h2 i { font-style: normal; width: 38px; height: 38px; border-radius: 9px; background: linear-gradient(135deg, var(--rosa), #B8226F); color: #fff;
+    display: grid; place-items: center; font-size: 19px; flex: none; }
+  h3 { font-size: 19px; font-weight: 800; color: var(--ciruela); margin: 12px 0 5px; }
+  p + p { margin-top: 6px; }
+  ul, ol { padding-left: 19px; }
+  li { margin: 3px 0; }
+  li::marker { color: var(--rosa); font-weight: 700; }
+  b.r { color: var(--rosa-texto); }
 
-  /* Cómo funciona */
-  h2 { font-size: 24px; color: var(--rosa-texto); font-weight: 800; margin: 14px 0 10px; }
-  .pasos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-  .paso { background: var(--vidrio); border: 1.5px solid var(--vidrio-borde); border-radius: 16px; padding: 12px 12px; box-shadow: var(--sombra); }
-  .paso .n { width: 28px; height: 28px; border-radius: 10px; background: linear-gradient(135deg, var(--rosa), #B8226F); color: #fff;
-    font-weight: 800; display: grid; place-items: center; font-size: 17px; }
-  .paso b { display: block; margin-top: 7px; font-size: 15px; }
-  .paso span { display: block; margin-top: 3px; font-size: 12px; line-height: 1.35; color: var(--ciruela-2); }
+  /* Metodología */
+  .sprints { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; margin-top: 6px; }
+  .sprint { border-radius: 12px; padding: 8px 9px; background: #FFF0F7; border: 1px solid rgba(214, 51, 138, .2); font-size: 15px; line-height: 1.3; }
+  .sprint b { display: block; color: var(--rosa-texto); font-size: 16px; }
+  .sprint em { display: block; font-style: normal; color: var(--ciruela-2); font-size: 13.5px; margin-bottom: 3px; }
 
-  /* Diferencias */
-  .difs { display: flex; flex-wrap: wrap; gap: 8px; }
-  .dif { padding: 7px 13px; border-radius: 999px; background: #fff; border: 1px solid rgba(214, 51, 138, .25); font-size: 14px; font-weight: 600; }
-  .dif::before { content: "♥ "; color: var(--rosa); }
+  /* Materiales */
+  table { width: 100%; border-collapse: collapse; font-size: 15.5px; }
+  td { padding: 4px 0; border-bottom: 1px dashed rgba(214, 51, 138, .25); vertical-align: top; }
+  td:first-child { font-weight: 700; width: 132px; color: var(--rosa-texto); }
 
-  /* QR */
-  .qrs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 18px; }
-  .qr-tarjeta { background: #fff; border-radius: 20px; padding: 14px 12px 12px; text-align: center; box-shadow: var(--sombra); border: 1.5px solid rgba(249, 168, 212, .6); }
-  .qr-tarjeta.destacada { background: linear-gradient(160deg, #D12F86, #A01F62); color: #fff; border: none; }
-  .qr { width: 136px; height: 136px; margin: 0 auto; padding: 9px; background: #fff; border-radius: 12px; box-shadow: inset 0 0 0 1px rgba(214, 51, 138, .2); }
+  /* Interfaces */
+  .interfaces { display: grid; grid-template-columns: repeat(5, 134px) 1fr; gap: 18px; align-items: start; }
+  .tel { background: #2b0f24; border-radius: 20px; padding: 5px; box-shadow: 0 10px 24px rgba(58, 16, 48, .28); }
+  .tel img { width: 124px; height: 268px; object-fit: cover; object-position: top; border-radius: 15px; display: block; }
+  .pie-img { text-align: center; font-size: 15px; font-weight: 700; color: var(--ciruela-2); margin-top: 6px; }
+  .webs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .nav { background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 10px 24px rgba(58, 16, 48, .18); }
+  .nav .barra { height: 18px; background: #fbe9f2; display: flex; gap: 4px; align-items: center; padding: 0 7px; }
+  .nav .barra i { width: 5px; height: 5px; border-radius: 50%; background: var(--rosa-suave); }
+  .nav img { width: 100%; height: 250px; object-fit: cover; object-position: top left; display: block; }
+
+  /* Resultados */
+  .cifras { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 8px; }
+  .cifra { text-align: center; border-radius: 14px; padding: 9px 4px; background: linear-gradient(160deg, #D12F86, #A01F62); color: #fff; }
+  .cifra b { display: block; font-size: 40px; line-height: 1.05; }
+  .cifra span { font-size: 14px; opacity: .92; line-height: 1.2; display: block; }
+
+  /* Referencias y QR */
+  .refs { font-size: 14px; line-height: 1.35; columns: 2; column-gap: 22px; padding-left: 0; list-style: none; }
+  .refs li { padding-left: 22px; text-indent: -22px; margin: 0 0 7px; break-inside: avoid; }
+  .qrs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .qr-t { text-align: center; background: #fff; border-radius: 16px; padding: 11px 8px 9px; border: 1.5px solid rgba(249, 168, 212, .7); }
+  .qr-t.dest { background: linear-gradient(160deg, #D12F86, #A01F62); color: #fff; border: none; }
+  .qr { width: 112px; height: 112px; margin: 0 auto; padding: 6px; background: #fff; border-radius: 10px; }
   .qr img { width: 100%; height: 100%; display: block; }
-  .qr-tarjeta b { display: block; margin-top: 8px; font-size: 18px; }
-  .qr-tarjeta span { display: block; margin-top: 3px; font-size: 12.5px; opacity: .85; line-height: 1.3; }
-
-  .pie { margin-top: auto; padding: 12px 0 18px; border-top: 1px solid rgba(214, 51, 138, .25); }
-  .pie .t { font-size: 12px; font-weight: 800; letter-spacing: 3px; color: var(--rosa-texto); }
-  .pie .e { margin-top: 5px; font-size: 13px; color: var(--ciruela-2); }
+  .qr-t b { display: block; margin-top: 8px; font-size: 18px; }
+  .qr-t span { display: block; font-size: 13.5px; opacity: .85; }
+  .pie { margin-top: auto; padding: 10px 0 16px; text-align: center; font-size: 15px; color: var(--ciruela-2); border-top: 1px solid rgba(214, 51, 138, .25); }
 </style>
 </head>
 <body>
 <div class="cartel">
+
   <header class="encabezado">
-    <div>
-      <h1>CheckLizz</h1>
-      <div class="etiqueta">ASÍ SE USA · VERSIÓN 1.0.0</div>
-      <p class="lema">Saber en segundos qué prenda hay en cada tienda y moverla sin llamadas ni mensajes.</p>
-    </div>
     <div class="logo"><img src="logo.png" alt="Moda D'Liz, ropa y lencería"></div>
+    <div class="titulos">
+      <h1>CheckLizz</h1>
+      <div class="subtitulo">Sistema de inventario multisucursal para Moda D'Liz</div>
+      <div class="autores">Karol Salvador Rodríguez González · Monica Itzel Oliver Ponce · Lesly Lora Rivera · Rocío Castillo Jiménez</div>
+      <div class="escuela">INGENIERÍA EN SISTEMAS COMPUTACIONALES · ITSH · DICIEMBRE 2026</div>
+    </div>
+    <div class="version"><b>v1.0.0</b><span>VERSIÓN DE ENTREGA</span></div>
   </header>
 
-  <section class="pantallas">
-    <div class="navegador">
-      <div class="nav-barra"><i style="background:#ff6b8f"></i><i style="background:#ffc15e"></i><i style="background:#7ed492"></i></div>
-      <img src="pantalla-web.png" alt="Página de inicio de la web de CheckLizz">
-    </div>
-    <div class="telefono"><img src="pantalla-app.png" alt="Ficha de una prenda en la app de CheckLizz"></div>
-    <div class="nota" style="left:160px;top:252px"><b>App</b> · existencias en las 5 sucursales</div>
-    <div class="nota" style="left:470px;top:300px"><b>Web</b> · lo que hay que atender hoy</div>
-  </section>
-
-  <h2>Cómo funciona</h2>
-  <div class="pasos">
-    <div class="paso"><div class="n">1</div><b>Busca</b><span>La empleada busca o escanea la prenda y ve cuántas hay en cada tienda.</span></div>
-    <div class="paso"><div class="n">2</div><b>Vende</b><span>Registra la venta y el inventario se descuenta solo.</span></div>
-    <div class="paso"><div class="n">3</div><b>Pide</b><span>Si no hay en su tienda, solicita un traspaso a otra sucursal.</span></div>
-    <div class="paso"><div class="n">4</div><b>Aprueba</b><span>El gerente aprueba y envía; al recibir, el inventario se mueve.</span></div>
+  <!-- Antecedentes, objetivos, metodología, materiales y qué hace: tres columnas -->
+  <div class="flujo">
+    <section class="tarjeta">
+      <h2><i>1</i>Antecedentes</h2>
+      <p>Moda D'Liz es una tienda de ropa y lencería con <b class="r">5 sucursales</b> en la Sierra Norte de Puebla: Huauchinango (matriz), Zacatlán, Chignahuapan, Ahuazotepec y Xicotepec.</p>
+      <p>El inventario se llevaba <b class="r">en papel o de memoria</b>. Para saber si una prenda existía en otra tienda, el personal preguntaba por WhatsApp con la clienta enfrente, y los traspasos entre tiendas se acordaban de palabra, sin registro.</p>
+      <p>El resultado eran ventas perdidas, tiempo desperdiciado y decisiones de compra sin información.</p>
+    </section>
+    <section class="tarjeta">
+      <h2><i>2</i>Objetivos</h2>
+      <h3 style="margin-top:0">Objetivo general</h3>
+      <p>Desarrollar un sistema de inventario centralizado, con app móvil, página web y API, que permita a Moda D'Liz consultar en tiempo real las existencias de sus 5 sucursales y controlar los traspasos de prendas entre ellas.</p>
+      <h3>Objetivos específicos</h3>
+      <ol>
+        <li>Diseñar una base de datos relacional única para prendas, tallas, colores, existencias por sucursal y traspasos.</li>
+        <li>Construir una API REST segura, con inicio de sesión y permisos por rol (dueña, gerente y empleada).</li>
+        <li>Desarrollar una app móvil para buscar y escanear prendas, registrar ventas y solicitar traspasos.</li>
+        <li>Desarrollar una página web para administrar el catálogo, el inventario, los traspasos, los usuarios y los reportes.</li>
+        <li>Empaquetar el sistema con Docker y validarlo con pruebas automáticas y de aceptación.</li>
+      </ol>
+    </section>
+    <section class="tarjeta">
+      <h2><i>3</i>Metodología</h2>
+      <p>Se eligió <b class="r">Scrum</b> después de compararlo con Kanban y XP: entregas cortas, revisión al final de cada semana y roles claros en un equipo de 4 integrantes.</p>
+      <div class="sprints">
+        <div class="sprint"><em>16–21 nov</em><b>Sprint 1</b>Docker, base de datos, usuarios y roles</div>
+        <div class="sprint"><em>23–28 nov</em><b>Sprint 2</b>App: búsqueda, escáner y ventas</div>
+        <div class="sprint"><em>30 nov–5 dic</em><b>Sprint 3</b>Traspasos y avisos</div>
+        <div class="sprint"><em>7–10 dic</em><b>Sprint 4</b>Reportes, pruebas y entrega</div>
+      </div>
+      <h3>Control de versiones</h3>
+      <p><b class="r">GitFlow</b> en GitHub: cada cambio en su propia rama, con mensajes de commit convencionales y un pull request aprobado por otra integrante antes de entrar a <code>develop</code> o <code>main</code>.</p>
+    </section>
+    <section class="tarjeta">
+      <h2><i>4</i>Materiales</h2>
+      <table>
+        <tr><td>App móvil</td><td>Flutter 3 y Dart</td></tr>
+        <tr><td>Página web</td><td>React 19, Vite 6 y React Router 7</td></tr>
+        <tr><td>API</td><td>Node.js 22 y Express 4</td></tr>
+        <tr><td>Base de datos</td><td>PostgreSQL 16</td></tr>
+        <tr><td>Seguridad</td><td>Keycloak 26 (OpenID Connect y JWT)</td></tr>
+        <tr><td>Despliegue</td><td>Docker Compose</td></tr>
+        <tr><td>Reportes</td><td>PDFKit y ExcelJS</td></tr>
+        <tr><td>Proceso</td><td>GitHub, GitHub Projects y Git</td></tr>
+        <tr><td>Equipo</td><td>Computadora de la tienda como servidor local y teléfonos Android con cámara</td></tr>
+      </table>
+    </section>
+    <section class="tarjeta">
+      <h2><i>5</i>¿Qué hace la app?</h2>
+      <h3 style="margin-top:0">Empleada · app móvil</h3>
+      <ul>
+        <li>Busca o escanea la prenda y ve sus piezas en las 5 sucursales.</li>
+        <li>Registra la venta y el inventario se descuenta solo.</li>
+        <li>Si no hay en su tienda, pide un traspaso a otra sucursal.</li>
+        <li>Recibe un aviso en cada paso: aprobado, en camino y recibido.</li>
+      </ul>
+      <h3>Gerente · app y web</h3>
+      <ul><li>Aprueba o rechaza traspasos y los marca en camino o recibidos; al recibir, el inventario se mueve.</li></ul>
+      <h3>Dueña · página web</h3>
+      <ul>
+        <li>Ve lo pendiente del día y las alertas de stock bajo.</li>
+        <li>Da de alta prendas con foto o carga el inventario desde un CSV.</li>
+        <li>Saca reportes en PDF y Excel y administra las cuentas.</li>
+      </ul>
+    </section>
+    <section class="tarjeta">
+      <h2><i>▶</i>Conócela</h2>
+      <div class="qrs">
+        <div class="qr-t dest"><div class="qr"><img src="qr-app.svg" alt="QR de descarga de la app"></div><b>App</b><span>Descarga el APK</span></div>
+        <div class="qr-t"><div class="qr"><img src="qr-video.svg" alt="QR del video"></div><b>Video</b><span>Cómo se usa</span></div>
+        <div class="qr-t"><div class="qr"><img src="qr-proyecto.svg" alt="QR del repositorio"></div><b>Proyecto</b><span>Código en GitHub</span></div>
+      </div>
+      <p style="margin-top:12px;font-size:16px;color:var(--ciruela-2)">Saber en segundos qué prenda hay en cada tienda y moverla sin llamadas ni mensajes.</p>
+    </section>
   </div>
 
-  <h2>Lo que la hace diferente</h2>
-  <div class="difs">
-    <span class="dif">Hecha para 5 sucursales</span>
-    <span class="dif">Traspasos paso a paso</span>
-    <span class="dif">Cada rol ve lo suyo</span>
-    <span class="dif">Alertas de stock bajo</span>
-    <span class="dif">Reportes en PDF y Excel</span>
-    <span class="dif">Con la marca de la tienda</span>
-  </div>
-
-  <section class="qrs">
-    <div class="qr-tarjeta destacada">
-      <div class="qr"><img src="qr-app.svg" alt="Código QR para descargar la app"></div>
-      <b>Descarga la app</b><span>APK para Android · versión 1.0.0</span>
-    </div>
-    <div class="qr-tarjeta">
-      <div class="qr"><img src="qr-video.svg" alt="Código QR del video"></div>
-      <b>Mira el video</b><span>Cómo se usa, en 1 minuto y medio</span>
-    </div>
-    <div class="qr-tarjeta">
-      <div class="qr"><img src="qr-proyecto.svg" alt="Código QR del repositorio"></div>
-      <b>Conoce el proyecto</b><span>Código de la app, la web y la API</span>
+  <!-- Fila 3: interfaces -->
+  <section class="tarjeta">
+    <h2><i>6</i>Interfaces</h2>
+    <div class="interfaces">
+      <div><div class="tel"><img src="interfaz-app-login.png" alt="Inicio de sesión de la app"></div><div class="pie-img">Inicio de sesión</div></div>
+      <div><div class="tel"><img src="interfaz-app-catalogo.png" alt="Búsqueda en el catálogo"></div><div class="pie-img">Búsqueda</div></div>
+      <div><div class="tel"><img src="pantalla-app.png" alt="Ficha de prenda con existencias por sucursal"></div><div class="pie-img">Existencias por sucursal</div></div>
+      <div><div class="tel"><img src="interfaz-app-traspaso.png" alt="Solicitud de traspaso"></div><div class="pie-img">Solicitar traspaso</div></div>
+      <div><div class="tel"><img src="interfaz-app-avisos.png" alt="Avisos de la app"></div><div class="pie-img">Avisos</div></div>
+      <div class="webs">
+        <div><div class="nav"><div class="barra"><i></i><i></i><i></i></div><img src="pantalla-web.png" alt="Inicio de la web para la dueña"></div><div class="pie-img">Web · Inicio de la dueña</div></div>
+        <div><div class="nav"><div class="barra"><i></i><i></i><i></i></div><img src="interfaz-web-traspaso.png" alt="Detalle de un traspaso en la web"></div><div class="pie-img">Web · Aprobar traspaso</div></div>
+      </div>
     </div>
   </section>
 
-  <footer class="pie">
-    <div class="t">ISC · ITSH · DICIEMBRE 2026</div>
-    <div class="e">Karol Salvador Rodríguez González · Monica Itzel Oliver Ponce · Lesly Lora Rivera · Rocío Castillo Jiménez</div>
-  </footer>
+  <!-- Fila 4: resultados, referencias y QR -->
+  <div class="fila" style="grid-template-columns: 1fr 1.35fr">
+    <section class="tarjeta">
+      <h2><i>7</i>Resultados</h2>
+      <div class="cifras">
+        <div class="cifra"><b>490</b><span>pruebas de la app</span></div>
+        <div class="cifra"><b>124</b><span>pruebas de la web</span></div>
+        <div class="cifra"><b>120</b><span>pruebas de la API</span></div>
+      </div>
+      <ul>
+        <li>Todas las pruebas automáticas pasan, sin fallas.</li>
+        <li>Flujo completo probado con Docker y en un teléfono Android: la venta descuenta y el traspaso mueve el inventario.</li>
+        <li>Cada rol solo ve y hace lo que le corresponde.</li>
+        <li>Versión 1.0.0 entregada con APK, manual y documento técnico.</li>
+      </ul>
+    </section>
+    <section class="tarjeta">
+      <h2><i>8</i>Referencias</h2>
+      <ul class="refs">
+        <li>Docker Inc. (s. f.). <i>Docker Compose documentation</i>. https://docs.docker.com/compose/</li>
+        <li>Driessen, V. (2010). <i>A successful Git branching model</i>. https://nvie.com/posts/a-successful-git-branching-model/</li>
+        <li>Gamma, E., Helm, R., Johnson, R. y Vlissides, J. (1994). <i>Design patterns: Elements of reusable object-oriented software</i>. Addison-Wesley.</li>
+        <li>Google. (s. f.). <i>Flutter documentation</i>. https://docs.flutter.dev</li>
+        <li>Keycloak. (s. f.). <i>Keycloak documentation</i>. https://www.keycloak.org/documentation</li>
+        <li>Martin, R. C. (2017). <i>Clean architecture</i>. Prentice Hall.</li>
+        <li>Meta. (s. f.). <i>React</i>. https://react.dev</li>
+        <li>Schwaber, K. y Sutherland, J. (2020). <i>La Guía Scrum</i>. https://scrumguides.org</li>
+        <li>Sommerville, I. (2011). <i>Ingeniería de software</i> (9.ª ed.). Pearson Educación.</li>
+        <li>The PostgreSQL Global Development Group. (s. f.). <i>PostgreSQL 16 documentation</i>. https://www.postgresql.org/docs/16/</li>
+      </ul>
+    </section>
+  </div>
+
+  <footer class="pie">CheckLizz · Moda D'Liz, ropa y lencería · Huauchinango, Zacatlán, Chignahuapan, Ahuazotepec y Xicotepec</footer>
 </div>
 </body>
 </html>
