@@ -21,18 +21,18 @@ flutter build apk --debug --build-name=1.0.0 --build-number=1 --dart-define=APP_
 
 ## APK final (T034)
 
-APK compilado desde `develop` (commit `ca409c9`), ya con las contraseñas, el menú lateral, la corrección de la venta y la evidencia fusionados.
+APK compilado con `develop` (commit `eae83cd`, que ya oculta las opciones de contraseña fuera del modo de prueba, PR #83) más el logo nuevo (commit `ea78168`, PR #89).
 
 | Campo | Valor |
 |---|---|
-| Fecha | 8 de diciembre de 2026 |
-| Versión y build | 1.0.0 (build 1), confirmada en el dispositivo |
+| Fecha | 10 de diciembre de 2026 |
+| Versión y build | 1.0.0 (build 1) |
 | Modo | `USE_MOCK=false`; apunta a la IP de la laptop de pruebas (entrega solo local) |
-| SHA-256 | `F1B974AF0BB615D358BA65224CB99C67FA5F948FB49C9CB3304F7D0E260DAF17` |
-| Instalación | Por cable USB (`adb install`) en el realme RMX3890 con Android 15 |
-| Verificación | Abre sin «Modo de prueba»; el inicio de sesión del empleado llega a la pantalla principal con datos reales (solicitud «Jeans tiro alto, Aprobado, 2 piezas» y aviso «Tu solicitud de traspaso #1 fue aprobada») |
+| SHA-256 | `3d678e4dcff64c93419f684540b704f41baca371c9be2aa0cf3f38645d8b2463` |
+| Instalación | Por cable USB (`adb install`) en el realme RMX3890 con Android 15; el hash del APK instalado coincide |
+| Verificación | El inicio de sesión muestra el logo nuevo y no ofrece recuperar contraseña ni solicitar cuenta; el empleado inicia sesión y llega a la pantalla principal con datos reales |
 
-El APK lleva la IP dentro. Si cambia la IP de la laptop, hay que actualizar `ALLOWED_ISSUERS` en el `.env`, reiniciar la API y volver a compilar. Los hashes anteriores de este archivo son de compilaciones de prueba.
+El APK lleva la IP dentro. Si cambia la IP de la laptop, hay que actualizar `ALLOWED_ISSUERS` en el `.env`, reiniciar la API y volver a compilar. Los demás hashes de este archivo son de compilaciones anteriores.
 
 ## Datos de la ronda
 

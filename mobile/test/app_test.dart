@@ -23,6 +23,7 @@ import 'package:checklizz/features/escaner/escaner_view_model.dart';
 import 'package:checklizz/features/venta/venta_sheet.dart';
 import 'package:checklizz/features/venta/venta_view_model.dart';
 import 'package:checklizz/features/home/home_view_model.dart';
+import 'package:checklizz/shared/brand_logo.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -137,10 +138,11 @@ Future<void> _signIn(
 }
 
 void main() {
-  testWidgets('muestra el inicio de sesión con el nombre CheckLizz', (tester) async {
+  testWidgets('muestra el inicio de sesión con el logo y el nombre CheckLizz', (tester) async {
     await tester.pumpWidget(_buildApp());
     await tester.pumpAndSettle();
-    expect(find.text('CheckLizz'), findsOneWidget);
+    expect(find.byType(BrandLogo), findsOneWidget);
+    expect(find.text('CheckLizz · Inventario conectado'), findsOneWidget);
     expect(find.text('Iniciar sesión'), findsOneWidget);
     expect(find.text('MODO DE PRUEBA'), findsOneWidget,
         reason: 'los datos de ejemplo deben estar identificados');
