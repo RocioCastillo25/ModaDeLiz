@@ -145,7 +145,7 @@ export default function PrendaFormPage() {
           {campo('categoria', 'Categoría', { placeholder: 'Blusas', list: 'categorias' })}
         </div>
         <datalist id="categorias">
-          {['Blusas', 'Pantalones', 'Vestidos', 'Sueteres', 'Faldas', 'Chamarras'].map((c) => <option key={c} value={c} />)}
+          {['Blusas', 'Pantalones', 'Vestidos', 'Suéteres', 'Faldas', 'Chamarras'].map((c) => <option key={c} value={c} />)}
         </datalist>
         <div className="fila">
           <label className="campo">

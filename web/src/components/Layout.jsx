@@ -28,7 +28,7 @@ export default function Layout() {
     <div className="app">
       <header className="barra">
         <div className="marca">
-          <img src="/logo.png" alt="" width="40" height="40" />
+          <img src="/logo.webp" alt="Moda D'Liz" height="40" />
           <span>CheckLizz</span>
           {demo && <span className="chip">Modo demo</span>}
         </div>
