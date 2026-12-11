@@ -21,16 +21,16 @@ flutter build apk --debug --build-name=1.0.0 --build-number=1 --dart-define=APP_
 
 ## APK final (T034)
 
-APK compilado con `develop` (commit `eae83cd`, que ya oculta las opciones de contraseña fuera del modo de prueba, PR #83) más el logo nuevo (commit `ea78168`, PR #89).
+APK compilado con `develop` (commit `c6411aa`), que ya incluye el logo nuevo (PR #89), el icono con el logo completo (PR #88) y las opciones de contraseña ocultas fuera del modo de prueba (PR #83).
 
 | Campo | Valor |
 |---|---|
-| Fecha | 10 de diciembre de 2026 |
+| Fecha | 11 de diciembre de 2026 |
 | Versión y build | 1.0.0 (build 1) |
 | Modo | `USE_MOCK=false`; apunta a la IP de la laptop de pruebas (entrega solo local) |
-| SHA-256 | `3d678e4dcff64c93419f684540b704f41baca371c9be2aa0cf3f38645d8b2463` |
+| SHA-256 | `13027e7fdffe8d00137c919c3cf612c6c7744447c35c88bb11b50eab661382cf` |
 | Instalación | Por cable USB (`adb install`) en el realme RMX3890 con Android 15; el hash del APK instalado coincide |
-| Verificación | El inicio de sesión muestra el logo nuevo y no ofrece recuperar contraseña ni solicitar cuenta; el empleado inicia sesión y llega a la pantalla principal con datos reales |
+| Verificación | Con los datos de la app borrados, el empleado inicia sesión y llega a la pantalla principal con datos reales; `flutter analyze` sin problemas y 490 pruebas pasan |
 
 El APK lleva la IP dentro. Si cambia la IP de la laptop, hay que actualizar `ALLOWED_ISSUERS` en el `.env`, reiniciar la API y volver a compilar. Los demás hashes de este archivo son de compilaciones anteriores.
 
