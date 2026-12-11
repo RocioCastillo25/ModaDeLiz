@@ -16,7 +16,7 @@ Versión de entrega a la dueña de Moda de Lizz. Reúne lo de las versiones 0.1.
 - Menú lateral con las secciones, cambiar contraseña y cerrar sesión, en lugar de la barra inferior; la pantalla principal muestra "Mis últimas solicitudes" y "Avisos recientes" (#76).
 - Pantallas para solicitar una cuenta, recuperar la contraseña y cambiarla (#76). Como la API todavía no tiene esas rutas, solo aparecen en modo de prueba (#83).
 - Al confirmar una venta con el sistema real, la app ya no dice "No pudimos confirmar si se descontó" cuando la API sí descontó la pieza (#79).
-- Logo nuevo de Moda D'Liz en la pantalla de carga y en el inicio de sesión (#89), y en el ícono de Android (#88).
+- Logo nuevo de Moda D'Liz en la pantalla de carga y en el inicio de sesión; el ícono de Android usa solo el vestido, porque el texto no se lee en ese tamaño (#89).
 
 ### Web
 - Las cifras "Traspasos esperan tu acción" y "Traspasos en curso" del inicio abren la lista de traspasos ya filtrada, y las tablas caben en pantallas de 1024 px (#84).
