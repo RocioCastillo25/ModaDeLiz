@@ -86,8 +86,8 @@ function mensajeAviso(idTraspaso, estado) {
     case 'APROBADO': return `Tu solicitud de traspaso #${idTraspaso} fue aprobada`;
     case 'RECHAZADO': return `Tu solicitud de traspaso #${idTraspaso} fue rechazada`;
     case 'EN_CAMINO': return `Tu traspaso #${idTraspaso} va en camino`;
-    case 'RECIBIDO': return `Tu traspaso #${idTraspaso} fue recibido y el inventario ya se actualizo`;
-    default: return `El traspaso #${idTraspaso} cambio a ${estado}`;
+    case 'RECIBIDO': return `Tu traspaso #${idTraspaso} fue recibido y el inventario ya se actualizó`;
+    default: return `El traspaso #${idTraspaso} cambió a ${estado}`;
   }
 }
 

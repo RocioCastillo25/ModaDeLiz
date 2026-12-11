@@ -22,7 +22,7 @@ async function authenticate(req, _res, next) {
     try {
       ({ payload } = await jwtVerify(header.slice(7), jwks, { issuer: keycloak.allowedIssuers }));
     } catch (e) {
-      throw new AppError(401, 'TOKEN_INVALIDO', 'Token invalido o expirado');
+      throw new AppError(401, 'TOKEN_INVALIDO', 'Token inválido o expirado');
     }
 
     const roles = payload.realm_access?.roles || [];

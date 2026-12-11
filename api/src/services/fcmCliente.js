@@ -44,7 +44,7 @@ function crearClienteFcm({ credenciales, fetchFn = fetch }) {
       body: new URLSearchParams({ grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer', assertion }).toString(),
       signal: AbortSignal.timeout(ESPERA_MS),
     });
-    if (!r.ok) throw new Error(`Google rechazo las credenciales de envio (${r.status})`);
+    if (!r.ok) throw new Error(`Google rechazó las credenciales de envío (${r.status})`);
     const { access_token: token, expires_in: segundos } = await r.json();
     acceso = { token, venceEn: Date.now() + (segundos - 60) * 1000 };
     return token;
@@ -70,7 +70,7 @@ function crearClienteFcm({ credenciales, fetchFn = fetch }) {
 
         const cuerpo = await r.json().catch(() => ({}));
         if (cuerpo.error?.details?.some((d) => d.errorCode === 'UNREGISTERED')) return 'TOKEN_INVALIDO';
-        console.error(`Push no enviado: Firebase respondio ${r.status}`);
+        console.error(`Push no enviado: Firebase respondió ${r.status}`);
         return 'ERROR';
       } catch (e) {
         console.error(`Push no enviado: ${e.message}`);

@@ -30,12 +30,15 @@ export default function InicioPage() {
 
   return (
     <section className="inicio">
-      <div className="encabezado">
-        <div>
-          <h1>{saludo()}, {primerNombre(usuario.nombre)}</h1>
-          <p className="texto-secundario primera-mayuscula">
-            {fechaLarga.format(new Date())} · {esAdmin ? 'Todas las sucursales' : nombreSucursal ?? 'Tu sucursal'}
-          </p>
+      <div className="encabezado saludo-inicio">
+        <div className="saludo-marca">
+          <img src="/logo.webp" alt="Moda D'Liz, ropa y lencería" className="saludo-logo" />
+          <div>
+              <h1>{saludo()}, {primerNombre(usuario.nombre)}</h1>
+            <p className="texto-secundario primera-mayuscula">
+              {fechaLarga.format(new Date())} · {esAdmin ? 'Todas las sucursales' : nombreSucursal ?? 'Tu sucursal'}
+            </p>
+          </div>
         </div>
         <div className="acciones">
           <Link to="/prendas/nueva" className="btn secundario">+ Nueva prenda</Link>

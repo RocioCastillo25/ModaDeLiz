@@ -14,7 +14,7 @@ module.exports = {
   async marcarLeida(user, id) {
     // Un aviso ajeno responde igual que uno inexistente, para no revelar que existe
     const aviso = await repo.marcarLeida(id, user.id);
-    if (!aviso) throw notFound('Notificacion');
+    if (!aviso) throw notFound('Notificación');
     return aviso;
   },
 

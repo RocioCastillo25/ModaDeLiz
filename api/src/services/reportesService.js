@@ -39,7 +39,7 @@ module.exports = {
 
   /** Solo el administrador: es informacion comercial de toda la cadena. */
   async masVendidos(user, { sucursalId, desde, hasta, limite = 10 } = {}, ahora = new Date()) {
-    if (user.rol !== 'administrador') throw forbidden('Solo el administrador puede ver lo mas vendido');
+    if (user.rol !== 'administrador') throw forbidden('Solo el administrador puede ver lo más vendido');
     if (!dominio.rangoValido(desde, hasta)) {
       throw new AppError(400, 'DATOS_INVALIDOS', 'La fecha "desde" no puede ser posterior a "hasta"');
     }
