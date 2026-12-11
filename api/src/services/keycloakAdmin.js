@@ -42,7 +42,7 @@ module.exports = {
       }),
     });
     if (res.status === 409) throw new AppError(409, 'USUARIO_DUPLICADO', 'Ya existe ese usuario o correo en Keycloak');
-    if (!res.ok) throw new AppError(502, 'KEYCLOAK_ERROR', `Keycloak respondio ${res.status}`);
+    if (!res.ok) throw new AppError(502, 'KEYCLOAK_ERROR', `Keycloak respondió ${res.status}`);
 
     const id = res.headers.get('location').split('/').pop();
     const rolRes = await call(token, `/roles/${rol}`);

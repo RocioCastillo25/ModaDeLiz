@@ -33,6 +33,27 @@ class _RecordingInventario implements InventarioRepository {
   }
 }
 
+/// Imita la respuesta real de la API: la venta devuelve la fila de inventario
+/// sin el nombre de la sucursal.
+class _SinNombreDeSucursal implements InventarioRepository {
+  _SinNombreDeSucursal(this._inner);
+
+  final InventarioRepository _inner;
+
+  @override
+  Future<StockItem> sell(int stockId, int quantity) async {
+    final item = await _inner.sell(stockId, quantity);
+    return StockItem(
+      id: item.id,
+      branchId: item.branchId,
+      branchName: '',
+      size: item.size,
+      color: item.color,
+      quantity: item.quantity,
+    );
+  }
+}
+
 void main() {
   late MockCatalogStore store;
   late _RecordingInventario inventario;
@@ -162,6 +183,24 @@ void main() {
       expect(vm.result?.id, options.first.id);
       expect(inventario.sales, [(options.first.id, 2)]);
       expect(store.stockOf(1).firstWhere((i) => i.id == options.first.id).quantity, 3);
+    });
+
+    test('si la API no devuelve el nombre de la sucursal, conserva el que ya se mostraba', () async {
+      final vmSinNombre = VentaViewModel(
+        _SinNombreDeSucursal(MockInventarioRepository(store)),
+        MockPrendaRepository(store),
+        connectivity,
+        prendaId: 1,
+        options: options,
+      );
+      addTearDown(vmSinNombre.dispose);
+      vmSinNombre.setQuantity('2');
+      vmSinNombre.confirm();
+      await vmSinNombre.submit();
+
+      expect(vmSinNombre.status, VentaStatus.done);
+      expect(vmSinNombre.result?.quantity, 3);
+      expect(vmSinNombre.result?.branchName, options.first.branchName);
     });
 
     test('envía solo el inventario y la cantidad, nunca la sucursal', () async {

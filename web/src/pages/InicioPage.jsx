@@ -30,12 +30,15 @@ export default function InicioPage() {
 
   return (
     <section className="inicio">
-      <div className="encabezado">
-        <div>
-          <h1>{saludo()}, {primerNombre(usuario.nombre)}</h1>
-          <p className="texto-secundario primera-mayuscula">
-            {fechaLarga.format(new Date())} · {esAdmin ? 'Todas las sucursales' : nombreSucursal ?? 'Tu sucursal'}
-          </p>
+      <div className="encabezado saludo-inicio">
+        <div className="saludo-marca">
+          <img src="/logo.webp" alt="Moda D'Liz, ropa y lencería" className="saludo-logo" />
+          <div>
+              <h1>{saludo()}, {primerNombre(usuario.nombre)}</h1>
+            <p className="texto-secundario primera-mayuscula">
+              {fechaLarga.format(new Date())} · {esAdmin ? 'Todas las sucursales' : nombreSucursal ?? 'Tu sucursal'}
+            </p>
+          </div>
         </div>
         <div className="acciones">
           <Link to="/prendas/nueva" className="btn secundario">+ Nueva prenda</Link>
@@ -49,11 +52,11 @@ export default function InicioPage() {
       {r && (
         <>
           <div className="resumen">
-            <Link to="/traspasos" className={`tarjeta cifra enlace-cifra${r.porAtender.length ? ' atender' : ''}`}>
+            <Link to="/traspasos?estado=accion" className={`tarjeta cifra enlace-cifra${r.porAtender.length ? ' atender' : ''}`}>
               <span className="cifra-valor">{r.porAtender.length}</span>
               <span className="cifra-etiqueta">Traspasos esperan tu acción</span>
             </Link>
-            <Link to="/traspasos" className="tarjeta cifra enlace-cifra">
+            <Link to="/traspasos?estado=abiertos" className="tarjeta cifra enlace-cifra">
               <span className="cifra-valor">{r.enCurso.length}</span>
               <span className="cifra-etiqueta">Traspasos en curso</span>
             </Link>
@@ -71,7 +74,7 @@ export default function InicioPage() {
             <div className="tarjeta panel-inicio">
               <div className="panel-cabeza">
                 <h2>Traspasos que esperan tu acción</h2>
-                <Link to="/traspasos">Ver todos</Link>
+                <Link to="/traspasos?estado=accion">Ver todos</Link>
               </div>
               {r.porAtender.length === 0 ? (
                 <p className="texto-secundario panel-vacio">Nada pendiente. ¡Todo al día!</p>

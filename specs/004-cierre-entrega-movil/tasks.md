@@ -11,8 +11,8 @@
 **Propósito**: establecer una línea base antes de cambiar los flujos ya existentes.
 
 - [X] T001 Ejecutar y registrar la línea base de `flutter analyze` y `flutter test` desde `mobile/`; guardar comandos, resultados y versión Flutter en `docs/evidencia/sprint-4-movil/linea-base.md`.
-- [ ] T002 [P] Confirmar y registrar con los responsables de infraestructura y API la IP estable de la computadora, los puertos de la API y de Keycloak, el firewall abierto y `ALLOWED_ISSUERS` con `http://<IP>:<puerto>/realms/checklizz`; actualizar únicamente `specs/004-cierre-entrega-movil/contracts/entorno-entrega.md` con datos no secretos, o marcar el bloqueo si aún no están disponibles.
-- [ ] T003 [P] Acordar con el equipo quién compila el APK de depuración y cómo se copia a los teléfonos (cable USB o transferencia directa), y cómo se habilita la instalación de orígenes desconocidos; sin llaves ni firma. La documentación del procedimiento queda centralizada en T033.
+- [x] T002 [P] Confirmar y registrar con los responsables de infraestructura y API la IP estable de la computadora, los puertos de la API y de Keycloak, el firewall abierto y `ALLOWED_ISSUERS` con `http://<IP>:<puerto>/realms/checklizz`; actualizar únicamente `specs/004-cierre-entrega-movil/contracts/entorno-entrega.md` con datos no secretos, o marcar el bloqueo si aún no están disponibles. *(Entrega solo local: se usa la IP de la laptop de pruebas y `ALLOWED_ISSUERS` con esa IP; no hay computadora de tienda. 8 de diciembre.)*
+- [x] T003 [P] Acordar con el equipo quién compila el APK de depuración y cómo se copia a los teléfonos (cable USB o transferencia directa), y cómo se habilita la instalación de orígenes desconocidos; sin llaves ni firma. La documentación del procedimiento queda centralizada en T033. *(El APK lo compila la persona de la app móvil y se instala por cable USB con `adb`; sin llaves ni firma. 8 de diciembre.)*
 
 ---
 
@@ -38,13 +38,13 @@
 ### Pruebas para la Historia 1
 
 - [X] T008 [P] [US1] Añadir pruebas de selección del repositorio real con `USE_MOCK=false` y de no exposición de datos de demo en `mobile/test/core/service_locator_test.dart` y `mobile/test/app_test.dart`.
-- [ ] T009 [US1] Con los recorridos de traspasos y avisos del Sprint 3 ya integrados en `develop`, ejecutar en Android la prueba de aceptación por rol contra la API y Keycloak locales (HTTP) para login, inventario, ficha, venta, traspaso y avisos; registrar resultados en `docs/evidencia/sprint-4-movil/aceptacion-sistema-real.md`.
+- [ ] T009 [US1] Con los recorridos de traspasos y avisos del Sprint 3 ya integrados en `develop`, ejecutar en Android la prueba de aceptación por rol contra la API y Keycloak locales (HTTP) para login, inventario, ficha, venta, traspaso y avisos; registrar resultados en `docs/evidencia/sprint-4-movil/aceptacion-sistema-real.md`. *(Ronda parcial el 8 de diciembre con la API real en un teléfono: login, búsqueda, ficha, descuento, traspaso y avisos del empleado pasan; faltan escáner, gerente y administradora en el teléfono. Detalle en `docs/evidencia/sprint-4-movil/entrega-android.md`.)*
 - [ ] T010 [US1] Verificar que un cambio confirmado se ve tras una nueva consulta y que una respuesta 403 informa falta de permiso conservando la sesión; registrar evidencia y cualquier defecto en el informe de T009.
 
 ### Implementación para la Historia 1
 
-- [ ] T011 [US1] Corregir únicamente defectos móviles de configuración/consumo real necesarios para cumplir los escenarios, dentro de `mobile/lib/core/`, `mobile/lib/data/` o `mobile/lib/features/`; no modificar contratos ni servicios del servidor.
-- [ ] T012 [US1] Completar las pruebas fallidas de selección real, refresco de datos y conservación de sesión en `mobile/test/core/`, `mobile/test/data/` o las pruebas de feature correspondientes, sin duplicar reglas de autorización del servidor.
+- [x] T011 [US1] Corregir únicamente defectos móviles de configuración/consumo real necesarios para cumplir los escenarios, dentro de `mobile/lib/core/`, `mobile/lib/data/` o `mobile/lib/features/`; no modificar contratos ni servicios del servidor. *(Defecto corregido el 8 de diciembre: `POST /ventas` devuelve la existencia sin el nombre de la sucursal y la app lo trataba como error; PR #79.)*
+- [x] T012 [US1] Completar las pruebas fallidas de selección real, refresco de datos y conservación de sesión en `mobile/test/core/`, `mobile/test/data/` o las pruebas de feature correspondientes, sin duplicar reglas de autorización del servidor. *(Pruebas agregadas en el PR #79: respuesta real de la venta en el servicio y en el ViewModel; 488 pruebas pasan.)*
 
 **Punto de control**: los recorridos de ambos roles deben mostrar datos reales y las mutaciones confirmadas deben reflejarse al consultar de nuevo.
 
@@ -121,16 +121,16 @@
 ### Pruebas para la Historia 5
 
 - [X] T027 [P] [US5] Añadir pruebas de widget para los cuatro temas de ayuda y la versión instalada en `mobile/test/features/ayuda/ayuda_view_test.dart`.
-- [ ] T028 [US5] Verificar en dispositivos Android acordados que el APK instalado muestra la versión, usa el sistema real, se conecta a la IP local y completa el arranque/login; registrar versión, build y hash sin datos sensibles en `docs/evidencia/sprint-4-movil/entrega-android.md`.
-- [ ] T029 [US5] Realizar cinco intentos independientes del recorrido principal, uno por cada persona de prueba no participante; verificar que al menos cuatro se completan sin ayuda. La dueña revisa el flujo y registra aceptación o hallazgos en `docs/evidencia/sprint-4-movil/aceptacion-duena.md`.
+- [ ] T028 [US5] Verificar en dispositivos Android acordados que el APK instalado muestra la versión, usa el sistema real, se conecta a la IP local y completa el arranque/login; registrar versión, build y hash sin datos sensibles en `docs/evidencia/sprint-4-movil/entrega-android.md`. *(Primera ronda registrada el 7 de diciembre en `entrega-android.md`: instalación y login real pasan; falta la ronda con la IP definitiva y la dueña.)*
+- [ ] T029 [US5] Realizar cinco intentos independientes del recorrido principal, uno por cada persona de prueba no participante; verificar que al menos cuatro se completan sin ayuda. La dueña revisa el flujo y registra aceptación o hallazgos en `docs/evidencia/sprint-4-movil/aceptacion-duena.md`. *(No se realiza: la entrega es solo local, sin personas de prueba ni aceptación de la dueña. 8 de diciembre.)*
 
 ### Implementación para la Historia 5
 
 - [X] T030 [US5] Crear la feature de ayuda con View y `AyudaViewModel` (`ChangeNotifier`) en `mobile/lib/features/ayuda/`, registrar el ViewModel mediante `get_it` en `mobile/lib/core/di/service_locator.dart`, y cubrir búsqueda, escaneo, descuento, solicitud de traspaso y versión. Obtener la versión de `String.fromEnvironment('APP_VERSION')`, con el mismo valor que `--build-name` y sin añadir dependencias.
 - [X] T031 [US5] Añadir acceso a Ayuda desde la navegación existente en `mobile/lib/features/home/` y registrar/integrar la ruta mediante el mecanismo de navegación existente en `mobile/lib/`.
-- [ ] T032 [US5] Confirmar que `mobile/android/app/src/debug/AndroidManifest.xml` mantiene `usesCleartextTraffic` y que el APK de depuración se conecta por HTTP a la IP local; no cambiar la firma ni crear keystore.
-- [ ] T033 [US5] Actualizar `mobile/README.md` con pasos de compilación de depuración usando `APP_VERSION` igual a `--build-name`, `USE_MOCK=false` y las URL `http://<IP>`; documentar iPhone como pendiente de Mac y la entrega directa del APK.
-- [ ] T034 [US5] Compilar el APK de depuración, verificar versión, hash, instalación y arranque; entregarlo de forma directa. Registrar en `docs/evidencia/sprint-4-movil/entrega-android.md` versión, hash, instrucciones y la IP/puertos usados (dato no secreto), nunca contraseñas ni tokens.
+- [x] T032 [US5] Confirmar que `mobile/android/app/src/debug/AndroidManifest.xml` mantiene `usesCleartextTraffic` y que el APK de depuración se conecta por HTTP a la IP local; no cambiar la firma ni crear keystore. *(Manifiesto verificado el 6 de diciembre: `usesCleartextTraffic` sigue en `src/debug`. Falta la conexión HTTP real a la IP local, que se comprueba en T034.)* *(Manifiesto verificado el 6 de diciembre; el 8 de diciembre el APK de depuración se conectó por HTTP a la IP local y completó el inicio de sesión.)*
+- [x] T033 [US5] Actualizar `mobile/README.md` con pasos de compilación de depuración usando `APP_VERSION` igual a `--build-name`, `USE_MOCK=false` y las URL `http://<IP>`; documentar iPhone como pendiente de Mac y la entrega directa del APK.
+- [x] T034 [US5] Compilar el APK de depuración, verificar versión, hash, instalación y arranque; entregarlo de forma directa. Registrar en `docs/evidencia/sprint-4-movil/entrega-android.md` versión, hash, instrucciones y la IP/puertos usados (dato no secreto), nunca contraseñas ni tokens. *(APK final del 8 de diciembre con hash y verificación en `docs/evidencia/sprint-4-movil/entrega-android.md`.)*
 
 **Punto de control**: T034 está bloqueada hasta completar T002 y T003. No entregar un build demo ni uno que apunte a otra dirección.
 
@@ -140,12 +140,12 @@
 
 **Propósito**: demostrar que los sprints anteriores siguen funcionando y consolidar evidencia de aceptación.
 
-- [ ] T035 [P] Ejecutar la regresión de login, búsqueda, escáner, ficha, venta, traspaso y avisos en `mobile/`; adjuntar resumen de `flutter analyze` y `flutter test` a `docs/evidencia/sprint-4-movil/regresion.md`.
+- [x] T035 [P] Ejecutar la regresión de login, búsqueda, escáner, ficha, venta, traspaso y avisos en `mobile/`; adjuntar resumen de `flutter analyze` y `flutter test` a `docs/evidencia/sprint-4-movil/regresion.md`.
 - [ ] T036 Verificar que una modificación confirmada del mismo inventario se ve desde otra sesión con permiso sobre la sucursal afectada, y que dos ventas concurrentes de la última pieza sobre ese mismo inventario no dejan existencia negativa. Registrar el resultado del sistema y ambos clientes en `docs/evidencia/sprint-4-movil/concurrencia-inventario.md`; si no puede probarse, dejarlo bloqueado, sin simular aprobación.
 - [ ] T037 [P] Completar la matriz de criterios SC-001–SC-009, incluidos los tiempos de 20 operaciones y los cinco intentos de usabilidad, los dispositivos cubiertos, límites conocidos y pendiente iPhone en `docs/evidencia/sprint-4-movil/cierre.md`.
 - [ ] T038 Ejecutar de principio a fin `specs/004-cierre-entrega-movil/quickstart.md`, actualizar la documentación que diverja y confirmar que no se incorporaron secretos, cuentas personales ni URL con credenciales al repositorio.
 - [X] T039 [P] Añadir pruebas para estados de carga, contenido vacío, contenido disponible y error en las pantallas que consultan información; verificar ViewModels/widgets afectados en `mobile/test/features/` y registrar cualquier excepción de flujo en `docs/evidencia/sprint-4-movil/estados-pantalla.md`.
-- [ ] T040 [P] Si Firebase y el envío push están disponibles, verificar recepción y apertura de una notificación push en Android; si no, documentar el bloqueo y comprobar que avisos internos siguen funcionando. Registrar el resultado en `docs/evidencia/sprint-4-movil/push.md` sin tokens ni datos sensibles.
+- [x] T040 [P] Si Firebase y el envío push están disponibles, verificar recepción y apertura de una notificación push en Android; si no, documentar el bloqueo y comprobar que avisos internos siguen funcionando. Registrar el resultado en `docs/evidencia/sprint-4-movil/push.md` sin tokens ni datos sensibles.
 - [X] T041 [P] Añadir prueba unitaria de `AyudaViewModel` sin interfaz en `mobile/test/features/ayuda/ayuda_view_model_test.dart`; comprobar contenido de ayuda y versión configurada.
 
 ---

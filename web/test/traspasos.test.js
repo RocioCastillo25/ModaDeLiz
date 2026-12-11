@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 
 import {
   accionesDisponibles, puedeCambiarEstado, totalPiezas, quienSigue, TEXTO_ESTADO,
+  estadoParaApi, filtrarPorVista,
 } from '../src/pages/traspasos.js';
 import { createMockRepository } from '../src/repositories/mockRepository.js';
 import { createHttpClient } from '../src/api/httpClient.js';
@@ -207,5 +208,40 @@ describe('Cliente HTTP: cambio de estado con PATCH', () => {
     } finally {
       globalThis.fetch = fetchOriginal;
     }
+  });
+});
+
+describe('Vistas del filtro de estado (cifras del inicio)', () => {
+  const lista = [
+    traspaso({ id: 1, estado: 'SOLICITADO' }),
+    traspaso({ id: 2, estado: 'APROBADO' }),
+    traspaso({ id: 3, estado: 'EN_CAMINO' }),
+    traspaso({ id: 4, estado: 'RECIBIDO' }),
+    traspaso({ id: 5, estado: 'RECHAZADO' }),
+  ];
+  const ids = (l) => l.map((t) => t.id);
+
+  test('"accion" deja solo los que esperan una acción de esa persona', () => {
+    // Origen: decide el 1 y envía el 2. Destino: también puede decidir el 1 y recibe el 3.
+    assert.deepEqual(ids(filtrarPorVista(gerenteHua, lista, 'accion')), [1, 2]);
+    assert.deepEqual(ids(filtrarPorVista(gerenteZac, lista, 'accion')), [1, 3]);
+    // Chignahuapan no participa en ninguno
+    assert.deepEqual(ids(filtrarPorVista(gerenteChig, lista, 'accion')), []);
+  });
+
+  test('"abiertos" deja los que no terminan, sin importar quién sigue', () => {
+    assert.deepEqual(ids(filtrarPorVista(gerenteZac, lista, 'abiertos')), [1, 2, 3]);
+  });
+
+  test('un estado normal o vacío no filtra en la página', () => {
+    assert.equal(filtrarPorVista(admin, lista, '').length, 5);
+    assert.equal(filtrarPorVista(admin, lista, 'RECIBIDO').length, 5);
+  });
+
+  test('a la API solo se le manda un estado real; las vistas piden todos', () => {
+    assert.equal(estadoParaApi('accion'), '');
+    assert.equal(estadoParaApi('abiertos'), '');
+    assert.equal(estadoParaApi('EN_CAMINO'), 'EN_CAMINO');
+    assert.equal(estadoParaApi(''), '');
   });
 });

@@ -13,15 +13,34 @@ Versión de entrega a la dueña de Moda de Lizz. Reúne lo de las versiones 0.1.
 - Si la conexión falla después de enviar una venta o un traspaso, la app avisa que no se sabe si se registró y pide revisar antes de reintentar; nunca lo reenvía sola (#73).
 - Sin desbordes con la letra al 150 % y al 200 %, mejor contraste, rediseño de inicio de sesión y pantalla principal, y logo e ícono nuevos (#73).
 - Pruebas de listas extensas y matriz de estados de pantalla (#73).
+- Menú lateral con las secciones, cambiar contraseña y cerrar sesión, en lugar de la barra inferior; la pantalla principal muestra "Mis últimas solicitudes" y "Avisos recientes" (#76).
+- Pantallas para solicitar una cuenta, recuperar la contraseña y cambiarla (#76). Como la API todavía no tiene esas rutas, solo aparecen en modo de prueba (#83).
+- Al confirmar una venta con el sistema real, la app ya no dice "No pudimos confirmar si se descontó" cuando la API sí descontó la pieza (#79).
+- Logo nuevo de Moda D'Liz en la pantalla de carga y en el inicio de sesión (#89), y en el ícono de Android (#88).
+
+### Web
+- Las cifras "Traspasos esperan tu acción" y "Traspasos en curso" del inicio abren la lista de traspasos ya filtrada, y las tablas caben en pantallas de 1024 px (#84).
+- El saludo del inicio va en una franja rosa con el logo nuevo de Moda D'Liz, que también se usa en la barra, el inicio de sesión de demostración y el ícono de la pestaña (#87).
+- Acentos corregidos en los mensajes de la API, los datos iniciales y el modo demo: Dueña, Zacatlán, Suéter, inválido, petición, código, entre otros (#87).
+
+### Inicio de sesión
+- La pantalla de Keycloak usa el tema `checklizz`: tonos rosas, el logo de Moda D'Liz, siempre en modo claro y textos en español (#87).
 
 ### Documentación y proceso
 - Especificación, plan y tareas del Sprint 4 de la app (#72) y propuesta de sistema de diseño en `docs/diseno-app-movil.md` (#73).
 - Pruebas de aceptación y bitácora al 6 de diciembre (#74).
+- Guía en el README para levantar el sistema en otra computadora (#77).
+- Evidencia de la app con el sistema real: APK de depuración (#78), recorrido del empleado en un teléfono Android y 488 pruebas de la app (#80), APK final con su SHA-256 (#81, #90).
+- Prueba de navegadores N-01 a N-11 en Chrome, Edge y Firefox (#84).
+- Documento técnico actualizado, documento de metodología y cartel del proyecto (#85).
+- Entrega ajustada al alcance local: sin computadora de tienda, IP fija ni aceptación de la dueña (#81).
 
 ### Limitaciones conocidas
 - Los avisos de traspasos se ven dentro de la app y en la campana de la web; el push al teléfono con Firebase no se activa en esta entrega (el servidor ya lo soporta, #67).
 - La versión *release* de Android no permite HTTP por defecto: en la tienda se instala la compilación de depuración o una con HTTP habilitado hacia la IP local.
 - Los avisos no llegan en tiempo real: la web consulta el contador cada minuto y la app cada 30 segundos.
+- Recuperar o cambiar la contraseña desde la app solo funciona en modo de prueba. Con el sistema real, la administradora la restablece en la consola de Keycloak (propuesta en `docs/propuesta-contrasenas.md`).
+- En una instalación que ya existía, los datos iniciales y el realm de Keycloak no se vuelven a cargar: los nombres con acento y el tema de inicio de sesión se aplican con los pasos del #87.
 
 ## [0.3.0] · 6 de diciembre de 2026
 

@@ -45,6 +45,8 @@ services:
     volumes:
       - keycloakdata:/opt/keycloak/data
       - ./infra/keycloak/realm-checklizz.json:/opt/keycloak/data/import/realm-checklizz.json:ro
+      # Tema de inicio de sesión rosa con el logo de Moda D'Liz
+      - ./infra/keycloak/themes/checklizz:/opt/keycloak/themes/checklizz:ro
 
   api:
     build: ./api

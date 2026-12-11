@@ -142,6 +142,20 @@ void main() {
       expect(adapter.last?.uri.toString(), contains('/prendas/codigo/AB%2012%2F3'));
     });
 
+    test('la venta acepta la respuesta real de la API, sin el nombre de la sucursal', () async {
+      final adapter = _Adapter(201, {
+        'id': 10,
+        'id_prenda': 1,
+        'id_sucursal': 2,
+        'talla': 'M',
+        'color': 'Rosa',
+        'cantidad': 3,
+      });
+      final updated = await _service(adapter).sell(10, 2);
+      expect(updated.quantity, 3);
+      expect(updated.branchName, isEmpty);
+    });
+
     test('la venta envía solo el inventario y la cantidad, nunca la sucursal', () async {
       final adapter = _Adapter(201, _existencia);
       final updated = await _service(adapter).sell(10, 2);

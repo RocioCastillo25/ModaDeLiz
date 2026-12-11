@@ -60,7 +60,7 @@ a { color: var(--rosa); }
   position: sticky; top: 0; z-index: 10;
 }
 .marca { display: flex; align-items: center; gap: .6rem; font-weight: 700; font-size: 1.15rem; }
-.marca img { border-radius: 50%; }
+.marca img { height: 40px; width: auto; }
 .barra { justify-content: space-between; }
 .usuario { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; }
 .chip { font-size: .75rem; background: var(--violeta); color: #fff; padding: .15rem .55rem; border-radius: 999px; }
@@ -157,7 +157,7 @@ dd { margin: 0; }
 
 .centro { min-height: 100vh; display: grid; place-items: center; padding: 1rem; }
 .login { display: flex; flex-direction: column; align-items: center; gap: .8rem; max-width: 380px; text-align: center; padding: 2rem; }
-.login img { border-radius: 50%; }
+.login img { max-width: 100%; height: auto; }
 .login .btn { width: 100%; }
 .aviso { max-width: 420px; text-align: center; }
 
@@ -210,7 +210,22 @@ label.btn { display: inline-block; }
 .celda.corta { min-width: 70px; width: 80px; }
 .celda:disabled { background: transparent; border-color: transparent; color: var(--texto-2); }
 .celda-prenda { min-width: 160px; white-space: normal; font-size: .9rem; }
-.celda-estado { min-width: 200px; white-space: normal; }
+.celda-estado { white-space: nowrap; }
+.fila-error-detalle td { padding-top: 0; }
+.fila-error-detalle .error-campo { font-size: .85rem; color: var(--agotado-texto); }
+.celda-ruta { white-space: nowrap; }
+.celda-pendiente { white-space: normal; min-width: 105px; }
+/* Ventanas de ~1024 px: las celdas de captura se angostan para que la tabla quepa sin desplazarse */
+@media (max-width: 1180px) {
+  .celda { min-width: 88px; }
+  .celda.corta { min-width: 56px; width: 60px; }
+  .celda-prenda { min-width: 110px; }
+  .tabla-captura td { padding: .3rem .35rem; }
+  .tabla-captura th { white-space: normal; padding-inline: .35rem; }
+  .tabla-captura input.celda.mono { min-width: 118px; }
+  .tabla-captura select.celda { min-width: 128px; }
+  .tabla-existencias td:nth-child(2) { white-space: normal; min-width: 140px; }
+}
 .fila-ok { background: rgba(230, 246, 236, .6); }
 .fila-error { background: rgba(253, 226, 226, .45); }
 .btn-icono {
@@ -409,6 +424,20 @@ fieldset:disabled .opcion-rol { cursor: not-allowed; opacity: .7; }
 
 /* Página de inicio */
 .primera-mayuscula::first-letter { text-transform: uppercase; }
+/* Saludo con la marca: franja rosa con el logo de Moda D'Liz */
+.saludo-inicio {
+  padding: 1rem 1.3rem; border-radius: var(--radio);
+  background: linear-gradient(120deg, #ffe4f1, #ffc9e2 55%, #fbb3d6);
+  border: 1px solid var(--rosa-pastel); box-shadow: var(--sombra);
+}
+.saludo-marca { display: flex; align-items: center; gap: 1rem; min-width: 0; }
+.saludo-logo {
+  flex: none; height: 76px; width: auto; padding: .3rem .5rem;
+  background: #fff; border-radius: 12px; box-shadow: 0 4px 12px rgba(196, 42, 124, .18);
+}
+.saludo-inicio h1 { color: var(--rosa-oscuro); }
+.saludo-inicio .texto-secundario { color: #7a2a58; }
+@media (max-width: 560px) { .saludo-logo { height: 56px; } }
 .enlace-cifra { text-decoration: none; color: inherit; transition: box-shadow .15s; }
 .enlace-cifra:hover { box-shadow: 0 10px 26px rgba(196, 42, 124, .2); }
 .cifra.atender { border-left: 5px solid var(--rosa); }

@@ -22,7 +22,7 @@ module.exports = {
 
   async crear(datos) {
     if (await repo.findByCodigo(datos.codigo_barras)) {
-      throw conflict('CODIGO_DUPLICADO', 'Ya existe una prenda con ese codigo de barras');
+      throw conflict('CODIGO_DUPLICADO', 'Ya existe una prenda con ese código de barras');
     }
     return repo.create(datos);
   },

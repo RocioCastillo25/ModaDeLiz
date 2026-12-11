@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../core/theme/app_colors.dart';
+import '../../shared/brand_logo.dart';
 import '../../shared/error_message.dart';
 import '../../shared/glass_card.dart';
 import '../../shared/gradient_background.dart';
@@ -15,9 +16,17 @@ class LoginView extends StatefulWidget {
     required this.viewModel,
     this.notice,
     this.showDemoHint = false,
+    this.onForgotPassword,
+    this.onRequestAccount,
   });
 
   final LoginViewModel viewModel;
+
+  /// Abre "Olvidé mi contraseña". Si es `null`, el enlace no se muestra.
+  final VoidCallback? onForgotPassword;
+
+  /// Abre "Solicitar una cuenta". Si es `null`, el enlace no se muestra.
+  final VoidCallback? onRequestAccount;
 
   /// Aviso que explica por qué se volvió al inicio de sesión.
   final SessionNotice? notice;
@@ -95,22 +104,10 @@ class _LoginViewState extends State<LoginView> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        ShaderMask(
-          shaderCallback: (bounds) =>
-              AppColors.primaryGradient.createShader(bounds),
-          child: const Text(
-            'CheckLizz',
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: 48,
-              fontWeight: FontWeight.w800,
-              color: AppColors.onPrimary,
-            ),
-          ),
-        ),
-        const SizedBox(height: 4),
+        const Center(child: BrandLogo(height: 190)),
+        const SizedBox(height: 8),
         const Text(
-          'Inventario conectado',
+          'CheckLizz · Inventario conectado',
           textAlign: TextAlign.center,
           style: TextStyle(color: AppColors.textSecondary, fontSize: 16),
         ),
@@ -129,6 +126,15 @@ class _LoginViewState extends State<LoginView> {
                     message: 'Tu sesión venció. Inicia sesión de nuevo.',
                     icon: Icons.info_outline,
                     color: AppColors.amber,
+                  ),
+                  const SizedBox(height: 16),
+                ],
+                if (widget.notice == SessionNotice.passwordChanged &&
+                    error == null) ...[
+                  const ErrorMessage(
+                    message: 'Tu contraseña se actualizó. Inicia sesión con la nueva.',
+                    icon: Icons.check_circle_outline,
+                    color: AppColors.cyan,
                   ),
                   const SizedBox(height: 16),
                 ],
@@ -181,10 +187,41 @@ class _LoginViewState extends State<LoginView> {
                   isLoading: loading,
                   onPressed: vm.canSubmit ? _submit : null,
                 ),
+                if (widget.onForgotPassword != null)
+                  TextButton(
+                    onPressed: loading ? null : widget.onForgotPassword,
+                    style: TextButton.styleFrom(
+                      minimumSize: const Size.fromHeight(48),
+                      foregroundColor: AppColors.pinkText,
+                    ),
+                    child: const Text('¿Olvidaste tu contraseña?'),
+                  ),
               ],
             ),
           ),
         ),
+        if (widget.onRequestAccount != null)
+          Padding(
+            padding: const EdgeInsets.only(top: 8),
+            child: Wrap(
+              alignment: WrapAlignment.center,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                const Text(
+                  '¿No tienes cuenta?',
+                  style: TextStyle(color: AppColors.textSecondary),
+                ),
+                TextButton(
+                  onPressed: loading ? null : widget.onRequestAccount,
+                  style: TextButton.styleFrom(
+                    minimumSize: const Size(48, 48),
+                    foregroundColor: AppColors.pinkText,
+                  ),
+                  child: const Text('Solicitar una cuenta'),
+                ),
+              ],
+            ),
+          ),
         if (widget.showDemoHint) ...[
           const SizedBox(height: 16),
           const _DemoHint(),
@@ -242,8 +279,9 @@ class _DemoHint extends StatelessWidget {
           ),
           SizedBox(height: 6),
           Text(
-            'Usuarios de ejemplo: demo.vendedor, demo.encargado, demo.admin y '
-            'demo.desactivado. Contraseña: demo1234.',
+            'Usuarios de ejemplo: demo.vendedor, demo.encargado, demo.admin, '
+            'demo.temporal (contraseña temporal) y demo.desactivado. '
+            'Contraseña: demo1234.',
             style: TextStyle(color: AppColors.textSecondary, fontSize: 13),
           ),
         ],

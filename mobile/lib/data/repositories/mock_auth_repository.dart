@@ -26,6 +26,9 @@ class MockAuthRepository implements AuthRepository {
   static const String adminUsername = 'demo.admin';
   static const String disabledUsername = 'demo.desactivado';
 
+  /// Cuenta con contraseña temporal: debe cambiarla antes de usar la app.
+  static const String temporaryUsername = 'demo.temporal';
+
   final TokenStorage _storage;
   final DateTime Function() _clock;
   final Duration delay;
@@ -55,6 +58,13 @@ class MockAuthRepository implements AuthRepository {
       id: 'demo-3',
       name: 'Dueña de Moda de Lizz (prueba)',
       role: AppRole.admin,
+    ),
+    temporaryUsername: User(
+      id: 'demo-5',
+      name: 'Rosa Díaz (prueba)',
+      role: AppRole.seller,
+      branch: _zacatlan,
+      mustChangePassword: true,
     ),
     disabledUsername: User(
       id: 'demo-4',

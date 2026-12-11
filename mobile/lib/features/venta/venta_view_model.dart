@@ -153,7 +153,12 @@ class VentaViewModel extends ChangeNotifier {
         _fail(const CatalogFailure(CatalogFailureType.network).message);
         return;
       }
-      final updated = await _inventario.sell(item.id, value);
+      final sold = await _inventario.sell(item.id, value);
+      // Si la API no devolvió el nombre de la sucursal, se conserva el que ya
+      // se mostraba y se toma de la respuesta la cantidad vigente.
+      final updated = sold.branchName.isEmpty
+          ? item.copyWith(quantity: sold.quantity)
+          : sold;
       _result = updated;
       _replace(updated);
       _status = VentaStatus.done;

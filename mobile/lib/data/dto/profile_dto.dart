@@ -10,6 +10,7 @@ class ProfileDto {
     required this.name,
     required this.role,
     this.branchId,
+    this.mustChangePassword = false,
   });
 
   final int id;
@@ -20,6 +21,9 @@ class ProfileDto {
 
   /// Identificador de la sucursal asignada. Puede faltar para el administrador.
   final int? branchId;
+
+  /// `debeCambiarContrasena`: la cuenta tiene una contraseña temporal.
+  final bool mustChangePassword;
 
   /// Crea el DTO desde el JSON. Si falta un dato, falla con
   /// [AuthFailureType.incompleteData].
@@ -40,6 +44,7 @@ class ProfileDto {
       name: name,
       role: role,
       branchId: (branchId as num?)?.toInt(),
+      mustChangePassword: json['debeCambiarContrasena'] == true,
     );
   }
 
@@ -59,6 +64,7 @@ class ProfileDto {
       name: name,
       role: appRole,
       branch: branch,
+      mustChangePassword: mustChangePassword,
     );
   }
 }

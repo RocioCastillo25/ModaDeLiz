@@ -1,0 +1,84 @@
+/* Inicio de sesión de CheckLizz: misma paleta que la web (web/src/styles.css). */
+:root {
+  --cl-rosa: #c42a7c;
+  --cl-rosa-oscuro: #a01f62;
+  --cl-rosa-pastel: #f9a8d4;
+  --cl-fondo: #ffd9ea;
+  --cl-texto: #3a1030;
+  --cl-texto-2: #6e4c62;
+
+  /* Colores de PatternFly que usan botones, enlaces y campos */
+  --pf-v5-global--primary-color--100: var(--cl-rosa);
+  --pf-v5-global--primary-color--200: var(--cl-rosa-oscuro);
+  --pf-v5-global--link--Color: var(--cl-rosa);
+  --pf-v5-global--link--Color--hover: var(--cl-rosa-oscuro);
+  --pf-v5-global--active-color--100: var(--cl-rosa);
+}
+
+.login-pf body,
+body#keycloak-bg {
+  background: linear-gradient(160deg, var(--cl-fondo), #ffffff 70%) fixed;
+  color: var(--cl-texto);
+}
+
+/* Encabezado: logo sobre tarjeta blanca y el nombre del sistema */
+#kc-header-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .6rem;
+  color: var(--cl-rosa-oscuro) !important;
+  text-transform: none;
+  letter-spacing: normal;
+}
+.checklizz-logo {
+  width: 260px;
+  max-width: 80vw;
+  height: auto;
+  padding: .4rem .8rem;
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 8px 24px rgba(214, 51, 138, .18);
+}
+.checklizz-nombre {
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+/* Tarjeta del formulario */
+.pf-v5-c-login__main {
+  background: #fff;
+  border: 1px solid var(--cl-rosa-pastel);
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(214, 51, 138, .16);
+  overflow: hidden;
+}
+#kc-page-title { color: var(--cl-rosa-oscuro); }
+.pf-v5-c-form__label-text,
+.pf-v5-c-form__label { color: var(--cl-texto); }
+
+.pf-v5-c-form-control {
+  --pf-v5-c-form-control--after--BorderBottomColor: var(--cl-rosa-pastel);
+  --pf-v5-c-form-control--hover--after--BorderBottomColor: var(--cl-rosa);
+  --pf-v5-c-form-control--focus--after--BorderBottomColor: var(--cl-rosa);
+  border-radius: 10px;
+}
+
+/* Botón principal */
+.pf-v5-c-button.pf-m-primary {
+  --pf-v5-c-button--m-primary--BackgroundColor: var(--cl-rosa);
+  --pf-v5-c-button--m-primary--hover--BackgroundColor: var(--cl-rosa-oscuro);
+  --pf-v5-c-button--m-primary--focus--BackgroundColor: var(--cl-rosa-oscuro);
+  --pf-v5-c-button--m-primary--active--BackgroundColor: var(--cl-rosa-oscuro);
+  background: linear-gradient(135deg, var(--cl-rosa), var(--cl-rosa-oscuro));
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+/* Botón del ojo de la contraseña */
+.pf-v5-c-button.pf-m-control { color: var(--cl-rosa); border-radius: 0 10px 10px 0; }
+
+a { color: var(--cl-rosa); }
+a:hover { color: var(--cl-rosa-oscuro); }
+:focus-visible { outline: 3px solid #7c5ce0; outline-offset: 2px; }
