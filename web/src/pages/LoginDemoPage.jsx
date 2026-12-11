@@ -6,7 +6,7 @@ export default function LoginDemoPage() {
   return (
     <div className="centro">
       <div className="tarjeta login">
-        <img src="/logo.png" alt="Moda de Liz" width="96" height="96" />
+        <img src="/logo.webp" alt="Moda D'Liz, ropa y lencería" width="240" />
         <h1>CheckLizz</h1>
         <p>Modo demo con datos simulados. Elige con qué rol entrar:</p>
         <button className="btn" onClick={() => entrarDemo('administrador')}>Entrar como administradora</button>

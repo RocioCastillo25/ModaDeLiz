@@ -19,6 +19,21 @@ Comando usado (con la IP de la computadora de pruebas, sin datos secretos):
 flutter build apk --debug --build-name=1.0.0 --build-number=1 --dart-define=APP_VERSION=1.0.0 --dart-define=USE_MOCK=false --dart-define=API_BASE_URL=http://<IP>:3000/api/v1 --dart-define=KEYCLOAK_BASE_URL=http://<IP>:8080
 ```
 
+## APK final (T034)
+
+APK compilado con `develop` (commit `eae83cd`, que ya oculta las opciones de contraseña fuera del modo de prueba, PR #83) más el logo nuevo (commit `ea78168`, PR #89).
+
+| Campo | Valor |
+|---|---|
+| Fecha | 10 de diciembre de 2026 |
+| Versión y build | 1.0.0 (build 1) |
+| Modo | `USE_MOCK=false`; apunta a la IP de la laptop de pruebas (entrega solo local) |
+| SHA-256 | `3d678e4dcff64c93419f684540b704f41baca371c9be2aa0cf3f38645d8b2463` |
+| Instalación | Por cable USB (`adb install`) en el realme RMX3890 con Android 15; el hash del APK instalado coincide |
+| Verificación | El inicio de sesión muestra el logo nuevo y no ofrece recuperar contraseña ni solicitar cuenta; el empleado inicia sesión y llega a la pantalla principal con datos reales |
+
+El APK lleva la IP dentro. Si cambia la IP de la laptop, hay que actualizar `ALLOWED_ISSUERS` en el `.env`, reiniciar la API y volver a compilar. Los demás hashes de este archivo son de compilaciones anteriores.
+
 ## Datos de la ronda
 
 | Campo | Valor |
@@ -52,11 +67,13 @@ flutter build apk --debug --build-name=1.0.0 --build-number=1 --dart-define=APP_
 | Número | Descripción | Gravedad | Estado |
 |---|---|---|---|
 | 1 | El primer inicio de sesión mostró "No pudimos iniciar sesión en este momento". Keycloak emite el token con la IP de la red como emisor y la API lo rechazaba (401, `TOKEN_INVALIDO`) porque esa dirección no estaba en `ALLOWED_ISSUERS`. | Bloqueante hasta corregirlo | Resuelto: se agregó `http://<IP>:8080/realms/checklizz` a `ALLOWED_ISSUERS` en el `.env` y se reinició la API (`docker compose up -d api`). |
-| 2 | Si cambia la IP de la computadora hay que actualizar `ALLOWED_ISSUERS` y volver a compilar el APK. | Menor | Pendiente: fijar la IP (reserva en el router) en la computadora de la tienda. |
+| 2 | Si cambia la IP de la computadora hay que actualizar `ALLOWED_ISSUERS` y volver a compilar el APK. | Menor | No aplica a la entrega local: se usa la IP de la laptop de pruebas y se recompila si cambia. |
 | 3 | Al confirmar una venta, la app mostró «No pudimos confirmar si se descontó» aunque la API sí descontó la pieza. `POST /ventas` devuelve la fila de inventario sin el nombre de la sucursal y la app lo trataba como error. | Bloqueante | Resuelto en el PR #79: la app acepta la respuesta y conserva el nombre de la sucursal. Se verificó en el teléfono con el APK corregido (hash `0BF19E554611B04BB4D1A5B25BCED2ECC108249940EBFFB1F802DC1C79623CA6`, compilado con el PR #76 y esta corrección; el APK final se vuelve a compilar con la IP de la tienda). |
 
-## Pendiente para la entrega
+## Alcance y pendientes
 
-- Compilar el APK final con la IP definitiva de la tienda y la versión aprobada, y registrar su hash.
-- Abrir los puertos 3000 y 8080 en el firewall de la computadora de la tienda (en la prueba de hoy no hizo falta).
-- Repetir el recorrido completo con la dueña y registrar su aceptación o hallazgos con `plantilla-aceptacion.md`.
+La entrega es solo local (laptop de pruebas): no hay computadora de tienda, IP fija, firewall de tienda ni aceptación de la dueña.
+
+- Sin probar en el teléfono: escáner con una etiqueta física, gerente y administradora, cierre de sesión y sesión vencida.
+- Etiqueta `v1.0.0` y release en GitHub con este APK adjunto: la publica Rocío (Integrante 4).
+- Las imágenes de Docker las genera Lesly.

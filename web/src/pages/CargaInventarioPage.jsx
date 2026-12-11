@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { Fragment, useMemo, useState } from 'react';
 import { useAuth } from '../auth/AuthProvider';
 import { useCarga } from '../components/useCarga';
 import { ErrorMensaje } from '../components/Estados';
@@ -156,7 +156,7 @@ export default function CargaInventarioPage() {
         <table className="tabla-captura">
           <thead>
             <tr>
-              <th>#</th><th>Código de barras</th><th>Prenda</th><th>Sucursal</th><th>Talla</th><th>Color</th><th className="num">Cantidad</th><th>Estado</th><th />
+              <th>#</th><th>Código de barras</th><th>Prenda</th><th>Sucursal</th><th>Talla</th><th>Color</th><th className="num">Cantidad</th><th>Estado</th><th><span className="solo-lectores">Quitar</span></th>
             </tr>
           </thead>
           <tbody>
@@ -164,11 +164,14 @@ export default function CargaInventarioPage() {
               const prenda = porCodigo.get(f.codigo.trim());
               const guardada = f.estado?.tipo === 'ok';
               const error = errores[f.id] || (f.estado?.tipo === 'error' ? f.estado.mensaje : null);
+              const idError = `error-fila-${f.id}`;
               return (
-                <tr key={f.id} className={guardada ? 'fila-ok' : error ? 'fila-error' : ''}>
+                <Fragment key={f.id}>
+                <tr className={guardada ? 'fila-ok' : error ? 'fila-error' : ''}>
                   <td className="texto-secundario">{i + 1}</td>
                   <td>
                     <input className="celda mono" value={f.codigo} list="codigos" aria-label={`Código, fila ${i + 1}`} disabled={guardada || guardando}
+                      aria-invalid={error ? true : undefined} aria-describedby={error ? idError : undefined}
                       onChange={(e) => editar(f.id, 'codigo', e.target.value)} onPaste={(e) => pegar(e, f.id)} />
                   </td>
                   <td className="celda-prenda">{prenda ? prenda.descripcion : f.codigo.trim() ? <span className="texto-secundario">—</span> : ''}</td>
@@ -187,7 +190,7 @@ export default function CargaInventarioPage() {
                     onChange={(e) => editar(f.id, 'cantidad', e.target.value)} /></td>
                   <td className="celda-estado">
                     {guardada && <span className="badge ok" title={f.estado.mensaje}>✓ {f.estado.mensaje.split(': ').pop()}</span>}
-                    {error && <span className="error-campo">{error}</span>}
+                    {error && <span className="badge agotado">Revisar</span>}
                   </td>
                   <td>
                     {!guardada && (
@@ -196,6 +199,14 @@ export default function CargaInventarioPage() {
                     )}
                   </td>
                 </tr>
+                {/* El error va en su propio renglón, a todo lo ancho, para que se lea sin desplazar la tabla */}
+                {error && (
+                  <tr className="fila-error fila-error-detalle">
+                    <td />
+                    <td colSpan={8}><span className="error-campo" id={idError}>{error}</span></td>
+                  </tr>
+                )}
+                </Fragment>
               );
             })}
           </tbody>

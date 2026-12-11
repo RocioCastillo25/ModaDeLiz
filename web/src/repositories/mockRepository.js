@@ -6,7 +6,7 @@ import { puedeCambiarEstado, puedeVer, transicionValida } from '../pages/traspas
 
 const sucursales = [
   { id: 1, nombre: 'Huauchinango', ubicacion: 'Matriz - Huauchinango, Puebla' },
-  { id: 2, nombre: 'Zacatlan', ubicacion: 'Zacatlan, Puebla' },
+  { id: 2, nombre: 'Zacatlán', ubicacion: 'Zacatlán, Puebla' },
   { id: 3, nombre: 'Chignahuapan', ubicacion: 'Chignahuapan, Puebla' },
   { id: 4, nombre: 'Ahuazotepec', ubicacion: 'Ahuazotepec, Puebla' },
   { id: 5, nombre: 'Xicotepec', ubicacion: 'Xicotepec, Puebla' },
@@ -16,7 +16,7 @@ const prendas = [
   { id: 1, codigo_barras: '7501000000011', descripcion: 'Blusa manga corta lisa', marca: 'Lizz', categoria: 'Blusas', temporada: 'Primavera-Verano', foto_url: '/fotos-demo/1-blusa.png', umbral_alerta: 2, activa: true },
   { id: 2, codigo_barras: '7501000000028', descripcion: 'Jeans tiro alto', marca: 'Lizz', categoria: 'Pantalones', temporada: 'Todo el anio', foto_url: '/fotos-demo/2-jeans.png', umbral_alerta: 2, activa: true },
   { id: 3, codigo_barras: '7501000000035', descripcion: 'Vestido floral midi', marca: 'Lizz', categoria: 'Vestidos', temporada: 'Primavera-Verano', foto_url: '/fotos-demo/3-vestido.png', umbral_alerta: 2, activa: true },
-  { id: 4, codigo_barras: '7501000000042', descripcion: 'Sueter tejido cuello alto', marca: 'Lizz', categoria: 'Sueteres', temporada: 'Otono-Invierno', foto_url: '/fotos-demo/4-sueter.png', umbral_alerta: 3, activa: true },
+  { id: 4, codigo_barras: '7501000000042', descripcion: 'Suéter tejido cuello alto', marca: 'Lizz', categoria: 'Suéteres', temporada: 'Otono-Invierno', foto_url: '/fotos-demo/4-sueter.png', umbral_alerta: 3, activa: true },
 ];
 
 let inventario = [
@@ -31,9 +31,9 @@ let inventario = [
 // Corresponden a los traspasos de ejemplo de abajo (#1 pide piezas a Huauchinango; #3 y #4 los pidió el gerente).
 const haceMin = (m) => new Date(Date.now() - m * 60000).toISOString();
 let notificaciones = [
-  [1, 2, 1, 'TRASPASO_SOLICITADO', 'Nueva solicitud de traspaso #1 de Zacatlan: 3 pieza(s)', false, 110],
+  [1, 2, 1, 'TRASPASO_SOLICITADO', 'Nueva solicitud de traspaso #1 de Zacatlán: 3 pieza(s)', false, 110],
   [2, 2, 3, 'TRASPASO_EN_CAMINO', 'Tu traspaso #3 va en camino', false, 60 * 28],
-  [3, 2, 4, 'TRASPASO_RECIBIDO', 'Tu traspaso #4 fue recibido y el inventario ya se actualizo', true, 60 * 70],
+  [3, 2, 4, 'TRASPASO_RECIBIDO', 'Tu traspaso #4 fue recibido y el inventario ya se actualizó', true, 60 * 70],
   [4, 2, 4, 'TRASPASO_APROBADO', 'Tu solicitud de traspaso #4 fue aprobada', true, 60 * 71],
   [5, 1, 2, 'TRASPASO_APROBADO', 'El traspaso #2 de Huauchinango a Chignahuapan fue aprobado', false, 60 * 19],
 ].map(([id, id_usuario, id_traspaso, tipo, mensaje, leida, minutos]) => ({
@@ -272,7 +272,7 @@ export function createMockRepository(usuario) {
 
     async crearPrenda(datos) {
       if (prendas.some((p) => p.codigo_barras === datos.codigo_barras)) {
-        throw new ApiError(409, 'CODIGO_DUPLICADO', 'Ya existe una prenda con ese codigo de barras');
+        throw new ApiError(409, 'CODIGO_DUPLICADO', 'Ya existe una prenda con ese código de barras');
       }
       const nueva = { id: Math.max(0, ...prendas.map((p) => p.id)) + 1, marca: null, categoria: null, temporada: null, foto_url: null, umbral_alerta: 2, activa: true, ...datos };
       prendas.push(nueva);
@@ -397,7 +397,7 @@ export function createMockRepository(usuario) {
     async crearUsuario({ nombre, email, username, password, rol, sucursalId }) {
       soloAdmin();
       if (!nombre || nombre.length < 2 || !email || !username || username.length < 3 || !password || password.length < 8) {
-        throw new ApiError(400, 'DATOS_INVALIDOS', 'La peticion tiene datos invalidos');
+        throw new ApiError(400, 'DATOS_INVALIDOS', 'La petición tiene datos inválidos');
       }
       validarSucursalDe(rol, sucursalId);
       const igual = (a, b) => a.toLowerCase() === b.toLowerCase();
@@ -515,7 +515,7 @@ function buscarUsuario(id) {
 
 function validarSucursalDe(rol, sucursalId) {
   if (!['administrador', 'gerente', 'empleado'].includes(rol)) {
-    throw new ApiError(400, 'DATOS_INVALIDOS', 'La peticion tiene datos invalidos');
+    throw new ApiError(400, 'DATOS_INVALIDOS', 'La petición tiene datos inválidos');
   }
   if (rol !== 'administrador' && !sucursalId) {
     throw new ApiError(400, 'SUCURSAL_REQUERIDA', 'Gerente y empleado necesitan una sucursal');

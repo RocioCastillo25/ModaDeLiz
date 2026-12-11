@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../core/theme/app_colors.dart';
+import '../../shared/brand_logo.dart';
 import '../../shared/error_message.dart';
 import '../../shared/glass_card.dart';
 import '../../shared/gradient_background.dart';
@@ -103,22 +104,10 @@ class _LoginViewState extends State<LoginView> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        ShaderMask(
-          shaderCallback: (bounds) =>
-              AppColors.primaryGradient.createShader(bounds),
-          child: const Text(
-            'CheckLizz',
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: 48,
-              fontWeight: FontWeight.w800,
-              color: AppColors.onPrimary,
-            ),
-          ),
-        ),
-        const SizedBox(height: 4),
+        const Center(child: BrandLogo(height: 190)),
+        const SizedBox(height: 8),
         const Text(
-          'Inventario conectado',
+          'CheckLizz · Inventario conectado',
           textAlign: TextAlign.center,
           style: TextStyle(color: AppColors.textSecondary, fontSize: 16),
         ),
