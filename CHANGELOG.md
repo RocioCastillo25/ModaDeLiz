@@ -2,6 +2,24 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y [versionado semántico](https://semver.org/lang/es/).
 
+## [1.0.1] · 14 de diciembre de 2026
+
+Corrección sobre la versión de entrega. La app móvil no cambia: sigue el APK 1.0.0 (build 1).
+
+### API y datos iniciales
+- Las 4 prendas de ejemplo traen foto en el sistema real. Las imágenes vienen dentro de la imagen de la API (`api/fotos-iniciales/`) y se sirven en `/uploads/prendas/`, así que una instalación nueva las muestra en la web y en la app sin subirlas a mano (#99).
+
+### Web
+- `react-router-dom` 7.6.2 → 7.18.7 por avisos de seguridad de severidad alta (redirecciones abiertas, entre otros). `npm audit --omit=dev` queda en 0 vulnerabilidades (#97).
+
+### Documentación
+- Hash y dirección del APK de entrega: apunta a `192.168.137.1`, la zona con cobertura inalámbrica móvil de Windows de la computadora que corre el sistema (#98).
+- Cartel de la app con QR de descarga, video, antecedentes, objetivos, metodología, materiales, interfaces, resultados y referencias (#96).
+
+### Limitaciones conocidas
+- En una instalación que ya existía, las fotos de las prendas de ejemplo no aparecen solas: los datos iniciales solo se cargan al crear el volumen de PostgreSQL. Se asignan con el `UPDATE` de `docs/release-v1.0.1.md` o subiendo la foto desde la web.
+- Para conectar el teléfono, `ALLOWED_ISSUERS` en el `.env` debe incluir `http://192.168.137.1:8080/realms/checklizz` y la computadora debe compartir su zona con cobertura.
+
 ## [1.0.0] · 11 de diciembre de 2026
 
 Versión de entrega a la dueña de Moda de Lizz. Reúne lo de las versiones 0.1.0 a 0.3.0 y agrega el cierre de la app móvil: las 5 sucursales comparten un solo inventario; los empleados venden, escanean y piden traspasos desde la app, y la administradora y los gerentes controlan todo desde la web. Se instala en la computadora de la tienda con Docker Compose, sin dominio ni servicios externos.
@@ -127,6 +145,7 @@ Primera versión entregable: fundamentos, inventario base, página web de catál
 - Pantallas de traspasos y reportes en la web: pendientes (Sprints 3 y 4); la API ya los ofrece.
 - La suma en la carga inicial no es atómica (ver documento técnico, sección 10).
 
+[1.0.1]: https://github.com/RocioCastillo25/ModaDeLiz/releases/tag/v1.0.1
 [1.0.0]: https://github.com/RocioCastillo25/ModaDeLiz/releases/tag/v1.0.0
 [0.3.0]: https://github.com/RocioCastillo25/ModaDeLiz/releases/tag/v0.3.0
 [0.2.0]: https://github.com/RocioCastillo25/ModaDeLiz/releases/tag/v0.2.0
