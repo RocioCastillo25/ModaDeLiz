@@ -1,6 +1,6 @@
 {
   "name": "checklizz-api",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "API REST de CheckLizz (Node.js + Express + PostgreSQL)",
   "main": "src/server.js",
   "scripts": {

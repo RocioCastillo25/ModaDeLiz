@@ -43,16 +43,23 @@ class PrendaImage extends StatelessWidget {
         height: size,
         child: (address == null || address.isEmpty)
             ? placeholder
-            : Image.network(
-                address,
-                width: w,
-                height: size,
-                fit: BoxFit.cover,
-                // Hasta que llega el primer cuadro (incluso antes del primer
-                // byte, con conexión lenta) se ve el marcador, no un hueco.
-                frameBuilder: (context, child, frame, loadedSynchronously) =>
-                    (loadedSynchronously || frame != null) ? child : placeholder,
-                errorBuilder: (context, error, stack) => placeholder,
+            // La prenda se ve completa, sin recortes; el fondo rellena lo que
+            // sobra a los lados cuando el recuadro es más ancho que la foto.
+            : ColoredBox(
+                color: AppColors.pinkSoft.withValues(alpha: 0.35),
+                child: Image.network(
+                  address,
+                  width: w,
+                  height: size,
+                  fit: BoxFit.contain,
+                  // Hasta que llega el primer cuadro (incluso antes del primer
+                  // byte, con conexión lenta) se ve el marcador, no un hueco.
+                  frameBuilder: (context, child, frame, loadedSynchronously) =>
+                      (loadedSynchronously || frame != null)
+                          ? child
+                          : placeholder,
+                  errorBuilder: (context, error, stack) => placeholder,
+                ),
               ),
       ),
     );
