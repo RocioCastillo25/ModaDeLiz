@@ -7,6 +7,8 @@ COPY package*.json ./
 RUN npm install --omit=dev
 
 COPY src ./src
+# Fotos de las prendas de los datos iniciales (infra/postgres/init/02_seed.sql)
+COPY fotos-iniciales ./fotos-iniciales
 
 # Carpeta de fotos subidas (se monta como volumen). Debe ser del usuario "node": el volumen copia
 # estos permisos la primera vez, y la API corre sin privilegios de administrador.
