@@ -21,14 +21,14 @@ flutter build apk --debug --build-name=1.0.0 --build-number=1 --dart-define=APP_
 
 ## APK final (T034)
 
-APK compilado con `develop` (commit `c6411aa`), que ya incluye el logo nuevo (PR #89), el icono con el logo completo (PR #88) y las opciones de contraseña ocultas fuera del modo de prueba (PR #83).
+APK compilado con `develop` (ya incluye el PR #99, las fotos en los datos iniciales) más el ajuste que muestra las fotos de las prendas completas en la app, sin recortes.
 
 | Campo | Valor |
 |---|---|
-| Fecha | 11 de diciembre de 2026 |
+| Fecha | 14 de diciembre de 2026 |
 | Versión y build | 1.0.0 (build 1) |
 | Modo | `USE_MOCK=false`; apunta a `192.168.137.1`, el punto de acceso de Windows de la computadora que corre el sistema |
-| SHA-256 | `781b6ada006f3c9378975f235456ec8c64ea8e7d696c7eebce44ebffa9c95c83` |
+| SHA-256 | `7e4b1017c1221354db9e6ad27618aaea91a6e684c854df1e5de4cf2ace1f6ccc` |
 | Instalación | Por cable USB (`adb install`) en el realme RMX3890 con Android 15; el hash del APK instalado coincide |
 | Verificación | Con los datos de la app borrados, el empleado inicia sesión y llega a la pantalla principal con datos reales; `flutter analyze` sin problemas y 490 pruebas pasan |
 
