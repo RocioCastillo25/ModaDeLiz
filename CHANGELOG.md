@@ -2,6 +2,16 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y [versionado semántico](https://semver.org/lang/es/).
 
+## [1.0.2] · 14 de diciembre de 2026
+
+Corrección de la app móvil. La web, la API y los datos iniciales no cambian respecto a la 1.0.1.
+
+### App móvil
+- Las fotos de las prendas se ven completas en la lista y en la ficha, sin recortes arriba y abajo, con fondo rosa suave a los lados, como en la web (#101).
+
+### Documentación
+- APK de entrega nuevo, compilado desde `develop` con el #101: versión 1.0.0 (build 1), apunta a `192.168.137.1`, SHA-256 `7e4b1017c1221354db9e6ad27618aaea91a6e684c854df1e5de4cf2ace1f6ccc`. Sustituye al APK `781b6ada…` de la 1.0.0, que ya no se conserva (#101).
+
 ## [1.0.1] · 14 de diciembre de 2026
 
 Corrección sobre la versión de entrega. La app móvil no cambia: sigue el APK 1.0.0 (build 1).
@@ -145,6 +155,7 @@ Primera versión entregable: fundamentos, inventario base, página web de catál
 - Pantallas de traspasos y reportes en la web: pendientes (Sprints 3 y 4); la API ya los ofrece.
 - La suma en la carga inicial no es atómica (ver documento técnico, sección 10).
 
+[1.0.2]: https://github.com/RocioCastillo25/ModaDeLiz/releases/tag/v1.0.2
 [1.0.1]: https://github.com/RocioCastillo25/ModaDeLiz/releases/tag/v1.0.1
 [1.0.0]: https://github.com/RocioCastillo25/ModaDeLiz/releases/tag/v1.0.0
 [0.3.0]: https://github.com/RocioCastillo25/ModaDeLiz/releases/tag/v0.3.0
